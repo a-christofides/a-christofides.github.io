@@ -2,26 +2,39 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Longshot win rates compared with the 35% ceiling implied by prices",
   "title": {
-    "text": "Unlikely military bets won 52% of the time",
+    "text": ["Unlikely military bets", "won 52% of the time"],
     "subtitle": [
-      "Bets priced at a 35% chance or less should win at most 35% of the time.",
-      "Bars show the actual win rate minus 35. Grey zone: in line with prices."
+      "Bets priced at a 35% chance or less should",
+      "win at most 35% of the time. Bars show the actual",
+      "win rate minus 35. Grey zone: in line with prices."
     ],
-    "subtitleFontStyle": "italic",
-    "subtitleFontSize": 10,
-    "subtitleColor": "black",
-    "anchor": "start",
-    "color": "black"
+    "font": "Instrument Serif",
+    "fontSize": 26,
+    "fontWeight": "normal",
+    "color": "#0a0a0f",
+    "lineHeight": 30,
+    "subtitleFont": "Instrument Sans",
+    "subtitleFontSize": 13,
+    "subtitleColor": "#5b5b66",
+    "subtitleLineHeight": 18,
+    "subtitlePadding": 6,
+    "anchor": "middle",
+    "offset": 16
   },
-  "background": "white",
-  "view": {"stroke": "transparent"},
-  "width": 250,
+  "background": "transparent",
+  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
+  "config": {
+    "font": "Instrument Sans",
+    "view": {"stroke": null},
+    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#3a3a42", "titleColor": "#0a0a0f"}
+  },
+  "width": 260,
   "height": 220,
   "data": {"url": "cc3_pm_longshot.csv"},
   "layer": [
     {
       "data": {"values": [{"y1": -35, "y2": 0}]},
-      "mark": {"type": "rect", "color": "rgb(198,198,198)", "opacity": 0.3},
+      "mark": {"type": "rect", "color": "#c4c4bc", "opacity": 0.3},
       "encoding": {
         "x": {"field": "y1", "type": "quantitative", "scale": {"domain": [-40, 20]}},
         "x2": {"field": "y2"}
@@ -35,7 +48,7 @@
           "field": "topic",
           "type": "nominal",
           "sort": ["Military and defense", "All political markets", "Politician speech", "Elections", "All markets"],
-          "axis": {"ticks": false, "labelPadding": 5, "title": null}
+          "axis": {"ticks": false, "domain": false, "labelPadding": 8, "title": null}
         },
         "x": {
           "field": "diff",
@@ -44,16 +57,17 @@
           "axis": {
             "title": "Win rate vs the 35% ceiling, percentage points",
             "ticks": false,
+            "domain": false,
+            "grid": false,
             "labelPadding": 5,
             "values": [-40, -30, -20, -10, 0, 10, 20],
-            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value",
-            "gridColor": {"expr": "datum.value == 0 ? 'black' : '#d3d3d3'"}
+            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value"
           }
         },
         "color": {
           "condition": [
-            {"test": "datum.diff > 0", "value": "#C0325C"},
-            {"test": "datum.diff <= 0", "value": "rgb(198,198,198)"}
+            {"test": "datum.diff > 0", "value": "#e1262d"},
+            {"test": "datum.diff <= 0", "value": "#3a3a42"}
           ],
           "field": "diff",
           "type": "quantitative",
@@ -66,12 +80,16 @@
       }
     },
     {
+      "mark": {"type": "rule", "color": "#0a0a0f", "strokeWidth": 1.5},
+      "encoding": {"x": {"datum": 0}}
+    },
+    {
       "transform": [
         {"calculate": "datum.win_rate - 35", "as": "diff"},
         {"calculate": "datum.win_rate + '%'", "as": "label"},
         {"filter": "datum.diff > 0"}
       ],
-      "mark": {"type": "text", "align": "left", "dx": 4},
+      "mark": {"type": "text", "align": "left", "dx": 4, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
       "encoding": {
         "y": {
           "field": "topic",
@@ -88,7 +106,7 @@
         {"calculate": "datum.win_rate + '%'", "as": "label"},
         {"filter": "datum.diff <= 0"}
       ],
-      "mark": {"type": "text", "align": "right", "dx": -4},
+      "mark": {"type": "text", "align": "right", "dx": -4, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
       "encoding": {
         "y": {
           "field": "topic",
