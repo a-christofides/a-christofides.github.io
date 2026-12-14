@@ -5,49 +5,114 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="home.css">
     <title>Annaïs Christofides</title>
 </head>
 
 <body>
     <nav class="site-nav">
         <a href="index.html" class="active">Home</a>
+        <a href="lse.html">LSE</a>
+        <span class="soon" title="Coming soon">Georgetown</span>
         <a href="portfolio.html">Portfolio</a>
-        <a href="pp434-class-exercises.html">PP434: Class Exercises</a>
-        <a href="DevolutionDashboard.html">Devolution Dashboard</a>
         <a href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">Resume</a>
     </nav>
 
-    <div class="hero">
-        <div class="headshot">
-            <img src="headshot.jpeg" alt="Photo of Annaïs Christofides">
+    <!-- Top of the page: my name on the left, and three gold star buttons on the right -->
+    <header class="hero-split">
+        <div class="split-left">
+            <h1 class="quiet-name">Annaïs<br>Christofides</h1>
         </div>
-        <div>
-            <h1 class="big">Annaïs Christofides</h1>
-            <p>
-                I am a second year MPA DSPP student with a passion for combining the social sciences with quantitative reasoning.
-            </p>
-            <a class="button" href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">View my resume</a>
-            <a class="button secondary" href="https://www.linkedin.com/in/annaïs">LinkedIn</a>
-        </div>
-    </div>
 
-    <div class="card-grid">
-        <div class="card">
-            <h3>Portfolio</h3>
-            <p>My policy and data work.</p>
-            <a href="portfolio.html">Open the portfolio</a>
+        <!-- Each star is a link. To remove one, delete its whole block. -->
+        <div class="split-right">
+            <a class="star star-main" href="lse.html">
+                <span class="star-body">
+                <svg class="star-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="gold-main" x1="0.05" y1="0" x2="0.95" y2="1">
+                            <stop offset="0" stop-color="#f1dc90" />
+                            <stop offset="0.35" stop-color="#d9bb5a" />
+                            <stop offset="0.65" stop-color="#bf9b36" />
+                            <stop offset="1" stop-color="#dcc06b" />
+                        </linearGradient>
+                        <filter id="metal-main" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.04" numOctaves="4" seed="3" result="noise" />
+                            <feDiffuseLighting in="noise" surfaceScale="1.8" diffuseConstant="1.15" lighting-color="#fff1c2" result="light">
+                                <feDistantLight azimuth="235" elevation="60" />
+                            </feDiffuseLighting>
+                            <feBlend in="SourceGraphic" in2="light" mode="multiply" result="lit" />
+                            <feComposite in="lit" in2="SourceAlpha" operator="in" />
+                        </filter>
+                    </defs>
+                    <path d="M43.40,13.12 Q45.90,7.67 49.31,12.60 L61.43,30.16 Q63.13,32.63 66.10,33.07 L85.60,35.97 Q91.53,36.86 88.05,41.74 L76.59,57.78 Q74.85,60.22 75.52,63.15 L80.71,85.53 Q82.07,91.38 76.47,89.22 L55.02,80.97 Q52.22,79.89 49.57,81.30 L31.82,90.75 Q26.52,93.57 26.52,87.57 L26.53,67.45 Q26.53,64.45 24.30,62.44 L8.19,47.84 Q3.75,43.81 9.51,42.14 L30.39,36.08 Q33.27,35.24 34.52,32.52 Z" fill="url(#gold-main)" filter="url(#metal-main)" />
+                    <path d="M43.40,13.12 Q45.90,7.67 49.31,12.60 L61.43,30.16 Q63.13,32.63 66.10,33.07 L85.60,35.97 Q91.53,36.86 88.05,41.74 L76.59,57.78 Q74.85,60.22 75.52,63.15 L80.71,85.53 Q82.07,91.38 76.47,89.22 L55.02,80.97 Q52.22,79.89 49.57,81.30 L31.82,90.75 Q26.52,93.57 26.52,87.57 L26.53,67.45 Q26.53,64.45 24.30,62.44 L8.19,47.84 Q3.75,43.81 9.51,42.14 L30.39,36.08 Q33.27,35.24 34.52,32.52 Z" fill="none" stroke="#7c5f14" stroke-opacity="0.5" stroke-width="0.8" stroke-linejoin="round" />
+                </svg>
+                    <span class="star-label">See my<br>work</span>
+                </span>
+            </a>
+
+            <a class="star star-resume" href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">
+                <span class="star-body">
+                <svg class="star-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="gold-resume" x1="0.05" y1="0" x2="0.95" y2="1">
+                            <stop offset="0" stop-color="#f1dc90" />
+                            <stop offset="0.35" stop-color="#d9bb5a" />
+                            <stop offset="0.65" stop-color="#bf9b36" />
+                            <stop offset="1" stop-color="#dcc06b" />
+                        </linearGradient>
+                        <filter id="metal-resume" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.06 0.07" numOctaves="4" seed="5" result="noise" />
+                            <feDiffuseLighting in="noise" surfaceScale="1.4" diffuseConstant="1.15" lighting-color="#fff1c2" result="light">
+                                <feDistantLight azimuth="235" elevation="60" />
+                            </feDiffuseLighting>
+                            <feBlend in="SourceGraphic" in2="light" mode="multiply" result="lit" />
+                            <feComposite in="lit" in2="SourceAlpha" operator="in" />
+                        </filter>
+                    </defs>
+                    <path d="M50.10,11.71 Q53.34,6.66 55.86,12.11 L65.13,32.23 Q66.39,34.95 69.24,35.88 L87.62,41.84 Q93.32,43.69 89.15,48.00 L75.73,61.88 Q73.64,64.04 73.88,67.03 L75.69,90.36 Q76.15,96.34 70.98,93.30 L50.81,81.45 Q48.22,79.93 45.39,80.93 L26.05,87.77 Q20.39,89.77 21.38,83.85 L24.76,63.62 Q25.26,60.66 23.41,58.29 L10.55,41.79 Q6.86,37.06 12.80,36.22 L33.52,33.28 Q36.49,32.86 38.11,30.34 Z" fill="url(#gold-resume)" filter="url(#metal-resume)" />
+                    <path d="M50.10,11.71 Q53.34,6.66 55.86,12.11 L65.13,32.23 Q66.39,34.95 69.24,35.88 L87.62,41.84 Q93.32,43.69 89.15,48.00 L75.73,61.88 Q73.64,64.04 73.88,67.03 L75.69,90.36 Q76.15,96.34 70.98,93.30 L50.81,81.45 Q48.22,79.93 45.39,80.93 L26.05,87.77 Q20.39,89.77 21.38,83.85 L24.76,63.62 Q25.26,60.66 23.41,58.29 L10.55,41.79 Q6.86,37.06 12.80,36.22 L33.52,33.28 Q36.49,32.86 38.11,30.34 Z" fill="none" stroke="#7c5f14" stroke-opacity="0.5" stroke-width="0.8" stroke-linejoin="round" />
+                </svg>
+                    <span class="star-label">Resume</span>
+                </span>
+            </a>
+
+            <a class="star star-linkedin" href="https://www.linkedin.com/in/annaïs" target="_blank" rel="noopener">
+                <span class="star-body">
+                <svg class="star-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="gold-linkedin" x1="0.05" y1="0" x2="0.95" y2="1">
+                            <stop offset="0" stop-color="#f1dc90" />
+                            <stop offset="0.35" stop-color="#d9bb5a" />
+                            <stop offset="0.65" stop-color="#bf9b36" />
+                            <stop offset="1" stop-color="#dcc06b" />
+                        </linearGradient>
+                        <filter id="metal-linkedin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.025 0.05" numOctaves="4" seed="9" result="noise" />
+                            <feDiffuseLighting in="noise" surfaceScale="2.2" diffuseConstant="1.15" lighting-color="#fff1c2" result="light">
+                                <feDistantLight azimuth="235" elevation="60" />
+                            </feDiffuseLighting>
+                            <feBlend in="SourceGraphic" in2="light" mode="multiply" result="lit" />
+                            <feComposite in="lit" in2="SourceAlpha" operator="in" />
+                        </filter>
+                    </defs>
+                    <path d="M46.27,13.21 Q49.19,7.97 52.28,13.11 L63.08,31.03 Q64.63,33.60 67.59,34.07 L90.29,37.64 Q96.22,38.57 92.12,42.96 L76.43,59.75 Q74.39,61.94 74.67,64.93 L76.58,84.55 Q77.15,90.52 71.57,88.32 L53.24,81.09 Q50.45,79.98 47.76,81.33 L27.60,91.45 Q22.23,94.14 22.93,88.18 L25.54,65.77 Q25.89,62.79 23.86,60.58 L10.00,45.45 Q5.95,41.02 11.79,39.62 L31.74,34.82 Q34.65,34.12 36.11,31.50 Z" fill="url(#gold-linkedin)" filter="url(#metal-linkedin)" />
+                    <path d="M46.27,13.21 Q49.19,7.97 52.28,13.11 L63.08,31.03 Q64.63,33.60 67.59,34.07 L90.29,37.64 Q96.22,38.57 92.12,42.96 L76.43,59.75 Q74.39,61.94 74.67,64.93 L76.58,84.55 Q77.15,90.52 71.57,88.32 L53.24,81.09 Q50.45,79.98 47.76,81.33 L27.60,91.45 Q22.23,94.14 22.93,88.18 L25.54,65.77 Q25.89,62.79 23.86,60.58 L10.00,45.45 Q5.95,41.02 11.79,39.62 L31.74,34.82 Q34.65,34.12 36.11,31.50 Z" fill="none" stroke="#7c5f14" stroke-opacity="0.5" stroke-width="0.8" stroke-linejoin="round" />
+                </svg>
+                    <span class="star-label">LinkedIn</span>
+                </span>
+            </a>
         </div>
-        <div class="card">
-            <h3>PP434: Class Exercises</h3>
-            <p>Charts from my data visualization course, one for each coding challenge.</p>
-            <a href="pp434-class-exercises.html">See the exercises</a>
-        </div>
-        <div class="card">
-            <h3>Devolution Dashboard</h3>
-            <p>Six charts on gambling and betting sites across UK regions.</p>
-            <a href="DevolutionDashboard.html">Open the dashboard</a>
-        </div>
-    </div>
+    </header>
+
+    <!-- My blurb -->
+    <section class="intro" id="intro">
+        <p class="lede intro-lede">
+            Second-year MPA student in Data Science for Public Policy at the London School of Economics.
+            Georgetown University graduate born and raised in Washington, D.C. Before LSE, I worked with enterprise brands in strategic communications building tools to drive engagement and facilitate grassroots advocacy, both online and offline.
+        </p>
+    </section>
 </body>
 
 </html>
