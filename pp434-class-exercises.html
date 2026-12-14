@@ -10,25 +10,52 @@
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+    <script>
+        // Each chart's script sits next to its chart, but it waits to draw until that tab is opened.
+        // Charts drawn inside a hidden tab can come out the wrong size, so whenShown('cc3', function () { ... })
+        // means "run this the first time the CC3 tab is opened".
+        const shownJobs = {};
+        function whenShown(tabId, job) {
+            (shownJobs[tabId] = shownJobs[tabId] || []).push(job);
+        }
+    </script>
+
 </head>
 
-<body>
+<!-- theme-lse switches the page to the LSE colours: red, black and purple -->
+<body class="theme-lse">
     <nav class="site-nav">
+        <a class="brand" href="index.html">Annaïs Christofides</a>
         <a href="index.html">Home</a>
+        <a href="lse.html" class="active">LSE</a>
+        <span class="soon" title="Coming soon">Georgetown</span>
         <a href="portfolio.html">Portfolio</a>
-        <a href="pp434-class-exercises.html" class="active">PP434: Class Exercises</a>
-        <a href="DevolutionDashboard.html">Devolution Dashboard</a>
         <a href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">Resume</a>
     </nav>
 
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="lse.html">LSE</a> / PP434</p>
+
     <h1 class="big">PP434: Class Exercises</h1>
-    <p class="byline">Annaïs Christofides | <a href="https://www.linkedin.com/in/annaïs">LinkedIn</a></p>
     <h3 class="small">
-        Charts made in PP434: Automated Data Visualization, one section for each coding challenge.
+        Charts made in PP434: Automated Data Visualization, one tab for each coding challenge.
     </h3>
 
+    <!-- The tabs -->
+    <div class="tabs" role="tablist" aria-label="Coding challenges">
+        <button class="tab" role="tab" id="tab-cc1" aria-controls="cc1" data-target="cc1" title="CC1 Hosting" aria-label="CC1 Hosting">1</button>
+        <button class="tab" role="tab" id="tab-cc2" aria-controls="cc2" data-target="cc2" title="CC2 Building" aria-label="CC2 Building">2</button>
+        <button class="tab" role="tab" id="tab-cc3" aria-controls="cc3" data-target="cc3" title="CC3 Policy debate" aria-label="CC3 Policy debate">3</button>
+        <button class="tab" role="tab" id="tab-cc4" aria-controls="cc4" data-target="cc4" title="CC4 Replication" aria-label="CC4 Replication">4</button>
+        <button class="tab" role="tab" id="tab-cc5" aria-controls="cc5" data-target="cc5" title="CC5 Accessing data" aria-label="CC5 Accessing data">5</button>
+        <button class="tab" role="tab" id="tab-cc6" aria-controls="cc6" data-target="cc6" title="CC6 Loops" aria-label="CC6 Loops">6</button>
+        <button class="tab" role="tab" id="tab-cc7" aria-controls="cc7" data-target="cc7" title="CC7 Maps" aria-label="CC7 Maps">7</button>
+        <button class="tab" role="tab" id="tab-cc8" aria-controls="cc8" data-target="cc8" title="CC8 Big data" aria-label="CC8 Big data">8</button>
+        <button class="tab" role="tab" id="tab-cc9" aria-controls="cc9" data-target="cc9" title="CC9 Interactive" aria-label="CC9 Interactive">9</button>
+        <button class="tab" role="tab" id="tab-cc10" aria-controls="cc10" data-target="cc10" title="CC10 Analysis and ML" aria-label="CC10 Analysis and ML">10</button>
+       </div>
+
     <!-- ===================== CC1 ===================== -->
-    <section>
+    <section class="tabpanel" role="tabpanel" id="cc1" aria-labelledby="tab-cc1" hidden>
         <div class="chart-description">
             <h2>CC1. Hosting | A chart from the library</h2>
             <p>
@@ -39,13 +66,15 @@
         <figure id="cc1_chart1"></figure>
 
         <script>
-            let cc1_chart1_spec = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartLine1.json";
-            vegaEmbed('#cc1_chart1', cc1_chart1_spec)
+            whenShown('cc1', function () {
+                let cc1_chart1_spec = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartLine1.json";
+                vegaEmbed('#cc1_chart1', cc1_chart1_spec)
+            });
         </script>
     </section>
 
     <!-- ===================== CC2 ===================== -->
-    <section>
+    <section class="tabpanel" role="tabpanel" id="cc2" aria-labelledby="tab-cc2" hidden>
         <div class="chart-description">
             <h2>CC2. Building | My own charts on unemployment</h2>
         </div>
@@ -53,8 +82,10 @@
         <figure id="cc2_chart1"></figure>
 
         <script>
-            let cc2_chart1_spec = "figure_3.json";
-            vegaEmbed('#cc2_chart1', cc2_chart1_spec)
+            whenShown('cc2', function () {
+                let cc2_chart1_spec = "figure_3.json";
+                vegaEmbed('#cc2_chart1', cc2_chart1_spec)
+            });
         </script>
 
         <div class="chart-description">
@@ -66,8 +97,10 @@
         <figure id="cc2_chart2"></figure>
 
         <script>
-            let cc2_chart2_spec = "figure_4.json";
-            vegaEmbed('#cc2_chart2', cc2_chart2_spec)
+            whenShown('cc2', function () {
+                let cc2_chart2_spec = "figure_4.json";
+                vegaEmbed('#cc2_chart2', cc2_chart2_spec)
+            });
         </script>
 
         <div class="chart-description">
@@ -78,7 +111,7 @@
     </section>
 
     <!-- ===================== CC3 ===================== -->
-    <section>
+    <section class="tabpanel" role="tabpanel" id="cc3" aria-labelledby="tab-cc3" hidden>
         <div class="chart-description">
             <h2>CC3. Policy debate | Betting on military action</h2>
             <p>
@@ -86,17 +119,26 @@
             </p>
         </div>
 
-        <div class="chart-row">
-            <figure id="cc3_chart1"></figure>
-            <figure id="cc3_chart2"></figure>
+        <div class="compare-row">
+            <div class="compare-box">
+                <h4 class="compare-caption">Chart 1: how often longshot bets won</h4>
+                <figure class="compare-figure" id="cc3_chart1"></figure>
+            </div>
+
+            <div class="compare-box">
+                <h4 class="compare-caption">Chart 2: near-perfect bettors and insider risk</h4>
+                <figure class="compare-figure" id="cc3_chart2"></figure>
+            </div>
         </div>
 
         <script>
-            let cc3_chart1_spec = "pm_chart1.json";
-            let cc3_chart2_spec = "pm_chart2.json";
+            whenShown('cc3', function () {
+                let cc3_chart1_spec = "pm_chart1.json";
+                let cc3_chart2_spec = "pm_chart2.json";
 
-            vegaEmbed('#cc3_chart1', cc3_chart1_spec)
-            vegaEmbed('#cc3_chart2', cc3_chart2_spec)
+                vegaEmbed('#cc3_chart1', cc3_chart1_spec)
+                vegaEmbed('#cc3_chart2', cc3_chart2_spec)
+            });
         </script>
 
         <div class="chart-description">
@@ -119,7 +161,7 @@
     </section>
 
     <!-- ===================== CC4 ===================== -->
-    <section>
+    <section class="tabpanel" role="tabpanel" id="cc4" aria-labelledby="tab-cc4" hidden>
         <div class="chart-description">
             <h2>CC4. Replication</h2>
             <p>
@@ -127,21 +169,35 @@
             </p>
         </div>
 
-        <div class="chart-row">
-            <figure>
-                <img src="pew_original.png" width="360" alt="Original Pew Research Center line chart of monthly prediction market trading volume, July 2024 to July 2026">
-            </figure>
-            <figure id="cc4_replica"></figure>
+        <!-- The original and my replica, side by side so they can be compared -->
+        <div class="compare-row">
+            <div class="compare-box">
+                <h4 class="compare-caption">Original: screenshot of the Pew Research Center chart</h4>
+                <figure class="compare-figure">
+                    <img src="pew_original.png" alt="Original Pew Research Center line chart of monthly prediction market trading volume, July 2024 to July 2026">
+                </figure>
+            </div>
+
+            <div class="compare-box">
+                <h4 class="compare-caption">Replica: rebuilt in code with Vega-Lite</h4>
+                <figure class="compare-figure" id="cc4_replica"></figure>
+            </div>
         </div>
 
-        <figure id="cc4_improved"></figure>
+        <!-- My improved version, larger and in the middle -->
+        <div class="compare-box compare-wide">
+            <h4 class="compare-caption">My improved version</h4>
+            <figure class="compare-figure" id="cc4_improved"></figure>
+        </div>
 
         <script>
-            let cc4_replica_spec = "pm_chart3.json";
-            let cc4_improved_spec = "pm_chart4.json";
+            whenShown('cc4', function () {
+                let cc4_replica_spec = "pm_chart3.json";
+                let cc4_improved_spec = "pm_chart4.json";
 
-            vegaEmbed('#cc4_replica', cc4_replica_spec)
-            vegaEmbed('#cc4_improved', cc4_improved_spec)
+                vegaEmbed('#cc4_replica', cc4_replica_spec)
+                vegaEmbed('#cc4_improved', cc4_improved_spec)
+            });
         </script>
 
         <div class="chart-description">
@@ -155,49 +211,72 @@
         </div>
     </section>
 
-        <!-- ===================== CC5 ===================== -->
-    <section>
+    <!-- ===================== CC5 ===================== -->
+    <section class="tabpanel" role="tabpanel" id="cc5" aria-labelledby="tab-cc5" hidden>
         <h2>CC5. Accessing data | API and Scraper</h2>
 
         <h3>API task: World Bank bribery data</h3>
         <div id="api_chart"></div>
 
         <script>
-        var apiSpec = {
-          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-          "width": 500,
-          "height": 360,
-          "title": "Bribery incidence among firms (% of firms)",
+            whenShown('cc5', function () {
+                var apiSpec = {
+                  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                  "width": 500,
+                  "height": 360,
+                  "background": "transparent",
+                  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
+                  "config": {
+                    "font": "DM Sans",
+                    "title": {"font": "Instrument Serif", "fontSize": 26, "fontWeight": "normal", "color": "#0a0a0f", "subtitleFont": "DM Sans", "subtitleColor": "#5b5b66", "subtitleFontSize": 14, "subtitlePadding": 6, "anchor": "middle", "offset": 16},
+                    "axis": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "view": {"stroke": null}
+                  },
+                  "title": {
+                    "text": "Bribery incidence among firms (% of firms)",
+                    "subtitle": "Latest survey year for each country. Red: the highest share. Source: World Bank."
+                  },
 
-          // The data comes live from the World Bank API.
-          // "property": "1" means "use the second part of the reply", which is the data itself.
-          "data": {
-            "url": "https://api.worldbank.org/v2/country/mex;bra;ind;nga;zaf;col;per;idn;ken;arg;tur;phl/indicator/IC.FRM.BRIB.ZS?format=json&per_page=1000&mrnev=1",
-            "format": { "type": "json", "property": "1" }
-          },
+                  // The data comes live from the World Bank API.
+                  // "property": "1" means "use the second part of the reply", which is the data itself.
+                  "data": {
+                    "url": "https://api.worldbank.org/v2/country/mex;bra;ind;nga;zaf;col;per;idn;ken;arg;tur;phl/indicator/IC.FRM.BRIB.ZS?format=json&per_page=1000&mrnev=1",
+                    "format": { "type": "json", "property": "1" }
+                  },
 
-          "mark": { "type": "bar", "color": "#a3174f" },
+                  // Finds the highest value, so that one bar can be coloured red
+                  "transform": [
+                    { "joinaggregate": [{ "op": "max", "field": "value", "as": "max_value" }] }
+                  ],
 
-          // Which column goes on which axis
-          // "country.value" means: the "value" inside the "country" box
-          "encoding": {
-            "y": { "field": "country.value", "type": "nominal", "sort": "-x", "title": null },
-            "x": { "field": "value", "type": "quantitative", "title": "% of firms" },
-            "tooltip": [
-              { "field": "country.value", "type": "nominal", "title": "Country" },
-              { "field": "date", "type": "nominal", "title": "Survey year" },
-              { "field": "value", "type": "quantitative", "title": "% of firms", "format": ".1f" }
-            ]
-          }
-        };
-        vegaEmbed("#api_chart", apiSpec);
+                  "mark": { "type": "bar" },
+
+                  // Which column goes on which axis
+                  // "country.value" means: the "value" inside the "country" box
+                  "encoding": {
+                    "y": { "field": "country.value", "type": "nominal", "sort": "-x", "title": null },
+                    "x": { "field": "value", "type": "quantitative", "title": "% of firms" },
+                    "color": {
+                      "condition": { "test": "datum.value === datum.max_value", "value": "#e1262d" },
+                      "value": "#3a3a42"
+                    },
+                    "tooltip": [
+                      { "field": "country.value", "type": "nominal", "title": "Country" },
+                      { "field": "date", "type": "nominal", "title": "Survey year" },
+                      { "field": "value", "type": "quantitative", "title": "% of firms", "format": ".1f" }
+                    ]
+                  }
+                };
+                vegaEmbed("#api_chart", apiSpec);
+            });
         </script>
 
-        <p><strong>How the API works.</strong> The base URL is https://api.worldbank.org/v2, where v2 is the current version of the API. After it come the countries (/country/ followed by codes separated by semicolons, such as mex;bra;ind for Mexico, Brazil and India, etc), the indicator code (/indicator/IC.FRM.BRIB.ZS, the share of firms asked to pay a bribe), and the options after a question mark: format=json for JSON, per_page=1000 for up to 1,000 rows, and mrnev=1 for each country's most recent non-empty value. The full URL below has twelve countries.</p>
-        <p><strong>What comes back.</strong> A JSON list with two parts, [metadata, data]. The data is nearly tidy, with one row per country in its latest survey year, but the country name is nested inside each row. In the chart, "property" tells Vega to read the data part, and country.value reaches the name.</p>
-        <p><strong>Full URL used in the chart:</strong><br>
-
-        <code>https://api.worldbank.org/v2/country/mex;bra;ind;nga;zaf;col;per;idn;ken;arg;tur;phl/indicator/IC.FRM.BRIB.ZS?format=json&amp;per_page=1000&amp;mrnev=1</code></p>
+        <div class="text-card">
+            <p><strong>How the API works.</strong> The base URL is https://api.worldbank.org/v2, where v2 is the current version of the API. After it come the countries (/country/ followed by codes separated by semicolons, such as mex;bra;ind for Mexico, Brazil and India, etc), the indicator code (/indicator/IC.FRM.BRIB.ZS, the share of firms asked to pay a bribe), and the options after a question mark: format=json for JSON, per_page=1000 for up to 1,000 rows, and mrnev=1 for each country's most recent non-empty value. The full URL below has twelve countries.</p>
+            <p><strong>What comes back.</strong> A JSON list with two parts, [metadata, data]. The data is nearly tidy, with one row per country in its latest survey year, but the country name is nested inside each row. In the chart, "property" tells Vega to read the data part, and country.value reaches the name.</p>
+            <p><strong>Full URL used in the chart:</strong><br>
+            <code>https://api.worldbank.org/v2/country/mex;bra;ind;nga;zaf;col;per;idn;ken;arg;tur;phl/indicator/IC.FRM.BRIB.ZS?format=json&amp;per_page=1000&amp;mrnev=1</code></p>
+        </div>
 
         <h3>Scraper task: who offers betting odds, by region</h3>
 
@@ -207,46 +286,59 @@
         <div id="scraper_chart"></div>
 
         <script>
-        var scraperSpec = {
-          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-          "width": 450,
-          "height": 350,
-          "title": "Bookmakers listed by The Odds API, by region",
+            whenShown('cc5', function () {
+                var scraperSpec = {
+                  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                  "width": 450,
+                  "height": 350,
+                  "background": "transparent",
+                  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
+                  "config": {
+                    "font": "DM Sans",
+                    "title": {"font": "Instrument Serif", "fontSize": 26, "fontWeight": "normal", "color": "#0a0a0f", "subtitleFont": "DM Sans", "subtitleColor": "#5b5b66", "subtitleFontSize": 14, "subtitlePadding": 6, "anchor": "middle", "offset": 16},
+                    "axis": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "legend": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f"},
+                    "view": {"stroke": null}
+                  },
+                  "title": {
+                    "text": "Bookmakers listed by The Odds API, by region",
+                    "subtitle": "Each bar counts the companies listed in one region. Source: The Odds API."
+                  },
 
-          // The data is the CSV file made in my Colab notebook
-          "data": { "url": "https://raw.githubusercontent.com/a-christofides/a-christofides.github.io/refs/heads/main/bookmakers_tidy_v2.csv" },
+                  // The data is the CSV file made in my Colab notebook
+                  "data": { "url": "https://raw.githubusercontent.com/a-christofides/a-christofides.github.io/refs/heads/main/bookmakers_tidy_v2.csv" },
 
-          "mark": "bar",
+                  "mark": "bar",
 
-          "encoding": {
-            // Each bar is one region (region_name was made in the notebook)
-            "y": { "field": "region_name", "type": "nominal", "sort": "-x", "title": "Regions", "axis": { "labelLimit": 300 } },
-            // Bar length = how many rows (companies) each region has
-            "x": { "aggregate": "count", "type": "quantitative", "title": "Number of bookmakers listed" },
-            // Colour of each bar shows the type of company
-            "color": {
-              "field": "type",
-              "type": "nominal",
-              "title": "Type of company",
-              "scale": {
-                "domain": ["Sportsbook", "DFS site", "Exchange"],
-                "range": ["#a3174f", "#e07aa3", "#3d0d26"]
-              }
-            }
-          }
-        };
-        vegaEmbed("#scraper_chart", scraperSpec);
+                  "encoding": {
+                    // Each bar is one region (region_name was made in the notebook)
+                    "y": { "field": "region_name", "type": "nominal", "sort": "-x", "title": "Regions", "axis": { "labelLimit": 300 } },
+                    // Bar length = how many rows (companies) each region has
+                    "x": { "aggregate": "count", "type": "quantitative", "title": "Number of bookmakers listed" },
+                    // Colour of each bar shows the type of company
+                    "color": {
+                      "field": "type",
+                      "type": "nominal",
+                      "title": "Type of company",
+                      "scale": {
+                        "domain": ["Sportsbook", "DFS site", "Exchange"],
+                        "range": ["#3a3a42", "#e1262d", "#a9a9a1"]
+                      }
+                    }
+                  }
+                };
+                vegaEmbed("#scraper_chart", scraperSpec);
+            });
         </script>
 
-        <p>Scraped bookmaker tables from The Odds API using BeautifulSoup. Challenge: "opens new window" text was stuck to every name, so I stripped it out.</p>
-
-        <p><strong>What is a bookmaker?</strong> A bookmaker is a company that sets odds on an outcome and takes bets on it. Sportsbooks take the other side of each bet, while exchanges match bettors against each other and charge a fee. The Odds API calls all of these bookmakers, so I use the same word here, and each row counts one company listed in one region.</p>
-
-        <p><strong>Why this matters for my research.</strong> My research asks whether regulators should restrict prediction markets. In this data, exchanges like Kalshi and Polymarket sit in the same list as ordinary sportsbooks, which shows how blurred the line between betting and prediction markets has become. However, exchanges are a small share of the listings, and this is one company's coverage, so it cannot show the size of the whole market.</p>
+        <div class="text-card">
+            <p>Scraped bookmaker tables from The Odds API using BeautifulSoup. Challenge: "opens new window" text was stuck to every name, so I stripped it out.</p>
+            <p><strong>What is a bookmaker?</strong> A bookmaker is a company that sets odds on an outcome and takes bets on it. Sportsbooks take the other side of each bet, while exchanges match bettors against each other and charge a fee. The Odds API calls all of these bookmakers, so I use the same word here, and each row counts one company listed in one region.</p>
+        </div>
     </section>
 
     <!-- ===================== CC6 ===================== -->
-    <section>
+    <section class="tabpanel" role="tabpanel" id="cc6" aria-labelledby="tab-cc6" hidden>
         <div class="chart-description">
             <h2>CC6. Loops | Gambling across UK regions</h2>
             <p>
@@ -256,11 +348,468 @@
                 <a href="DevolutionDashboard.html">Open the UK devolution dashboard</a>
             </p>
             <p>
-                In order to stay on theme with my intended policy direction, I wanted to continue looking at gambling markets in the UK. I compared Scotland, Wales and Northern Ireland, which have their own governments, with London and two English regions, to see whether the number of gambling sites moved the same way. In all six regions there were fewer sites in 2026 than in 2010. However, these figures count sites, not betting activity, and prediction markets are online, so the dashboard cannot speak to them directly. I also have not tested whether any change is linked to devolution itself.
+                With the rise of prediction markets like Kalshi and Polymarket in the United States, I wanted to look at the UK gambling market and see if there are any similarities. In all six regions there were fewer sites in 2026 than in 2010, however, it's important to note that these figures only count sites, not betting activity. As such, the dashboard cannot speak to the shift in betting activity generally. Further, it's difficult to assess from this data whether or not any change is linked to devolution itself, that would require extended research.
             </p>
         </div>
     </section>
 
+    <!-- ===================== CC7 ===================== -->
+    <section class="tabpanel" role="tabpanel" id="cc7" aria-labelledby="tab-cc7" hidden>
+        <h2>CC7. Maps: base maps and choropleths</h2>
+        <p>Falling birth rates are a main driver of the drop in children enrolled in primary schools across the UK, though local factors such as families moving also matter, especially in London. Map 1 shows how far pupil numbers have fallen, and Map 2 shows the change in the number of primary schools, a proxy for closures.</p>
+
+        <script>
+          // Draws each label twice: a thick white outline underneath, then the dark text on top
+          function labelLayers(values, opts) {
+            var base = { "type": "text", "fontSize": 13, "fontWeight": "bold" };
+            var halo = Object.assign({}, base, opts, { "color": "white", "stroke": "white", "strokeWidth": 4, "strokeJoin": "round" });
+            var txt = Object.assign({}, base, opts, { "color": "#222222" });
+            var enc = {
+              "longitude": { "field": "lon", "type": "quantitative" },
+              "latitude": { "field": "lat", "type": "quantitative" },
+              "text": { "field": "label", "type": "nominal" }
+            };
+            return [
+              { "data": { "values": values }, "mark": halo, "encoding": enc },
+              { "data": { "values": values }, "mark": txt, "encoding": enc }
+            ];
+          }
+        </script>
+
+        <!-- MAP 1: COORDINATES MAP (1st point) -->
+        <h3>Map 1: Coordinates map</h3>
+        <div style="max-width:100%; overflow-x:auto;">
+          <div id="map1"></div>
+        </div>
+        <p>Greater Manchester's primary pupils fell 3.4% since 2016/17, above England's 1% but well below London's 9%.</p>
+
+        <script>
+          whenShown('cc7', function () {
+            var map1 = {
+              "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+              "width": 560,
+              "height": 620,
+              "background": "transparent",
+              "view": { "stroke": null },
+              "title": {
+                "text": "Fall in primary pupil numbers, 2016 to 2025",
+                "subtitle": [
+                  "% change. Sources: IFS (2025); DfE (Greater Manchester, 2016/17 to 2025/26).",
+                  "Dashed ring = no figure available (Northern Ireland)."
+                ],
+                "anchor": "start",
+                "fontSize": 16,
+                "subtitleFontSize": 12,
+                "subtitleColor": "#444444"
+              },
+              "projection": { "type": "mercator" },
+              "layer": [
+                {
+                  "data": {
+                    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2021.json",
+                    "format": { "type": "topojson", "feature": "geog" }
+                  },
+                  "mark": { "type": "geoshape", "fill": "#ececea", "stroke": "#8a8a94", "strokeWidth": 0.5 }
+                },
+                {
+                  "data": {
+                    "values": [
+                      { "place": "Edinburgh (Scotland)", "lat": 55.9533, "lon": -3.1883, "change": -3, "fall": 3 },
+                      { "place": "Cardiff (Wales)", "lat": 51.4816, "lon": -3.1791, "change": -4, "fall": 4 },
+                      { "place": "London", "lat": 51.5072, "lon": -0.1276, "change": -9, "fall": 9 },
+                      { "place": "Greater Manchester", "lat": 53.4808, "lon": -2.2426, "change": -3.4, "fall": 3.4 },
+                      { "place": "England overall", "lat": 52.6, "lon": -1.0, "change": -1, "fall": 1 }
+                    ]
+                  },
+                  "mark": { "type": "circle", "color": "#d0202e", "opacity": 0.8 },
+                  "encoding": {
+                    "longitude": { "field": "lon", "type": "quantitative" },
+                    "latitude": { "field": "lat", "type": "quantitative" },
+                    "size": {
+                      "field": "fall",
+                      "type": "quantitative",
+                      "scale": { "domain": [0, 10], "range": [200, 3500] },
+                      "legend": {
+                        "title": ["Fall in primary", "pupils (%)"],
+                        "orient": "top-right",
+                        "values": [1, 3, 5, 9],
+                        "symbolFillColor": "#d0202e",
+                        "symbolOpacity": 0.8,
+                        "titleFontSize": 12,
+                        "labelFontSize": 12
+                      }
+                    },
+                    "tooltip": [
+                      { "field": "place", "type": "nominal", "title": "Place" },
+                      { "field": "change", "type": "quantitative", "title": "% change in primary pupils" }
+                    ]
+                  }
+                },
+                {
+                  "data": {
+                    "values": [
+                      { "place": "Belfast (Northern Ireland): no figure", "lat": 54.5973, "lon": -5.9301 }
+                    ]
+                  },
+                  "mark": { "type": "circle", "filled": false, "stroke": "#666666", "strokeWidth": 2, "strokeDash": [4, 3], "size": 500 },
+                  "encoding": {
+                    "longitude": { "field": "lon", "type": "quantitative" },
+                    "latitude": { "field": "lat", "type": "quantitative" },
+                    "tooltip": [{ "field": "place", "type": "nominal", "title": "Place" }]
+                  }
+                }
+              ]
+                .concat(labelLayers([
+                  { "label": "Edinburgh -3%", "lat": 55.9533, "lon": -3.1883 },
+                  { "label": "England overall -1%", "lat": 52.6, "lon": -1.0 },
+                  { "label": "Belfast (no figure)", "lat": 54.5973, "lon": -5.9301 }
+                ], { "align": "left", "dx": 28 }))
+                .concat(labelLayers([
+                  { "label": "Cardiff -4%", "lat": 51.4816, "lon": -3.1791 },
+                  { "label": "Greater Manchester -3.4%", "lat": 53.4808, "lon": -2.2426 }
+                ], { "align": "right", "dx": -28 }))
+                .concat(labelLayers([
+                  { "label": "London -9%", "lat": 51.5072, "lon": -0.1276 }
+                ], { "align": "center", "dy": 46 }))
+            };
+            vegaEmbed('#map1', map1);
+          });
+        </script>
+
+        <!-- MAP 2: CHOROPLETH (2nd point) -->
+        <h3>Map 2: Choropleth</h3>
+        <div style="max-width:100%; overflow-x:auto;">
+          <div id="map2"></div>
+        </div>
+        <p>Primary schools fell most in Wales and Northern Ireland, less in Scotland and barely in England, though pupil numbers are falling across the UK.</p>
+
+        <script>
+          whenShown('cc7', function () {
+            var map2 = {
+              "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+              "width": 560,
+              "height": 620,
+              "background": "transparent",
+              "view": { "stroke": null },
+              "title": {
+                "text": "Change in number of primary schools, 2016 to 2025",
+                "subtitle": [
+                  "Net % change in number of primary schools",
+                  "(closures minus openings). Source: IFS (2025).",
+                  "England is one national figure (close to zero)."
+                ],
+                "anchor": "start",
+                "fontSize": 16,
+                "subtitleFontSize": 12,
+                "subtitleColor": "#444444"
+              },
+              "projection": { "type": "mercator" },
+              "layer": [
+                {
+                  "data": {
+                    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2021.json",
+                    "format": { "type": "topojson", "feature": "geog" }
+                  },
+                  "transform": [
+                    {
+                      "lookup": "properties.id",
+                      "from": {
+                        "data": {
+                          "values": [
+                            { "id": "TLC", "region": "North East (England)", "value": 0 },
+                            { "id": "TLD", "region": "North West (England)", "value": 0 },
+                            { "id": "TLE", "region": "Yorkshire and The Humber (England)", "value": 0 },
+                            { "id": "TLF", "region": "East Midlands (England)", "value": 0 },
+                            { "id": "TLG", "region": "West Midlands (England)", "value": 0 },
+                            { "id": "TLH", "region": "East of England (England)", "value": 0 },
+                            { "id": "TLI", "region": "London (England)", "value": 0 },
+                            { "id": "TLJ", "region": "South East (England)", "value": 0 },
+                            { "id": "TLK", "region": "South West (England)", "value": 0 },
+                            { "id": "TLL", "region": "Wales", "value": -7 },
+                            { "id": "TLM", "region": "Scotland", "value": -3 },
+                            { "id": "TLN", "region": "Northern Ireland", "value": -6 }
+                          ]
+                        },
+                        "key": "id",
+                        "fields": ["region", "value"]
+                      }
+                    }
+                  ],
+                  "mark": { "type": "geoshape", "stroke": "white", "strokeWidth": 0.7 },
+                  "encoding": {
+                    "color": {
+                      "field": "value",
+                      "type": "quantitative",
+                      "scale": { "scheme": "reds", "reverse": true, "domain": [-8, 0] },
+                      "legend": {
+                        "title": ["% change in", "primary schools"],
+                        "orient": "top-right",
+                        "gradientLength": 180,
+                        "titleFontSize": 12,
+                        "labelFontSize": 12,
+                        "values": [-8, -6, -4, -2, 0]
+                      }
+                    },
+                    "tooltip": [
+                      { "field": "region", "type": "nominal", "title": "Region" },
+                      { "field": "value", "type": "quantitative", "title": "% change in primary schools" }
+                    ]
+                  }
+                }
+              ]
+                .concat(labelLayers([{ "label": "N. Ireland -6%", "lat": 54.65, "lon": -8.3 }], { "align": "right", "dx": -4 }).slice(1))
+                .concat(labelLayers([{ "label": "Wales -7%", "lat": 52.3, "lon": -5.4 }], { "align": "right", "dx": -4 }).slice(1))
+                .concat(labelLayers([
+                  { "label": "Scotland -3%", "lat": 57.0, "lon": -4.4 },
+                  { "label": "England about 0%", "lat": 52.6, "lon": -0.6 }
+                ], { "align": "center" }).slice(1))
+            };
+            vegaEmbed('#map2', map2);
+          });
+        </script>
+
+        <p style="font-size:0.85em; margin-top:24px;">
+          Sources: Institute for Fiscal Studies (2025), demographic change and schools across the UK (nation and London figures).
+          Greater Manchester: own calculation from the Department for Education, Schools, pupils and their characteristics,
+          state-funded primary headcount for the ten boroughs, 2016/17 to 2025/26. Northern Ireland pupil figure not available.
+          Birth-rate context: Department for Education, National pupil projections; National Audit Office (2026), Responding to
+          changing demand for school places; Education Policy Institute (2025) analysis of falling primary pupil numbers in London.
+        </p>
+    </section>
+
+    <!-- ===================== CC8 ===================== -->
+    <section class="tabpanel" role="tabpanel" id="cc8" aria-labelledby="tab-cc8" hidden>
+        <div class="chart-description">
+            <h2>CC8. Big Data | Extracting a story from millions of prices</h2>
+            <p>
+                Leaning on in-class colab notebooks, and LSE Growth Lab data, I chose to focus on the change in price of frozen Yorkshire pudding both over time and across regions. To do so, I firstly filtered the provided data to only show me frozen Yorkshire pudding (9,752 prices), then collapsed them into monthly medians and regional medians. Chart 1 shows the price over time; chart 2 shows price changes by region, 2022 to 2025.
+            </p>
+        </div>
+
+        <figure id="cc8_chart1"></figure>
+
+        <script>
+            whenShown('cc8', function () {
+                vegaEmbed('#cc8_chart1', "CC8/pudding_price_range.json");
+            });
+        </script>
+
+        <figure id="cc8_chart2"></figure>
+
+        <script>
+            whenShown('cc8', function () {
+                vegaEmbed('#cc8_chart2', "CC8/pudding_region_change.json");
+            });
+        </script>
+
+        <div class="chart-description">
+            <p>
+                Source: LSE Growth Lab
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================== CC9 ===================== -->
+    <section class="tabpanel" role="tabpanel" id="cc9" aria-labelledby="tab-cc9" hidden>
+        <div class="chart-description">
+            <h2>CC9. Interactive charts | Yorkshire pudding prices by region</h2>
+            <p>
+                Two interactive charts leaning on the discovery from the task above. Chart 1 allows you to choose a region to compare its prices with the UK, and chart 2 lets you drag the slider to see how regional prices changed year by year.
+            </p>
+        </div>
+
+        <figure id="cc9_chart1"></figure>
+
+        <script>
+            whenShown('cc9', function () {
+                vegaEmbed('#cc9_chart1', "CC8/pudding_region_dropdown.json");
+            });
+        </script>
+
+        <figure id="cc9_chart2"></figure>
+
+            <script>
+            whenShown('cc9', function () {
+                vegaEmbed('#cc9_chart2', "CC8/pudding_year_slider.json");
+            });
+        </script>
+    </section>
+
+    <!-- ===================== CC10 ===================== -->
+    <section class="tabpanel" role="tabpanel" id="cc10" aria-labelledby="tab-cc10" hidden>
+        <div class="chart-description">
+            <h2>CC10. Advanced Analysis and Machine Learning | Births and public school enrollment</h2>
+            <p>
+                Hypothesis: States with steeper birth declines lost more public school enrollment between 2019 and 2024.
+            </p>
+        </div>
+
+        <div class="chart-row">
+            <figure id="cc10_chart1"></figure>
+            <div class="key">
+                <h4 class="key-title">How to read this</h4>
+                <div class="key-card">
+                    <span class="swatch swatch-dot" aria-hidden="true"></span>
+                    <p>Each dot is a state.</p>
+                </div>
+                <div class="key-card">
+                    <span class="swatch swatch-picked" aria-hidden="true"></span>
+                    <p>Pick a state in the dropdown to highlight it.</p>
+                </div>
+                <div class="key-card">
+                    <span class="swatch swatch-line" aria-hidden="true"></span>
+                    <p>The dashed line is the line of best fit.</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            whenShown('cc10', function () {
+                let cc10_chart1_spec = {
+                    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                    "data": {"values": [{"state":"AK","birth_change":-13.82,"enroll_change":-1.6},{"state":"AL","birth_change":-1.36,"enroll_change":0.92},{"state":"AR","birth_change":-5.06,"enroll_change":-1.14},{"state":"AZ","birth_change":-8.65,"enroll_change":-4.22},{"state":"CA","birth_change":-11.22,"enroll_change":-5.62},{"state":"CO","birth_change":-4.5,"enroll_change":-5.27},{"state":"CT","birth_change":-5.59,"enroll_change":-2.92},{"state":"DC","birth_change":-4.52,"enroll_change":4.82},{"state":"DE","birth_change":-3.74,"enroll_change":1.59},{"state":"FL","birth_change":0.01,"enroll_change":0.04},{"state":"GA","birth_change":-3.49,"enroll_change":-1.41},{"state":"HI","birth_change":-9.45,"enroll_change":-7.74},{"state":"IA","birth_change":-5.14,"enroll_change":-2.52},{"state":"ID","birth_change":-3.55,"enroll_change":1.46},{"state":"IL","birth_change":-11.62,"enroll_change":-5.16},{"state":"IN","birth_change":-3.83,"enroll_change":-1.07},{"state":"KS","birth_change":-9.76,"enroll_change":-3.28},{"state":"KY","birth_change":-5.52,"enroll_change":-5.02},{"state":"LA","birth_change":-8.61,"enroll_change":-6.14},{"state":"MA","birth_change":-3.88,"enroll_change":-4.53},{"state":"MD","birth_change":-5.06,"enroll_change":-1.97},{"state":"ME","birth_change":-7.24,"enroll_change":-7.2},{"state":"MI","birth_change":-5.67,"enroll_change":-4.81},{"state":"MN","birth_change":-5.55,"enroll_change":-1.91},{"state":"MO","birth_change":-4.29,"enroll_change":-2.35},{"state":"MS","birth_change":-5.42,"enroll_change":-7.33},{"state":"MT","birth_change":-10.88,"enroll_change":-1.81},{"state":"NC","birth_change":-1.86,"enroll_change":-0.32},{"state":"ND","birth_change":-7.97,"enroll_change":3.1},{"state":"NE","birth_change":-7.61,"enroll_change":0.18},{"state":"NH","birth_change":-3.76,"enroll_change":-7.44},{"state":"NJ","birth_change":-3.6,"enroll_change":-1.2},{"state":"NM","birth_change":-11.87,"enroll_change":-7.28},{"state":"NV","birth_change":-2.2,"enroll_change":-3.9},{"state":"NY","birth_change":-7.22,"enroll_change":-6.14},{"state":"OH","birth_change":-3.59,"enroll_change":-1.44},{"state":"OK","birth_change":-7.87,"enroll_change":-0.9},{"state":"OR","birth_change":-8.12,"enroll_change":-6.62},{"state":"PA","birth_change":-5.65,"enroll_change":-2.37},{"state":"RI","birth_change":-5.99,"enroll_change":-5.28},{"state":"SC","birth_change":-1.02,"enroll_change":1.26},{"state":"SD","birth_change":-6.79,"enroll_change":0.8},{"state":"TN","birth_change":-1.41,"enroll_change":-1.1},{"state":"TX","birth_change":-5.54,"enroll_change":0.91},{"state":"UT","birth_change":-8.46,"enroll_change":-0.01},{"state":"VA","birth_change":-5.68,"enroll_change":-3.06},{"state":"VT","birth_change":-12.54,"enroll_change":-6.18},{"state":"WA","birth_change":-4.17,"enroll_change":-4.17},{"state":"WI","birth_change":-5.79,"enroll_change":-5.77},{"state":"WV","birth_change":-10.66,"enroll_change":-8.1},{"state":"WY","birth_change":-14.7,"enroll_change":-4.97}]},
+                    "width": 640,
+                    "height": 440,
+                    "background": "transparent",
+                    "padding": {"top": 30, "left": 10, "right": 10, "bottom": 10},
+                    "config": {
+                        "font": "Instrument Sans",
+                        "title": {"font": "Instrument Serif", "fontSize": 32, "fontWeight": "normal", "color": "#0a0a0f", "subtitleFont": "Instrument Sans", "subtitleColor": "#5b5b66", "subtitleFontSize": 16, "subtitlePadding": 6, "anchor": "middle", "offset": 18},
+                        "view": {"stroke": null}
+                    },
+                    "title": {
+                        "text": "Births and public school enrollment, by state",
+                        "subtitle": "Are falling births associated with falling public school enrollment?*"
+                    },
+                    "params": [{
+                        "name": "highlight",
+                        "value": "None",
+                        "bind": {
+                            "input": "select",
+                            "name": "Highlight a state: ",
+                            "options": ["None","AK","AL","AR","AZ","CA","CO","CT","DC","DE","FL","GA","HI","IA","ID","IL","IN","KS","KY","LA","MA","MD","ME","MI","MN","MO","MS","MT","NC","ND","NE","NH","NJ","NM","NV","NY","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VA","VT","WA","WI","WV","WY"]
+                        }
+                    }],
+                                       "layer": [
+                        {
+                            "mark": {"type": "circle", "size": 60, "color": "#b4a0d1", "opacity": 0.8},
+                            "encoding": {
+                                "x": {"field": "birth_change", "type": "quantitative", "title": "Change in babies born, 2014 to 2019 (%)", "scale": {"zero": false}},
+                                "y": {"field": "enroll_change", "type": "quantitative", "title": "Change in public school students, 2019 to 2024 (%)"},
+                                "tooltip": [
+                                    {"field": "state", "type": "nominal", "title": "State"},
+                                    {"field": "birth_change", "type": "quantitative", "format": ".1f", "title": "Change in births (%)"},
+                                    {"field": "enroll_change", "type": "quantitative", "format": ".1f", "title": "Change in enrollment (%)"}
+                                ]                            }
+                        },
+                        {
+                            "transform": [{"regression": "enroll_change", "on": "birth_change"}],
+                            "mark": {"type": "line", "color": "#5b2a86", "strokeDash": [6, 3], "strokeWidth": 2},
+                            "encoding": {
+                                "x": {"field": "birth_change", "type": "quantitative"},
+                                "y": {"field": "enroll_change", "type": "quantitative"}
+                            }
+                        },
+                        {
+                            "transform": [{"filter": "datum.state === highlight"}],
+                            "mark": {"type": "circle", "size": 320, "color": "#e1262d", "opacity": 1, "stroke": "#0a0a0f", "strokeWidth": 1.5},
+                            "encoding": {
+                                "x": {"field": "birth_change", "type": "quantitative"},
+                                "y": {"field": "enroll_change", "type": "quantitative"},
+                                "tooltip": [
+                                    {"field": "state", "type": "nominal", "title": "State"},
+                                    {"field": "birth_change", "type": "quantitative", "format": ".1f", "title": "Change in births (%)"},
+                                    {"field": "enroll_change", "type": "quantitative", "format": ".1f", "title": "Change in enrollment (%)"}
+                                ]
+                            }
+                        },                      {
+                            "transform": [{"filter": "datum.state === highlight"}],
+                            "mark": {"type": "text", "dy": -20, "fontSize": 14, "fontWeight": "bold", "color": "#f1f3f5", "stroke": "#f7f7f4", "strokeWidth": 4, "strokeJoin": "round"},
+                            "encoding": {
+                                "x": {"field": "birth_change", "type": "quantitative"},
+                                "y": {"field": "enroll_change", "type": "quantitative"},
+                                "text": {"field": "state", "type": "nominal"}
+                            }
+                        },
+                        {
+                            "transform": [{"filter": "datum.state === highlight"}],
+                            "mark": {"type": "text", "dy": -20, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
+                            "encoding": {
+                                "x": {"field": "birth_change", "type": "quantitative"},
+                                "y": {"field": "enroll_change", "type": "quantitative"},
+                                "text": {"field": "state", "type": "nominal"}
+                            }
+                        }
+                    ]
+                };
+                vegaEmbed('#cc10_chart1', cc10_chart1_spec)
+            });
+        </script>
+        <div class="chart-description">
+            <p>
+                Falling births track falling public enrollment, but the scatter is wide. Births alone explain only part of the drop.
+            </p>
+            <p class="footnote">
+                * Each dot is a state. Source: NCES Digest of Education Statistics 2025 (table 203.20); CDC WONDER natality data. Babies born in 2014 to 2019 are the children starting school in 2019 to 2024.
+            </p>
+        </div>
+
+        <h3>Machine learning</h3>
+        <div class="chart-description">
+            <p>
+                <a href="https://colab.research.google.com/drive/1uoddAUyC8N97vC3dnSo5g44mOD2BQwWd?usp=sharing" target="_blank">Open the Google Colab notebook</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- The tab controls -->
+    <script>
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+        const alreadyShown = {};
+
+        function show(id, moveFocus) {
+            tabs.forEach(function (tab) {
+                const isOn = tab.dataset.target === id;
+                tab.setAttribute('aria-selected', isOn ? 'true' : 'false');
+                tab.tabIndex = isOn ? 0 : -1;
+                if (isOn && moveFocus) tab.focus();
+            });
+            panels.forEach(function (panel) { panel.hidden = panel.id !== id; });
+
+            // The first time a tab opens, draw its charts (after the fonts have loaded)
+            if (!alreadyShown[id]) {
+                alreadyShown[id] = true;
+                document.fonts.ready.then(function () {
+                    (shownJobs[id] || []).forEach(function (job) { job(); });
+                });
+            }
+        }
+
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () {
+                show(tab.dataset.target);
+                history.replaceState(null, '', '#' + tab.dataset.target);   // so each tab has its own link
+            });
+
+            // The arrow keys move between tabs
+            tab.addEventListener('keydown', function (e) {
+                let next = null;
+                if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+                if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+                if (e.key === 'Home') next = 0;
+                if (e.key === 'End') next = tabs.length - 1;
+                if (next !== null) {
+                    e.preventDefault();
+                    show(tabs[next].dataset.target, true);
+                }
+            });
+        });
+
+        // Open the tab named in the link (for example pp434-class-exercises.html#cc7), or CC1 if there isn't one
+        const fromLink = location.hash.slice(1);
+        show(tabs.some(function (t) { return t.dataset.target === fromLink; }) ? fromLink : 'cc1');
+    </script>
 </body>
 
 </html>
