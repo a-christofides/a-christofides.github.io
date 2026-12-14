@@ -2,21 +2,34 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Near-perfect wallets compared with election markets",
   "title": {
-    "text": "Near-perfect bettors rise with insider risk",
+    "text": ["Near-perfect bettors rise", "with insider risk"],
     "subtitle": [
-      "Share of betting accounts that won 90-100% of their longshot bets,",
-      "vs election markets (11%). Darker pink = more insider risk."
+      "Share of betting accounts that won 90-100%",
+      "of their longshot bets, vs election markets (11%).",
+      "Red = most insider risk."
     ],
-    "subtitleFontStyle": "italic",
-    "subtitleFontSize": 10,
-    "subtitleColor": "black",
-    "anchor": "start",
-    "color": "black"
+    "font": "Instrument Serif",
+    "fontSize": 26,
+    "fontWeight": "normal",
+    "color": "#0a0a0f",
+    "lineHeight": 30,
+    "subtitleFont": "Instrument Sans",
+    "subtitleFontSize": 13,
+    "subtitleColor": "#5b5b66",
+    "subtitleLineHeight": 18,
+    "subtitlePadding": 6,
+    "anchor": "middle",
+    "offset": 16
   },
-  "background": "white",
-  "view": {"stroke": "transparent"},
-  "width": 250,
-  "height": 200,
+  "background": "transparent",
+  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
+  "config": {
+    "font": "Instrument Sans",
+    "view": {"stroke": null},
+    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#3a3a42", "titleColor": "#0a0a0f"}
+  },
+  "width": 260,
+  "height": 220,
   "data": {"url": "cc3_pm_wallets.csv"},
   "layer": [
     {
@@ -27,7 +40,7 @@
           "field": "outcome_maker",
           "type": "nominal",
           "sort": ["Public (elections)", "Individual (speeches)", "Group (military, central banks)"],
-          "axis": {"ticks": false, "labelPadding": 5, "title": null, "labelLimit": 260}
+          "axis": {"ticks": false, "domain": false, "labelPadding": 8, "title": null, "labelLimit": 260}
         },
         "x": {
           "field": "diff",
@@ -36,17 +49,18 @@
           "axis": {
             "title": "Percentage points above election markets",
             "ticks": false,
+            "domain": false,
+            "grid": false,
             "labelPadding": 5,
             "values": [0, 2, 4, 6, 8, 10],
-            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value",
-            "gridColor": {"expr": "datum.value == 0 ? 'black' : '#d3d3d3'"}
+            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value"
           }
         },
         "color": {
           "condition": [
-            {"test": "datum.diff == 0", "value": "rgb(198,198,198)"},
-            {"test": "datum.diff > 0 && datum.diff < 5", "value": "#E48AA5"},
-            {"test": "datum.diff >= 5", "value": "#C0325C"}
+            {"test": "datum.diff == 0", "value": "#a9a9a1"},
+            {"test": "datum.diff > 0 && datum.diff < 5", "value": "#3a3a42"},
+            {"test": "datum.diff >= 5", "value": "#e1262d"}
           ],
           "field": "diff",
           "type": "quantitative",
@@ -60,11 +74,15 @@
       }
     },
     {
+      "mark": {"type": "rule", "color": "#0a0a0f", "strokeWidth": 1.5},
+      "encoding": {"x": {"datum": 0}}
+    },
+    {
       "transform": [
         {"calculate": "datum.near_perfect_wallets_pct - 11", "as": "diff"},
         {"filter": "datum.diff == 0"}
       ],
-      "mark": {"type": "point", "filled": true, "color": "rgb(198,198,198)", "size": 130, "opacity": 1},
+      "mark": {"type": "point", "filled": true, "color": "#a9a9a1", "size": 130, "opacity": 1},
       "encoding": {
         "y": {
           "field": "outcome_maker",
@@ -84,7 +102,7 @@
         {"calculate": "datum.near_perfect_wallets_pct - 11", "as": "diff"},
         {"calculate": "datum.diff == 0 ? datum.near_perfect_wallets_pct + '% (baseline)' : datum.near_perfect_wallets_pct + '%'", "as": "label"}
       ],
-      "mark": {"type": "text", "align": "left", "dx": 9},
+      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
       "encoding": {
         "y": {
           "field": "outcome_maker",
