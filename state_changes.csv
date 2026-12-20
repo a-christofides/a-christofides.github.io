@@ -1,0 +1,52 @@
+state,births_2014_2019,births_2009_2019,enroll_2019_2024,enroll_2020_2024,enroll_2014_2024,fips,region
+Alabama,-1.36,-6.18,0.92,2.25,0.93,1,South
+Alaska,-13.78,-13.26,-1.62,0.0,-0.99,2,West
+Arizona,-8.65,-14.46,-4.22,-0.68,-0.7,4,West
+Arkansas,-5.06,-8.15,-1.14,1.01,0.07,5,South
+California,-11.22,-15.28,-5.62,-2.75,-6.56,6,West
+Colorado,-4.5,-8.39,-5.27,-2.05,-2.69,8,West
+Connecticut,-5.59,-11.92,-2.92,-0.13,-6.32,9,Northeast
+Delaware,-3.74,-8.63,1.59,2.94,6.05,10,South
+District of Columbia,-4.52,0.43,4.82,4.82,16.37,11,South
+Florida,0.01,-0.63,0.04,2.43,3.72,12,South
+Georgia,-3.49,-10.61,-1.41,0.85,0.01,13,South
+Hawaii,-9.45,-11.07,-7.74,-5.31,-8.4,15,West
+Idaho,-3.55,-7.05,1.46,2.62,8.51,16,West
+Illinois,-11.62,-18.13,-5.16,-2.29,-10.11,17,Midwest
+Indiana,-3.83,-6.71,-1.07,0.6,-0.58,18,Midwest
+Iowa,-5.14,-5.17,-2.52,-0.47,-0.2,19,Midwest
+Kansas,-9.76,-14.5,-3.28,-0.03,-3.15,20,Midwest
+Kentucky,-5.52,-7.79,-5.02,-0.23,-4.56,21,South
+Louisiana,-8.61,-9.28,-6.14,-3.8,-6.97,22,South
+Maine,-7.24,-12.55,-7.2,-2.98,-8.31,23,Northeast
+Maryland,-5.06,-6.5,-1.97,1.02,1.95,24,South
+Massachusetts,-3.88,-7.86,-4.53,-0.63,-4.18,25,Northeast
+Michigan,-5.67,-8.02,-4.81,-0.71,-7.41,26,Midwest
+Minnesota,-5.55,-6.54,-1.91,0.47,2.21,27,Midwest
+Mississippi,-5.42,-14.6,-7.33,-2.43,-12.03,28,South
+Missouri,-4.29,-8.59,-2.35,0.75,-3.13,29,Midwest
+Montana,-10.88,-9.61,-1.81,0.65,1.85,30,West
+Nebraska,-7.61,-8.1,0.18,1.82,5.75,31,Midwest
+Nevada,-2.2,-6.75,-3.9,-0.99,4.0,32,West
+New Hampshire,-3.76,-11.5,-7.44,-2.88,-11.11,33,Northeast
+New Jersey,-3.6,-9.74,-1.2,1.53,-0.4,34,Northeast
+New Mexico,-11.87,-20.83,-7.28,-3.07,-9.77,35,West
+New York,-7.22,-10.71,-6.14,-3.05,-7.8,36,Northeast
+North Carolina,-1.86,-6.4,-0.32,2.76,0.42,37,South
+North Dakota,-7.97,16.14,3.1,4.21,12.39,38,Midwest
+Ohio,-3.59,-7.17,-1.44,1.22,-3.43,39,Midwest
+Oklahoma,-7.87,-9.92,-0.9,0.47,1.28,40,South
+Oregon,-8.12,-11.19,-6.62,-1.47,-5.17,41,West
+Pennsylvania,-5.65,-8.33,-2.37,-0.76,-2.97,42,Northeast
+Rhode Island,-5.99,-11.07,-5.28,-2.3,-4.21,44,Northeast
+South Carolina,-1.02,-5.91,1.26,3.91,5.32,45,South
+South Dakota,-6.79,-4.06,0.8,1.07,6.03,46,Midwest
+Tennessee,-1.41,-2.14,-1.1,1.87,0.82,47,South
+Texas,-5.54,-6.06,0.91,3.22,5.96,48,South
+Utah,-8.46,-13.1,-0.01,0.58,7.71,49,West
+Vermont,-12.54,-12.26,-6.18,-1.22,-6.77,50,Northeast
+Virginia,-5.68,-7.26,-3.06,0.45,-1.8,51,South
+Washington,-4.17,-4.95,-4.17,0.66,1.94,53,West
+West Virginia,-10.66,-14.73,-8.1,-4.64,-13.61,54,South
+Wisconsin,-5.79,-10.69,-5.77,-2.89,-7.5,55,Midwest
+Wyoming,-14.7,-16.7,-4.97,-3.08,-4.41,56,West
