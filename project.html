@@ -89,7 +89,7 @@
 
                 // SOURCE: CDC WONDER natality data, 2007 to 2025 (https://wonder.cdc.gov/natality.html). The 2025 total matches NCHS Data Brief 571 (https://www.cdc.gov/nchs/products/databriefs/db571.htm). See README.md.
                 // The data is the cleaned CDC WONDER file in my repo: one row per state per year
-                "data": {"url": "project-data/births_state.csv"},
+                "data": {"url": "births_state.csv"},
 
                 "transform": [
                     // Add up all the states, so there is one national number per year
@@ -280,7 +280,7 @@
                 // SOURCE: NCES Digest of Education Statistics 2025, Table 203.20 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp), cleaned into state_enrollment_wide.csv. See README.md.
                 var allGrades = breakPanel(
                     "All grades (PreK to 12)",
-                    {"url": "project-data/state_enrollment_wide.csv", "format": {"type": "csv"}},
+                    {"url": "state_enrollment_wide.csv", "format": {"type": "csv"}},
                     [
                         // Turn the yearly columns into rows, then add up the states for each fall. To add a year, add its column to the file and to this list.
                         {"fold": ["students_2014", "students_2015", "students_2016", "students_2017", "students_2018", "students_2019", "students_2020", "students_2021", "students_2022", "students_2023", "students_2024"], "as": ["col", "value"]},
@@ -295,11 +295,11 @@
                     false
                 );
 
-                // Panel 2: kindergarten. To add a new year, add a line to project-data/kindergarten_national.csv.
+                // Panel 2: kindergarten. To add a new year, add a line to kindergarten_national.csv.
                 // SOURCE: NCES Digest of Education Statistics 2025, Table 203.10 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp), typed by hand into kindergarten_national.csv. See README.md.
                 var kindergarten = breakPanel(
                     "Kindergarten",
-                    {"url": "project-data/kindergarten_national.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "kindergarten_students": "number"}}},
+                    {"url": "kindergarten_national.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "kindergarten_students": "number"}}},
                     [
                         {"calculate": "datum.fall_year", "as": "year"},
                         {"calculate": "datum.kindergarten_students", "as": "count"},
@@ -376,7 +376,7 @@
                     {
                         "lookup": "id",
                         "from": {
-                            "data": {"url": "project-data/state_enrollment_wide.csv", "format": {"type": "csv", "parse": "auto"}},
+                            "data": {"url": "state_enrollment_wide.csv", "format": {"type": "csv", "parse": "auto"}},
                             "key": "fips",
                             "fields": ["state", "region", "students_2014", "students_2015", "students_2016", "students_2017", "students_2018", "students_2019", "students_2020", "students_2021", "students_2022", "students_2023", "students_2024", "closed_cum_2013", "closed_cum_2014", "closed_cum_2015", "closed_cum_2016", "closed_cum_2017", "closed_cum_2018", "closed_cum_2019", "closed_cum_2020", "closed_cum_2021", "closed_cum_2022", "closed_cum_2023"]
                         }
@@ -483,7 +483,7 @@
 
                 // SOURCE: state_changes.csv is built by make_state_changes.py from births_state.csv (CDC WONDER, https://wonder.cdc.gov/natality.html) and state_enrollment_wide.csv (NCES Digest 2025, Table 203.20). See README.md.
                 // One row per state, made by make_state_changes.py from the two cleaned files
-                "data": {"url": "project-data/state_changes.csv", "format": {"type": "csv", "parse": {"births_2014_2019": "number", "enroll_2020_2024": "number"}}},
+                "data": {"url": "state_changes.csv", "format": {"type": "csv", "parse": {"births_2014_2019": "number", "enroll_2020_2024": "number"}}},
 
                 // A dropdown to pick a state and see where it sits
                 "params": [
@@ -606,8 +606,8 @@
                 },
 
                 // SOURCE: school_types.csv, typed by hand from NCES Digest 2025 Table 203.10 (public), the NCES Private School Universe Survey 2023-24 (private) and the NCES household surveys of 2019 and 2023 (homeschool). See README.md.
-                // A small file made by hand from the NCES tables. To update it, change the numbers in project-data/school_types.csv.
-                "data": {"url": "project-data/school_types.csv", "format": {"type": "csv", "parse": {"students_start": "number", "students_end": "number"}}},
+                // A small file made by hand from the NCES tables. To update it, change the numbers in school_types.csv.
+                "data": {"url": "school_types.csv", "format": {"type": "csv", "parse": {"students_start": "number", "students_end": "number"}}},
 
                 "transform": [
                     // The change for each type of school, in millions of students
@@ -768,8 +768,8 @@
                 },
 
                 // SOURCE: closures_by_year.csv is built by closures.py from the Urban Institute Education Data Portal API (https://educationdata.urban.org/documentation/), which serves the NCES Common Core of Data school directory. NCES's official count is Digest Table 216.95 (https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp). See README.md.
-                // One row per school year and source. To add a year, run closures.py again and update project-data/closures_by_year.csv.
-                "data": {"url": "project-data/closures_by_year.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "closed_schools": "number", "students_affected": "number"}}},
+                // One row per school year and source. To add a year, run closures.py again and update closures_by_year.csv.
+                "data": {"url": "closures_by_year.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "closed_schools": "number", "students_affected": "number"}}},
 
                 "transform": [
                     // Keep only my own count (the red line from before)
@@ -884,7 +884,7 @@
 
                 // SOURCE: grades_national.csv, typed by hand from NCES Digest of Education Statistics 2025, Table 203.10 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp). See README.md.
                 // One row per year and grade, made from NCES Digest Table 203.10
-                "data": {"url": "project-data/grades_national.csv", "format": {"type": "csv", "parse": {"year": "number"}}},
+                "data": {"url": "grades_national.csv", "format": {"type": "csv", "parse": {"year": "number"}}},
 
                 // A slider with every year in the data: which earlier year to compare fall 2024 with
                 "params": [
@@ -998,9 +998,10 @@
     <section id="tools">
         <details class="drop">
             <summary>Tools, challenges and how to update</summary>
-            <p>To complete this project, I used Python in VS Code and Google Colab to collect, clean and merge the data. Every chart was built in Vega-Lite from the resulting CSV files, which are hosted on <a href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">GitHub</a>. Each chart reads its CSV file directly, and the headline numbers on each chart are calculated from that data, so updating the project mostly requires adding a row and pushing to GitHub (the steps are below). Scripts are in <code>project-data/scripts</code> and the raw downloads are in <code>project-data/raw</code>.</p>
+            <p>To complete this project, I used Python in VS Code and Google Colab to collect, clean and merge the data. Every chart was built in Vega-Lite from the resulting CSV files, which are hosted on <a href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">GitHub</a>. Each chart reads its CSV file directly, and the headline numbers on each chart are calculated from that data, so updating the project mostly requires adding a row and pushing to GitHub (the steps are below). The scripts and cleaned CSV files are in the main folder of the repository.</p>
             <p>Challenges: the Urban Institute portal blocked my Google Colab notebook, so I ran the closures script (<code>closures.py</code>) on my own computer. Private school and homeschool figures come from three different surveys, so I present them as estimates and mark the part of the drop that they cannot place. My closure count is higher than NCES's official count, so I kept the two separate and have not reconciled them.</p>
-            <p>APIs: the closures data comes from the Urban Institute Education Data Portal API, which returns Common Core of Data school records as JSON. Requests follow the pattern <code>https://educationdata.urban.org/api/v1/{topic}/{source}/{endpoint}/{year}/</code>, with filters added after a question mark (<a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">documentation</a>). For example, <code>https://educationdata.urban.org/api/v1/schools/ccd/directory/2019/?school_status=2</code> asks for the 2019 school directory and keeps only schools marked as closed. The script repeats this request for each year and counts each school once, in the first year it appears as closed. The other sources (CDC WONDER and the NCES tables) are published as downloads, so they are cleaned in Python and saved as CSV files.</p>            <p>To update this project when new data is published:</p>
+            <p>APIs: the closures data comes from the Urban Institute Education Data Portal API, which returns Common Core of Data school records as JSON. Requests follow the pattern <code>https://educationdata.urban.org/api/v1/{topic}/{source}/{endpoint}/{year}/</code>, with filters added after a question mark (<a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">documentation</a>). For example, <code>https://educationdata.urban.org/api/v1/schools/ccd/directory/2019/?school_status=2</code> asks for the 2019 school directory and keeps only schools marked as closed. The script repeats this request for each year and counts each school once, in the first year it appears as closed. The other sources (CDC WONDER and the NCES tables) are published as downloads, so they are cleaned in Python and saved as CSV files.</p>
+            <p>To update this project when new data is published:</p>
             <ol>
                 <li>Births: add the new year to <code>births_state.csv</code>.</li>
                 <li>Enrollment: add the new fall as a column in <code>state_enrollment_wide.csv</code>, and as rows in <code>kindergarten_national.csv</code> and <code>grades_national.csv</code>. Then add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.</li>
@@ -1032,9 +1033,12 @@
                 <li id="fn9">NBER Digest, <a href="https://www.nber.org/digest/202111/what-covid-19-pandemic-meant-public-schools" target="_blank" rel="noopener">"What the COVID-19 Pandemic Meant for Public Schools" (November 2021)</a>, summarizing <a href="https://www.nber.org/papers/w29262" target="_blank" rel="noopener">Musaddiq, Stange, Bacher-Hicks and Goodman, NBER Working Paper 29262</a> <a class="back" href="#ref9">&#8617;</a></li>
                 <li id="fn10"><a href="https://www.edweek.org/leadership/kindergarteners-havent-returned-heres-how-that-may-prolong-academic-recovery/2023/08" target="_blank" rel="noopener">Education Week, "Kindergarteners Haven't Returned. Here's How That May Prolong Academic Recovery" (August 2023)</a> <a class="back" href="#ref10">&#8617;</a></li>
                 <li id="fn11"><a href="https://www.inquirer.com/education/public-school-closures-surge-us-philadelphia-pittsburgh-houston-broward-enrollment-budgets-20260720.html" target="_blank" rel="noopener">Washington Post, "Shrinking student populations cause spike in public school closures" (July 2026), reproduced by the Philadelphia Inquirer</a> <a class="back" href="#ref11">&#8617;</a></li>
-                <li id="fn12"><a href="https://nces.ed.gov/use-work/resource-library/report/first-look-ed-tab/characteristics-private-schools-united-states-results-2023-24-private-school-universe-survey" target="_blank" rel="noopener">NCES, Private School Universe Survey 2023-24, First Look</a>; and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_205.20.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics 2023, Table 205.20</a> <a class="back" href="#ref12">&#8617;</a></li>                <li id="fn13"><a href="https://nces.ed.gov/nhes/homeschooling.asp" target="_blank" rel="noopener">NCES, National Household Education Surveys, homeschooling data page (2019 and 2023)</a> <a class="back" href="#ref13">&#8617;</a></li>
+                <li id="fn12"><a href="https://nces.ed.gov/use-work/resource-library/report/first-look-ed-tab/characteristics-private-schools-united-states-results-2023-24-private-school-universe-survey" target="_blank" rel="noopener">NCES, Private School Universe Survey 2023-24, First Look</a>; and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_205.20.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics 2023, Table 205.20</a> <a class="back" href="#ref12">&#8617;</a></li>
+                <li id="fn13"><a href="https://nces.ed.gov/nhes/homeschooling.asp" target="_blank" rel="noopener">NCES, National Household Education Surveys, homeschooling data page (2019 and 2023)</a> <a class="back" href="#ref13">&#8617;</a></li>
                 <li id="fn14"><a href="https://ies.ed.gov/use-work/resource-library/report/first-look-ed-tab/parent-and-family-involvement-education-2023" target="_blank" rel="noopener">NCES, Parent and Family Involvement in Education: 2023 (reasons for homeschooling)</a> <a class="back" href="#ref14">&#8617;</a></li>
-                <li id="fn15"><a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">NCES, Common Core of Data, school directory, accessed through the Urban Institute Education Data Portal</a> (Urban Institute, version 0.27.0, accessed December 2026, made available under the <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC Attribution License</a>). Closure counts are the author's calculations: each school is counted once, in the first year it appears as closed, for the 50 states and D.C. <a class="back" href="#ref15">&#8617;</a></li>                <li id="fn17"><a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics, Table 216.95: public school closures, 2010-11 to 2021-22</a>. This is NCES's official count, which ends in 2021-22 and runs lower than the author's count. <a class="back" href="#ref17">&#8617;</a></li>
+                <li id="fn15"><a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">NCES, Common Core of Data, school directory, accessed through the Urban Institute Education Data Portal</a> (Urban Institute, version 0.27.0, accessed December 2026, made available under the <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC Attribution License</a>). Closure counts are the author's calculations: each school is counted once, in the first year it appears as closed, for the 50 states and D.C. <a class="back" href="#ref15">&#8617;</a></li>
+                <li id="fn16"><a href="https://www.nwea.org/research/publication/post-pandemic-school-closure-trends-schools-serving-black-students-disproportionately-closed/" target="_blank" rel="noopener">NWEA, "Post-Pandemic School Closure Trends" (December 2025)</a> <a class="back" href="#ref16">&#8617;</a></li>
+                <li id="fn17"><a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics, Table 216.95: public school closures, 2010-11 to 2021-22</a>. This is NCES's official count, which ends in 2021-22 and runs lower than the author's count. <a class="back" href="#ref17">&#8617;</a></li>
                 <li id="fn18"><a href="https://nces.ed.gov/programs/coe/indicator/cga?tid=4" target="_blank" rel="noopener">NCES, Condition of Education, public school enrollment indicator</a> <a class="back" href="#ref18">&#8617;</a></li>
                 <li id="fn19"><a href="https://www.edweek.org/leadership/whats-driving-k-12-enrollment-declines-edweek-resources-explain-major-shifts/2026/12" target="_blank" rel="noopener">Education Week, "What's Driving K-12 Enrollment Declines" (December 2026)</a> <a class="back" href="#ref19">&#8617;</a></li>
             </ol>
