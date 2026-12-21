@@ -2,7 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 :root {
-  --gold: #f5b301;
+  /* Bar colours. Change these two lines to change every bar at once. */
+  --bar-gold: transparent;
+  --bar-hover: #b3122e;
 }
 
 /* The home page nav has no name on the left, so keep the links on the right */
@@ -10,13 +12,13 @@
   justify-content: flex-end;
 }
 
-/* THE TOP: my name on the left, and three gold stars on the right */
+/* THE TOP: my name on the left, and three bars on the right */
 .hero-split {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: clamp(24px, 5vw, 64px);
   align-items: center;
-  min-height: 520px;
+  min-height: 460px;
   padding: 40px 0 24px;
 }
 
@@ -28,6 +30,7 @@
   line-height: 0.92;
   letter-spacing: -0.01em;
   color: var(--ink);
+  animation: rise 0.9s ease 0.1s both;
 }
 
 /* The slash list of what I do */
@@ -39,111 +42,55 @@
   font-size: 1.7rem;
   line-height: 1.25;
   color: #3a3a42;
+  animation: rise 0.9s ease 0.3s both;
 }
 
-/* THE STAR BUTTONS: gold metal stars, no background */
+/* THE BARS: gold, stacked, each one a clickable link */
 .split-right {
-  position: relative;
-  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
 }
 
-/* Each star is a link, placed and tilted here */
-.star {
-  --tilt: -4deg;
-  position: absolute;
-  display: block;
-  text-decoration: none;
-  transform: rotate(var(--tilt));
-  transition: transform 0.25s ease;
-}
-
-/* Inside the link: the star, and its label on top. This part pops in when the page loads. */
-.star-body {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  animation: star-pop 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
-  animation-delay: var(--delay, 0.5s);
-  transition: transform 0.25s ease;
-}
-
-.star-shape {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 8px 9px rgba(90, 66, 10, 0.28));
-  transition: filter 0.25s ease;
-}
-
-/* The label, in the same font as my name */
-.star-label {
-  position: relative;
-  z-index: 1;
-  padding-top: 9%;
-  text-align: center;
-  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  font-size: 1.55rem;
-  line-height: 0.95;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 22px 28px;
+  background-color: var(--bar-gold);
+    border: 1px solid var(--ink);
   color: var(--ink);
-  /* the engraved look */
-  text-shadow: 0 1px 0 rgba(255, 243, 201, 0.6);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  animation: rise 0.9s ease both;
 }
 
-.star-main {
-  --tilt: -8deg;
-  --delay: 0.7s;
-  top: 10px;
-  left: 20px;
-  width: 210px;
-  height: 210px;
+.bar:nth-child(1) { animation-delay: 0.5s; }
+.bar:nth-child(2) { animation-delay: 0.65s; }
+.bar:nth-child(3) { animation-delay: 0.8s; }
+
+.bar-arrow {
+  transition: transform 0.2s ease;
 }
 
-.star-main .star-label {
-  font-size: 2rem;
+/* Hover: the bar turns royal red with white text, so you know you're about to click it */
+.bar:hover,
+.bar:focus-visible {
+  background-color: var(--bar-hover);
+  border-color: var(--bar-hover);
+  color: #fff;
 }
 
-.star-resume {
-  --tilt: 7deg;
-  --delay: 0.95s;
-  top: 110px;
-  left: 270px;
-  width: 165px;
-  height: 165px;
-}
-
-.star-linkedin {
-  --tilt: -4deg;
-  --delay: 1.2s;
-  top: 255px;
-  left: 80px;
-  width: 165px;
-  height: 165px;
-}
-
-/* Hover: the star grows a little, tilts the other way, lights up and glows gold */
-.star:hover,
-.star:focus-visible {
-  transform: rotate(calc(var(--tilt) * -0.6)) scale(1.1);
-}
-
-.star:hover .star-shape,
-.star:focus-visible .star-shape {
-  filter: brightness(1.12) saturate(1.15) drop-shadow(0 0 16px rgba(245, 179, 1, 0.85)) drop-shadow(0 8px 9px rgba(90, 66, 10, 0.28));
-}
-
-@keyframes star-pop {
-  0% { transform: scale(0); opacity: 0; }
-  60% { transform: scale(1.12); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
+.bar:hover .bar-arrow,
+.bar:focus-visible .bar-arrow {
+  transform: translateX(6px);
 }
 
 /* THE BLURB, at the bottom */
@@ -151,6 +98,7 @@
   border-top: 1px solid var(--rule);
   text-align: left;
   padding: 48px 0 120px;
+  animation: rise 0.9s ease 0.6s both;
 }
 
 .intro-lede {
@@ -161,34 +109,18 @@
   line-height: 1.5;
 }
 
-/* Smaller screens: the stars sit in a row under the name */
+@keyframes rise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Smaller screens: the bars sit under the name */
 @media (max-width: 860px) {
   .hero-split { grid-template-columns: 1fr; min-height: 0; }
-
-  .split-right {
-    min-height: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 12px;
-    padding: 8px 0 24px;
-  }
-
-  .star,
-  .star-main,
-  .star-resume,
-  .star-linkedin {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 170px;
-    height: 170px;
-  }
-
-  .star-main .star-label { font-size: 1.7rem; }
+  .split-right { max-width: none; padding-bottom: 24px; }
 }
 
 /* For people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  .star-body { animation: none; }
+  .quiet-name, .slash-list, .bar, .intro { animation: none; }
 }
