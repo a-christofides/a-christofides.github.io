@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>PP434 Project: Empty Desks: Have Falling Births Reached America's Schools?</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+    <!-- Small extra styles for this page only (the bold question, the Technical Details button, footnotes, dropdowns) -->
+    <style>
+        .question { font-weight: 700; font-size: 1.15em; }
+        .tech-toggle { margin: 14px 0 6px; padding: 9px 18px; border: 1.5px solid #0a0a0f; background: transparent; border-radius: 6px; font: inherit; cursor: pointer; }
+        .tech-toggle:hover { background: #ebebe6; }
+        .tech { display: none; margin: 8px auto 28px; max-width: 72ch; text-align: left; font-size: 0.95em; }
+        .tech.open { display: block; }
+        section { text-align: center; }
+        section p { margin-left: auto; margin-right: auto; }
+        section > div[id^="chart_"] { max-width: 980px; margin: 14px auto 0; }
+        section > .blurb { margin-top: 22px; }
+
+        /* Links: underlined in the blurbs, the Technical Details boxes, Tools and Sources */
+        .blurb a, .tech a, #sources a, #tools a { text-decoration: underline; }
+
+        /* Footnote numbers: small raised numbers that link down to the Sources box */
+        sup.fn { font-size: 0.7em; line-height: 0; margin-left: 1px; }
+        sup.fn a { text-decoration: none; padding: 0 1px; }
+        sup.fn a:hover { text-decoration: underline; }
+
+        /* Data and Tools dropdowns (same look as the Technical Details button) */
+        .drop { max-width: 72ch; margin: 0 auto 10px; text-align: left; }
+        .drop summary { list-style: none; cursor: pointer; display: block; width: fit-content; margin: 14px auto 6px; padding: 9px 18px; border: 1.5px solid #0a0a0f; border-radius: 6px; font-weight: 600; }
+        .drop summary::-webkit-details-marker { display: none; }
+        .drop summary::after { content: " \25BE"; }
+        .drop[open] summary::after { content: " \25B4"; }
+        .drop summary:hover { background: #ebebe6; }
+
+        /* Sources box */
+        #sources { text-align: left; }
+        #sources h2, #sources h3 { text-align: center; }
+        #sources ol, #sources ul { max-width: 72ch; margin: 0 auto; padding-left: 1.6em; }
+        #sources li { margin: 8px 0; }
+        #sources h3 { margin-top: 24px; }
+        #sources .fn-note { max-width: 72ch; text-align: left; font-size: 0.95em; }
+        #sources a.back { text-decoration: none; margin-left: 4px; }
+    </style>
+</head>
+
+<!--
+WORD BUDGET: 800 words total for all visible text, including the chart blurbs.
+Check the brief on whether text inside the Technical Details boxes and the Data and Tools dropdowns counts. Until you know, plan as if it does.
+-->
+
+<body class="theme-lse">
+    <nav class="site-nav">
+        <a class="brand" href="index.html">Annaïs Christofides</a>
+        <a href="index.html">Home</a>
+        <a href="lse.html">LSE</a>
+        <span class="soon" title="Coming soon">Georgetown</span>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="project.html" class="active">Project</a>
+        <a href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">Resume</a>
+    </nav>
+
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="lse.html">LSE</a> / PP434 Project</p>
+
+    <h1 class="big">Empty Desks: Have Falling Births Reached America's Schools?</h1>
+
+    <!-- ===================== AIMS ===================== -->
+    <section id="aims">
+        <p>U.S. public schools are closing again as districts endure dwindling enrollment, rising operating costs, and shrinking budgets.<sup class="fn"><a href="#fn1" id="ref1">1</a></sup> Reporters and researchers point to falling births as the leading cause,<sup class="fn"><a href="#fn2" id="ref2">2</a>, <a href="#fn3" id="ref3">3</a></sup> and while births have fallen since their peak in 2007,<sup class="fn"><a href="#fn4" id="ref4">4</a></sup> public enrollment itself fell by approximately 1.4 million in fall 2020 alone.<sup class="fn"><a href="#fn5" id="ref5">5</a>, <a href="#fn6" id="ref6">6</a></sup> Arguably, this sudden drop is far faster than births alone can explain. This project uses state data to assess the extent to which births are the driver, and I argue that the drop is an amalgamation of births and families choosing other forms of education, operating on different timescales.</p>
+    </section>
+
+    <!-- ===================== STEP 1: FEWER BABIES ===================== -->
+    <section id="step1">
+        <h2>U.S. births have fallen 16% since 2007</h2>
+        <!--
+        NOTES:
+        - 4,316,233 births in 2007 (the peak) to 3,612,012 in 2025, about 16% lower.
+        - The y-axis starts at 3 million (not zero) so the decline is readable. Say so in the write-up.
+        - COVID: births dipped in 2020 (3.6% below 2019) and partly rebounded in 2021. The band is marked, not adjusted away.
+        -->
+        <div id="chart_births"></div>
+
+        <script>
+            var births_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Line chart of US births per year from 2007 to the latest year, falling from a peak in 2007.",
+                "width": "container",
+                "height": 380,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 10, "left": 10, "right": 70, "bottom": 10},
+                "config": {
+                    "font": "Instrument Sans",
+                    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: CDC WONDER natality data, 2007 to 2025 (https://wonder.cdc.gov/natality.html). The 2025 total matches NCHS Data Brief 571 (https://www.cdc.gov/nchs/products/databriefs/db571.htm). See README.md.
+                // The data is the cleaned CDC WONDER file in my repo: one row per state per year
+                "data": {"url": "project-data/births_state.csv"},
+
+                "transform": [
+                    // Add up all the states, so there is one national number per year
+                    {"aggregate": [{"op": "sum", "field": "births", "as": "births"}], "groupby": ["year"]},
+                    // Divide by a million so the axis is easy to read
+                    {"calculate": "datum.births / 1000000", "as": "births_m"},
+                    // The peak and the latest year
+                    {"joinaggregate": [{"op": "max", "field": "births_m", "as": "peak_m"}, {"op": "max", "field": "year", "as": "last_year_all"}]},
+                    {"calculate": "datum.year === datum.last_year_all ? datum.births_m : null", "as": "last_raw"},
+                    {"joinaggregate": [{"op": "max", "field": "last_raw", "as": "last_m"}]}
+                ],
+
+                "layer": [
+                    // Layer 1: grey band over 2020 and 2021 (COVID-19)
+                    {
+                        "data": {"values": [{"year": 2019.5, "year_end": 2021.5}]},
+                        "mark": {"type": "rect", "color": "#dcdcd6", "opacity": 0.7},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "x2": {"field": "year_end"}
+                        }
+                    },
+                    // Layer 2: the label for the band
+                    {
+                        "data": {"values": [{"year": 2020.5, "label": "COVID-19"}]},
+                        "mark": {"type": "text", "baseline": "top", "align": "center", "fontSize": 12, "color": "#5b5b66"},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"value": 8},
+                            "text": {"field": "label", "type": "nominal"}
+                        }
+                    },
+                    // Layer 3: the births line, with a dot for each year
+                    {
+                        "mark": {"type": "line", "color": "#5b2a86", "strokeWidth": 2.5, "point": {"filled": true, "size": 35, "color": "#5b2a86"}},
+                        "encoding": {
+                            "x": {
+                                "field": "year", "type": "quantitative", "title": "Year",
+                                "scale": {"zero": false, "nice": false, "padding": 10},
+                                "axis": {"format": "d", "tickMinStep": 1, "tickCount": 40}
+                            },
+                            "y": {
+                                "field": "births_m", "type": "quantitative", "title": "Births (millions)",
+                                "scale": {"domain": [3.0, 4.5]},
+                                "axis": {"format": ".1f", "values": [3.0, 3.5, 4.0, 4.5]}
+                            },
+                            "tooltip": [
+                                {"field": "year", "type": "quantitative", "title": "Year", "format": "d"},
+                                {"field": "births", "type": "quantitative", "title": "Births", "format": ","}
+                            ]
+                        }
+                    },
+                    // Layer 4: red dot on the peak year (found from the data)
+                    {
+                        "transform": [
+                            {"joinaggregate": [{"op": "max", "field": "births_m", "as": "max_births"}]},
+                            {"filter": "datum.births_m === datum.max_births"}
+                        ],
+                        "mark": {"type": "point", "filled": true, "size": 170, "color": "#d0202e", "opacity": 1, "stroke": "white", "strokeWidth": 2},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "births_m", "type": "quantitative", "title": "Births (millions)"}
+                        }
+                    },
+                    // Layer 5: label for the peak, for example "Peak: 4.32 million"
+                    {
+                        "transform": [
+                            {"joinaggregate": [{"op": "max", "field": "births_m", "as": "max_births"}]},
+                            {"filter": "datum.births_m === datum.max_births"},
+                            {"calculate": "'Peak: ' + format(datum.births_m, '.2f') + ' million'", "as": "label"}
+                        ],
+                        "mark": {"type": "text", "align": "left", "dx": 12, "dy": -14, "fontSize": 14, "fontWeight": "bold", "color": "#d0202e"},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "births_m", "type": "quantitative", "title": "Births (millions)"},
+                            "text": {"field": "label", "type": "nominal"}
+                        }
+                    },
+                    // Layer 6: red dot on the latest year (found from the data)
+                    {
+                        "transform": [
+                            {"joinaggregate": [{"op": "max", "field": "year", "as": "max_year"}]},
+                            {"filter": "datum.year === datum.max_year"}
+                        ],
+                        "mark": {"type": "point", "filled": true, "size": 170, "color": "#d0202e", "opacity": 1, "stroke": "white", "strokeWidth": 2},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "births_m", "type": "quantitative", "title": "Births (millions)"}
+                        }
+                    },
+                    // Layer 7: label for the latest year, right under its dot
+                    {
+                        "transform": [
+                            {"joinaggregate": [{"op": "max", "field": "year", "as": "max_year"}]},
+                            {"filter": "datum.year === datum.max_year"},
+                            {"calculate": "datum.year + ': ' + format(datum.births_m, '.2f') + ' million'", "as": "label"}
+                        ],
+                        "mark": {"type": "text", "align": "center", "dx": 0, "dy": 24, "fontSize": 14, "fontWeight": "bold", "color": "#d0202e"},
+                        "encoding": {
+                            "x": {"field": "year", "type": "quantitative", "title": "Year", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "births_m", "type": "quantitative", "title": "Births (millions)"},
+                            "text": {"field": "label", "type": "nominal"}
+                        }
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_births', births_spec);
+            });
+        </script>
+
+        <p class="blurb">U.S. births peaked at 4.32 million in 2007, and have since fallen 16%, to roughly 3.61 million in 2025.<sup class="fn"><a href="#fn4">4</a>, <a href="#fn7" id="ref7">7</a></sup> Since children, on average, start kindergarten around five years of age, this decline reaches classrooms with a lag.</p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech1', this)">Technical Details</button>
+        <div class="tech" id="tech1">
+            <p>BIRTHS: Data comes from <a href="https://wonder.cdc.gov/natality.html" target="_blank" rel="noopener">CDC WONDER</a> (natality, 2007 to 2025), grouped by state and year. The 2025 total, 3,612,012, matches <a href="https://www.cdc.gov/nchs/products/databriefs/db571.htm" target="_blank" rel="noopener">NCHS Data Brief 571</a>. I cleaned it into one file, <code>births_state.csv</code>, and the chart adds up the states itself.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 2: THE 2020 BREAK (all grades and kindergarten) ===================== -->
+    <section id="step2">
+        <h2>In fall 2020, public schools lost 1.4 million students at once</h2>
+        <!--
+        NOTES:
+        - Total public school enrollment (50 states and DC): 50.80 million in fall 2019, 49.37 million in fall 2020 (down 1,421,694, or 2.8%), 49.39 million in fall 2024 (up only 12,652 since 2020).
+        - Kindergarten: 3.716 million in fall 2019 to 3.378 million in fall 2020, about 9% in one year. Partly recovered in 2021.
+        - Both series are shown as the change from the year before, so the bars start at zero and nothing is cut off.
+        - Careful wording: the chart shows the drop and the timing, not the reason.
+        - No slider needed here: the chart already shows every year side by side.
+        -->
+        <div id="chart_break"></div>
+
+        <script>
+            // The three layers used for each group (the bars, then numbers on the big bars that grew and shrank).
+            // The same layers are used for "All grades" and for "Kindergarten", so they are written once here.
+            function changeLayers() {
+                var x = {"field": "year", "type": "ordinal", "sort": "ascending"};
+                var off = {"field": "group", "type": "nominal"};
+                return [
+                    // The bars. Grey = all grades, red = kindergarten.
+                    {
+                        "mark": {"type": "bar", "cornerRadiusEnd": 3},
+                        "encoding": {
+                            "x": {"field": "year", "type": "ordinal", "sort": "ascending", "title": "Fall of the school year", "axis": {"labelAngle": 0, "format": "d", "labelFontSize": 13}},
+                            "xOffset": off,
+                            "y": {"field": "change", "type": "quantitative", "title": "Change from the year before (%)", "axis": {"format": "+.0f"}},
+                            "color": {"field": "group", "type": "nominal", "scale": {"domain": ["All grades (PreK to 12)", "Kindergarten"], "range": ["#9a9aa3", "#d0202e"]}, "legend": {"orient": "top", "title": null, "labelFontSize": 13, "labelLimit": 300, "offset": 14}},
+                            "tooltip": [
+                                {"field": "year", "type": "quantitative", "title": "Fall", "format": "d"},
+                                {"field": "group", "type": "nominal", "title": "Group"},
+                                {"field": "count", "type": "quantitative", "title": "Students", "format": ","},
+                                {"field": "change", "type": "quantitative", "title": "Change from the year before (%)", "format": "+.1f"}
+                            ]
+                        }
+                    },
+                    // The number on any bar that grew by 2% or more
+                    {
+                        "transform": [{"filter": "datum.change >= 2"}],
+                        "mark": {"type": "text", "dy": -8, "fontSize": 13, "fontWeight": "bold", "color": "#4a4a55"},
+                        "encoding": {"x": x, "xOffset": off, "y": {"field": "change", "type": "quantitative"}, "text": {"field": "change", "type": "quantitative", "format": "+.1f"}}
+                    },
+                    // The number on any bar that shrank by 2% or more
+                    {
+                        "transform": [{"filter": "datum.change <= -2"}],
+                        "mark": {"type": "text", "dy": 14, "fontSize": 13, "fontWeight": "bold", "color": "#4a4a55"},
+                        "encoding": {"x": x, "xOffset": off, "y": {"field": "change", "type": "quantitative"}, "text": {"field": "change", "type": "quantitative", "format": "+.1f"}}
+                    }
+                ];
+            }
+
+            var break_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Grouped bar chart of the yearly change in public school enrollment for all grades and for kindergarten. Both fell sharply in fall 2020, kindergarten by far more.",
+                "width": "container",
+                "height": 380,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 10, "left": 10, "right": 40, "bottom": 10},
+                "config": {
+                    "font": "Instrument Sans",
+                    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "legend": {"labelFont": "Instrument Sans"},
+                    "view": {"stroke": null}
+                },
+
+                "layer": [
+                    // Group 1: all grades, added up from the state file (one row per state, one column per fall)
+                    // SOURCE: NCES Digest of Education Statistics 2025, Table 203.20 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp), cleaned into state_enrollment_wide.csv. See README.md.
+                    {
+                        "data": {"url": "project-data/state_enrollment_wide.csv", "format": {"type": "csv"}},
+                        "transform": [
+                            // Turn the yearly columns into rows, then add up the states for each fall. To add a year, add its column to the file and to this list.
+                            {"fold": ["students_2014", "students_2015", "students_2016", "students_2017", "students_2018", "students_2019", "students_2020", "students_2021", "students_2022", "students_2023", "students_2024"], "as": ["col", "value"]},
+                            {"calculate": "toNumber(slice(datum.col, 9))", "as": "year"},
+                            {"calculate": "toNumber(datum.value)", "as": "number"},
+                            {"aggregate": [{"op": "sum", "field": "number", "as": "count"}], "groupby": ["year"]},
+                            // The change from the year before, in percent (the first year has no year before, so it is dropped)
+                            {"window": [{"op": "lag", "field": "count", "as": "prev"}], "sort": [{"field": "year", "order": "ascending"}]},
+                            {"filter": "isValid(datum.prev)"},
+                            {"calculate": "(datum.count / datum.prev - 1) * 100", "as": "change"},
+                            {"calculate": "'All grades (PreK to 12)'", "as": "group"}
+                        ],
+                        "layer": changeLayers()
+                    },
+                    // Group 2: kindergarten. To add a new year, add a line to project-data/kindergarten_national.csv.
+                    // SOURCE: NCES Digest of Education Statistics 2025, Table 203.10 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp), typed by hand into kindergarten_national.csv. See README.md.
+                    {
+                        "data": {"url": "project-data/kindergarten_national.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "kindergarten_students": "number"}}},
+                        "transform": [
+                            {"window": [{"op": "lag", "field": "kindergarten_students", "as": "prev"}], "sort": [{"field": "fall_year", "order": "ascending"}]},
+                            {"filter": "isValid(datum.prev)"},
+                            {"calculate": "(datum.kindergarten_students / datum.prev - 1) * 100", "as": "change"},
+                            {"calculate": "datum.fall_year", "as": "year"},
+                            {"calculate": "datum.kindergarten_students", "as": "count"},
+                            {"calculate": "'Kindergarten'", "as": "group"}
+                        ],
+                        "layer": changeLayers()
+                    },
+                    // A line at zero
+                    {
+                        "data": {"values": [{"zero": 0}]},
+                        "mark": {"type": "rule", "color": "#0a0a0f", "strokeWidth": 1},
+                        "encoding": {"y": {"field": "zero", "type": "quantitative"}}
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_break', break_spec);
+            });
+        </script>
+
+        <p class="footnote">Bars above the line mean more students than the year before, bars below mean fewer. Hover over a bar for its numbers.</p>
+
+<p class="blurb">Between fall 2014 and fall 2019, public school enrollment rose 1.0%, but in fall 2020 it fell by 2.8%, a loss of approximately 1.4 million students,<sup class="fn"><a href="#fn5">5</a>, <a href="#fn6">6</a></sup> and by fall 2024 it had grown by only about 13,000 students since 2020.<sup class="fn"><a href="#fn5">5</a></sup> Kindergarten fell by far more: it shrank 1.5% cumulatively between fall 2014 and fall 2019, but fell 9.1% in fall 2020 alone before partly rebounding in fall 2021,<sup class="fn"><a href="#fn8" id="ref8">8</a></sup> a drop that cannot be solely attributed to births, since children born five years earlier were almost as many as the year before.<sup class="fn"><a href="#fn4">4</a></sup> Researchers attribute part of this reduction to families shifting to private school or homeschooling during the COVID-19 pandemic,<sup class="fn"><a href="#fn9" id="ref9">9</a></sup> and some children may have skipped kindergarten altogether.<sup class="fn"><a href="#fn10" id="ref10">10</a></sup> One hypothesis is diminished trust in public schools, although none of these studies measure that directly.</p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech2', this)">Technical Details</button>
+        <div class="tech" id="tech2">
+            <p>ENROLLMENT: The grey bars add up the 50 states and DC from <code>state_enrollment_wide.csv</code> (NCES Digest 2025 <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp" target="_blank" rel="noopener">Table 203.20</a>) for each fall. The red bars use public school kindergarten counts from <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp" target="_blank" rel="noopener">Table 203.10</a>, which I typed into <code>kindergarten_national.csv</code>. The chart works out each year's change from the year before. To update, add one row to <code>kindergarten_national.csv</code>, and add a column for the new fall to <code>state_enrollment_wide.csv</code> and to the list in the chart.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 3: MAP ===================== -->
+    <section id="step3">
+        <h2>In fall 2020, nearly every state lost students</h2>
+        <!--
+        NOTES:
+        - 26 of 51 places gained students since fall 2020 and 25 lost. California lost about 166,600 students, Texas gained about 172,800.
+        - Biggest swings since 2020: Hawaii -5.3%, DC +4.8%. Since 2019: West Virginia -8.1%, DC +4.8%. Since 2014: West Virginia -13.6%, DC +16.4%.
+        - 41 of 51 places had fewer students in 2024 than in 2019. Only 10 gained.
+        - The South has gained students since 2020 (+1.8%); the West lost the most (-1.7%). Use the region dropdown to show this. The two sliders take any years from 2014 to 2024.
+        - DC is too small to see on the map; the sentence above the map names it.
+        - The map opens on fall 2019 to fall 2020 so it matches the heading. Slide "To fall" to 2024 to see the recovery.
+        -->
+        <div id="chart_map"></div>
+
+        <script>
+            var map_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Map of the change in public school students by state between two falls chosen with sliders. Red states lost students and dark grey states gained.",
+                "width": "container",
+                "height": 430,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 50, "left": 10, "right": 10, "bottom": 60},
+                "config": {
+                    "font": "Instrument Sans",
+                    "legend": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f"},
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: state shapes from vega-datasets (us-10m.json, a free public map file). Enrollment from NCES Digest 2025, Table 203.20 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp) in state_enrollment_wide.csv. Closure totals from the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/). See README.md.
+                // The state shapes come from a free public map file, and the numbers come from state_enrollment_wide.csv (matched on the state code, called fips)
+                "data": {"url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.11.0/data/us-10m.json", "format": {"type": "topojson", "feature": "states"}},
+
+                // Two sliders for the years, and a dropdown to pick out a region
+                "params": [
+                    {"name": "from_year", "value": 2019, "bind": {"input": "range", "min": 2014, "max": 2024, "step": 1, "name": "From fall: "}},
+                    {"name": "to_year", "value": 2020, "bind": {"input": "range", "min": 2014, "max": 2024, "step": 1, "name": "To fall: "}},
+                    {"name": "region_pick", "value": "All regions", "bind": {"input": "select", "options": ["All regions", "Northeast", "Midwest", "South", "West"], "name": "Pick out a region: "}}
+                ],
+
+                "transform": [
+                    {
+                        "lookup": "id",
+                        "from": {
+                            "data": {"url": "project-data/state_enrollment_wide.csv", "format": {"type": "csv", "parse": "auto"}},
+                            "key": "fips",
+                            "fields": ["state", "region", "students_2014", "students_2015", "students_2016", "students_2017", "students_2018", "students_2019", "students_2020", "students_2021", "students_2022", "students_2023", "students_2024", "closed_cum_2013", "closed_cum_2014", "closed_cum_2015", "closed_cum_2016", "closed_cum_2017", "closed_cum_2018", "closed_cum_2019", "closed_cum_2020", "closed_cum_2021", "closed_cum_2022", "closed_cum_2023"]
+                        }
+                    },
+                    // The earlier and the later of the two years picked (so the sliders can be moved in any order)
+                    {"calculate": "min(toNumber(from_year), toNumber(to_year))", "as": "y0"},
+                    {"calculate": "max(toNumber(from_year), toNumber(to_year))", "as": "y1"},
+                    // Students in each of those years, and the change between them. toNumber makes sure they are numbers.
+                    {"calculate": "toNumber(datum['students_' + datum.y0])", "as": "students_start"},
+                    {"calculate": "toNumber(datum['students_' + datum.y1])", "as": "students_end"},
+                    {"calculate": "datum.y0 === datum.y1 ? 0 : (datum.students_end / datum.students_start - 1) * 100", "as": "pct"},
+                    // Schools closed in the school years from the first fall up to the later fall
+                    {"calculate": "datum.y0 === datum.y1 || datum.y0 < 2014 || datum.y1 > 2024 ? 0 : toNumber(datum['closed_cum_' + (datum.y1 - 1)]) - toNumber(datum['closed_cum_' + (datum.y0 - 1)])", "as": "closed_in_window"},
+                    // Count the winners and losers, and find the biggest of each, for the sentence above the map
+                    {"calculate": "isValid(datum.pct) && datum.pct > 0 ? 1 : 0", "as": "gain_flag"},
+                    {"calculate": "isValid(datum.pct) && datum.pct < 0 ? 1 : 0", "as": "loss_flag"},
+                    {"joinaggregate": [{"op": "sum", "field": "gain_flag", "as": "gained"}, {"op": "sum", "field": "loss_flag", "as": "lost"}, {"op": "min", "field": "pct", "as": "min_pct"}, {"op": "max", "field": "pct", "as": "max_pct"}]},
+                    {"calculate": "datum.pct === datum.min_pct ? datum.state : null", "as": "min_name_raw"},
+                    {"calculate": "datum.pct === datum.max_pct ? datum.state : null", "as": "max_name_raw"},
+                    {"joinaggregate": [{"op": "max", "field": "min_name_raw", "as": "min_name"}, {"op": "max", "field": "max_name_raw", "as": "max_name"}]}
+                ],
+
+                "projection": {"type": "albersUsa"},
+
+                "layer": [
+                    // Layer 1: the states, coloured by the change
+                    {
+                        "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+                        "encoding": {
+                            "color": {
+                                "field": "pct", "type": "quantitative",
+                                "scale": {"domain": [-12, -6, 0, 6, 12], "range": ["#d0202e", "#e8959b", "#f3f4f6", "#9a9aa3", "#3a3a42"], "interpolate": "rgb", "clamp": true},
+                                "legend": {"title": "Change in students (%)", "orient": "bottom", "direction": "horizontal", "gradientLength": 260, "format": "+.0f", "values": [-12, -6, 0, 6, 12]}
+                            },
+                            "opacity": {"condition": {"test": "region_pick === 'All regions' || datum.region === region_pick", "value": 1}, "value": 0.2},
+                            "tooltip": [
+                                {"field": "state", "type": "nominal", "title": "State"},
+                                {"field": "region", "type": "nominal", "title": "Region"},
+                                {"field": "y0", "type": "quantitative", "title": "From fall", "format": "d"},
+                                {"field": "y1", "type": "quantitative", "title": "To fall", "format": "d"},
+                                {"field": "students_start", "type": "quantitative", "title": "Students at the start", "format": ","},
+                                {"field": "students_end", "type": "quantitative", "title": "Students at the end", "format": ","},
+                                {"field": "pct", "type": "quantitative", "title": "Change (%)", "format": "+.1f"},
+                                {"field": "closed_in_window", "type": "quantitative", "title": "Schools closed in those years", "format": ","}
+                            ]
+                        }
+                    },
+                    // Layer 2: the first line of the sentence above the map
+                    {
+                        "transform": [
+                            {"window": [{"op": "row_number", "as": "rn"}]},
+                            {"filter": "datum.rn === 1"},
+                            {"calculate": "datum.y0 === datum.y1 ? 'Move the two sliders to different years.' : 'From fall ' + datum.y0 + ' to fall ' + datum.y1 + ', ' + datum.gained + ' of ' + (datum.gained + datum.lost) + ' places gained students and ' + datum.lost + ' lost them.'", "as": "line_one"}
+                        ],
+                        "mark": {"type": "text", "align": "center", "baseline": "bottom", "fontSize": 16, "fontWeight": "bold", "color": "#0a0a0f"},
+                        "encoding": {"x": {"value": {"expr": "width / 2"}}, "y": {"value": -26}, "text": {"field": "line_one", "type": "nominal"}}
+                    },
+                    // Layer 3: the second line, the biggest loss and the biggest gain
+                    {
+                        "transform": [
+                            {"window": [{"op": "row_number", "as": "rn"}]},
+                            {"filter": "datum.rn === 1 && datum.y0 !== datum.y1"},
+                            {"calculate": "'Biggest loss: ' + datum.min_name + ' (' + format(datum.min_pct, '+.1f') + '%). Biggest gain: ' + datum.max_name + ' (' + format(datum.max_pct, '+.1f') + '%).'", "as": "line_two"}
+                        ],
+                        "mark": {"type": "text", "align": "center", "baseline": "bottom", "fontSize": 14, "color": "#5b5b66"},
+                        "encoding": {"x": {"value": {"expr": "width / 2"}}, "y": {"value": -6}, "text": {"field": "line_two", "type": "nominal"}}
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_map', map_spec);
+            });
+        </script>
+
+        <p class="footnote">Move the sliders to pick two years. Red states lost students, dark grey states gained. Hover over a state for its numbers.</p>
+
+        <p class="blurb">Looking at America in its entirety, nearly every single state fell in public school student enrollment numbers in fall 2020.<sup class="fn"><a href="#fn5">5</a></sup> Since then, states have moved in different directions: 25 states and the nation's capital (Washington, D.C.) have gained students, and 25 are still facing declines. By fall 2024, 41 of the 50 states had fewer students than pre-COVID, in 2019.<sup class="fn"><a href="#fn5">5</a></sup></p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech3', this)">Technical Details</button>
+        <div class="tech" id="tech3">
+            <p>MAP: Enrollment for every fall from 2014 to 2024 comes from NCES Digest 2025, <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp" target="_blank" rel="noopener">Table 203.20</a>, prepared into <code>state_enrollment_wide.csv</code> together with each state's running total of school closures (from the same script as the closures chart). The state shapes come from a free public map file. The chart matches everything using each state's code, and works out the change between the two years on the sliders.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 4: IS IT BIRTHS? ===================== -->
+    <section id="step4">
+        <h2>Births explain only part of the difference between states</h2>
+        <!--
+        NOTES:
+        - Across states, births explain about 28% of the differences in enrollment change (births 2014 to 2019 vs students 2020 to 2024; slope about 0.36).
+        - Other windows give 17% (births 2014 to 2019 vs students 2019 to 2024) and 47% (births 2009 to 2019 vs students 2014 to 2024).
+        - So: a real link, but loose. Texas, Florida and the Carolinas gained students despite falling births (people moving in); Hawaii, West Virginia and Louisiana lost more than births alone predict.
+        - Correlation is not cause. Say "alongside" and "consistent with".
+        -->
+        <div id="chart_scatter"></div>
+
+        <script>
+            // Builds the postal code labels. Each state gets a white outline (so the line never cuts through it) and a dark label.
+            function labelLayers() {
+                var heights = [-9, 0, 9];
+                var layers = [];
+                heights.forEach(function (dy, slot) {
+                    [true, false].forEach(function (outline) {
+                        layers.push({
+                            "transform": [{"filter": "datum.slot === " + slot}],
+                            "mark": outline
+                                ? {"type": "text", "align": "left", "dx": 7, "dy": dy, "fontSize": 10, "color": "#f3f4f6", "stroke": "#f3f4f6", "strokeWidth": 3, "strokeJoin": "round"}
+                                : {"type": "text", "align": "left", "dx": 7, "dy": dy, "fontSize": 10, "color": "#3a3a42"},
+                            "encoding": {
+                                "x": {"field": "births_2014_2019", "type": "quantitative"},
+                                "y": {"field": "enroll_2020_2024", "type": "quantitative"},
+                                "text": {"field": "abbr", "type": "nominal"}
+                            }
+                        });
+                    });
+                });
+                return layers;
+            }
+
+            var scatter_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Scatter plot of each state's change in births from 2014 to 2019 against its change in public school students from 2020 to 2024, with a line of best fit.",
+                "width": "container",
+                "height": 620,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 20, "left": 10, "right": 30, "bottom": 10},
+                "config": {
+                    "font": "Instrument Sans",
+                    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: state_changes.csv is built by make_state_changes.py from births_state.csv (CDC WONDER, https://wonder.cdc.gov/natality.html) and state_enrollment_wide.csv (NCES Digest 2025, Table 203.20). See README.md.
+                // One row per state, made by make_state_changes.py from the two cleaned files
+                "data": {"url": "project-data/state_changes.csv", "format": {"type": "csv", "parse": {"births_2014_2019": "number", "enroll_2020_2024": "number"}}},
+
+                // A dropdown to pick a state and see where it sits
+                "params": [
+                    {"name": "highlight", "value": "None", "bind": {"input": "select", "options": ["None", "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"], "name": "Highlight a state: "}}
+                ],
+
+                "transform": [
+                    // Number the states from left to right, then give each one a slot 0, 1 or 2. Neighbouring dots get different slots, so their labels sit at different heights.
+                    {"window": [{"op": "row_number", "as": "idx"}], "sort": [{"field": "births_2014_2019", "order": "ascending"}]},
+                    {"calculate": "datum.idx % 3", "as": "slot"},
+                    // The two-letter postal code for each state, used to label every dot
+                    {"calculate": "{'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'District of Columbia': 'DC', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD', 'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY'}[datum.state]", "as": "abbr"}
+                ],
+
+                "layer": [
+                    // Layer 1: a line at zero on the vertical axis. Above it = more students than in 2020.
+                    {
+                        "data": {"values": [{"zero": 0}]},
+                        "mark": {"type": "rule", "color": "#8a8a94", "strokeDash": [4, 4]},
+                        "encoding": {"y": {"field": "zero", "type": "quantitative"}}
+                    },
+                    // Layer 2: one dot per state. Hover over a dot and it grows and turns red.
+                    {
+                        "params": [{"name": "hover", "select": {"type": "point", "fields": ["state"], "on": "mouseover", "clear": "mouseout", "nearest": true}}],
+                        "mark": {"type": "circle", "opacity": 0.9},
+                        "encoding": {
+                            "x": {"field": "births_2014_2019", "type": "quantitative", "title": "Change in births, 2014 to 2019 (%)", "scale": {"zero": false}, "axis": {"format": ".0f", "tickMinStep": 1}},
+                            "y": {"field": "enroll_2020_2024", "type": "quantitative", "title": "Change in public school students, 2020 to 2024 (%)", "scale": {"zero": false}, "axis": {"format": ".0f", "tickMinStep": 1}},
+                            "size": {"condition": {"param": "hover", "empty": false, "value": 340}, "value": 90},
+                            "color": {"condition": {"param": "hover", "empty": false, "value": "#d0202e"}, "value": "#b4a0d1"},
+                            "tooltip": [
+                                {"field": "state", "type": "nominal", "title": "State"},
+                                {"field": "births_2014_2019", "type": "quantitative", "title": "Change in births, 2014 to 2019 (%)", "format": "+.1f"},
+                                {"field": "enroll_2020_2024", "type": "quantitative", "title": "Change in students, 2020 to 2024 (%)", "format": "+.1f"}
+                            ]
+                        }
+                    },
+                    // Layer 3: the line of best fit
+                    {
+                        "transform": [{"regression": "enroll_2020_2024", "on": "births_2014_2019"}],
+                        "mark": {"type": "line", "color": "#0a0a0f", "strokeWidth": 2.5},
+                        "encoding": {
+                            "x": {"field": "births_2014_2019", "type": "quantitative"},
+                            "y": {"field": "enroll_2020_2024", "type": "quantitative"}
+                        }
+                    },
+                    // Layers 4 to 9: a postal code next to every dot (see the function at the top of the script)
+                ].concat(labelLayers()).concat([
+                    // The state picked in the dropdown, in red with its full name
+                    {
+                        "transform": [{"filter": "datum.state === highlight"}],
+                        "mark": {"type": "circle", "size": 340, "color": "#d0202e", "opacity": 1, "stroke": "#0a0a0f", "strokeWidth": 1.5},
+                        "encoding": {
+                            "x": {"field": "births_2014_2019", "type": "quantitative"},
+                            "y": {"field": "enroll_2020_2024", "type": "quantitative"}
+                        }
+                    },
+                    {
+                        "transform": [{"filter": "datum.state === highlight"}],
+                        "mark": {"type": "text", "dy": -22, "fontSize": 14, "fontWeight": "bold", "color": "#d0202e"},
+                        "encoding": {
+                            "x": {"field": "births_2014_2019", "type": "quantitative"},
+                            "y": {"field": "enroll_2020_2024", "type": "quantitative"},
+                            "text": {"field": "state", "type": "nominal"}
+                        }
+                    },
+                    // One sentence in the bottom right corner, worked out from the data
+                    {
+                        "transform": [
+                            {"regression": "enroll_2020_2024", "on": "births_2014_2019", "params": true},
+                            {"calculate": "'Births explain about ' + format(datum.rSquared * 100, '.0f') + '% of the differences between states'", "as": "label"}
+                        ],
+                        "mark": {"type": "text", "align": "right", "baseline": "bottom", "fontSize": 15, "fontWeight": "bold", "color": "#0a0a0f"},
+                        "encoding": {"x": {"value": {"expr": "width - 14"}}, "y": {"value": {"expr": "height - 14"}}, "text": {"field": "label", "type": "nominal"}}
+                    }
+                ])
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_scatter', scatter_spec);
+            });
+        </script>
+
+        <p class="footnote">Each dot is a state. Hover over a dot for its numbers, or pick a state from the dropdown.</p>
+
+        <p class="blurb">States where births fell more tended to lose more students, but births explain only about 28% of the differences (comparing births from 2014 to 2019 with enrollment from 2020 to 2024).<sup class="fn"><a href="#fn4">4</a>, <a href="#fn5">5</a></sup> Texas, Florida, and the Carolinas gained students despite fewer births, while Hawaii, West Virginia and Louisiana lost more than births alone would predict. This data cannot capture immigration or moves between states, which could also account for shifts in overall enrollment.<sup class="fn"><a href="#fn2">2</a>, <a href="#fn11" id="ref11">11</a></sup></p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech4', this)">Technical Details</button>
+        <div class="tech" id="tech4">
+            <p>SCATTER: One row per state in <code>state_changes.csv</code>, made by a short Python script from the <a href="https://wonder.cdc.gov/natality.html" target="_blank" rel="noopener">CDC WONDER</a> births file and NCES <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp" target="_blank" rel="noopener">Table 203.20</a>. The line of best fit and the percentage are worked out inside the chart, and a <a href="https://colab.research.google.com/drive/1dj2hEPavqS8d10aqmyBkmgt-c-RAt5Uu?usp=sharing" target="_blank" rel="noopener">Colab notebook</a> reproduces them with scikit-learn. The strength of the link depends on the years compared: births from 2014 to 2019 against enrollment from 2020 to 2024 gives 28%, while births from 2014 to 2019 against enrollment from 2019 to 2024 gives 17%, and births from 2009 to 2019 against enrollment from 2014 to 2024 gives 47%. Correlation is not cause: the chart shows an association between states, not that births caused the change.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 5: FAMILIES CHOOSING SOMETHING ELSE ===================== -->
+    <section id="step5">
+        <h2>Over half of the drop shows up in private school and homeschooling</h2>
+        <!--
+        NOTES:
+        - Public K to 12: 49.21 million (fall 2019) to 47.94 million (fall 2023), down 1.27 million.
+        - Private K to 12: 4.65 million (2019) to 5.10 million (2023-24), up 0.44 million. Caution: NCES rebuilt its list of private schools for 2023-24, so part of the rise may be better counting.
+        - Homeschool: 1.457 million (2.8%, 2019) to 1.765 million (3.4%, 2022-23), up 0.31 million. The two surveys define homeschooling slightly differently, and other surveys put the rate higher.
+        - How to read the chart: the red bar is the drop in public school students. The second bar shows where some of them went. The dashed box is the part these surveys cannot place (0.52 million). Private plus homeschool covers about 59% of the drop.
+        - Why families say they homeschool (2022-23): 83% a concern about the environment of other schools, 72% dissatisfied with academic instruction, only 3% COVID-19 related reasons. The survey cannot tell us about distrust directly.
+        -->
+        <div id="chart_types"></div>
+
+        <script>
+            var types_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Bar chart comparing the students public schools lost with the growth in private school and homeschooling, about 2019 to 2023. A dashed box marks the part of the drop that the surveys cannot place.",
+                "width": "container",
+                "height": 230,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 10, "left": 10, "right": 20, "bottom": 10},
+                "config": {
+                    "font": "Instrument Sans",
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: school_types.csv, typed by hand from NCES Digest 2025 Table 203.10 (public), the NCES Private School Universe Survey 2023-24 (private) and the NCES household surveys of 2019 and 2023 (homeschool). See README.md.
+                // A small file made by hand from the NCES tables. To update it, change the numbers in project-data/school_types.csv.
+                "data": {"url": "project-data/school_types.csv", "format": {"type": "csv", "parse": {"students_start": "number", "students_end": "number"}}},
+
+                "transform": [
+                    // The change for each type of school, in millions of students
+                    {"calculate": "(datum.students_end - datum.students_start) / 1000000", "as": "change"},
+                    {"calculate": "datum.type === 'Public school' ? -datum.change : null", "as": "lost_raw"},
+                    {"calculate": "datum.type === 'Private school' ? datum.change : null", "as": "priv_raw"},
+                    {"calculate": "datum.type === 'Homeschool' ? datum.change : null", "as": "home_raw"},
+                    {"calculate": "datum.type === 'Public school' ? datum.students_start : null", "as": "pub_start_raw"},
+                    {"calculate": "datum.type === 'Public school' ? datum.students_end : null", "as": "pub_end_raw"},
+                    {"calculate": "datum.type === 'Private school' ? datum.students_start : null", "as": "priv_start_raw"},
+                    {"calculate": "datum.type === 'Private school' ? datum.students_end : null", "as": "priv_end_raw"},
+                    {"calculate": "datum.type === 'Homeschool' ? datum.students_start : null", "as": "home_start_raw"},
+                    {"calculate": "datum.type === 'Homeschool' ? datum.students_end : null", "as": "home_end_raw"},
+                    {"joinaggregate": [
+                        {"op": "max", "field": "lost_raw", "as": "lost"}, {"op": "max", "field": "priv_raw", "as": "priv"}, {"op": "max", "field": "home_raw", "as": "home"},
+                        {"op": "max", "field": "pub_start_raw", "as": "pub_start"}, {"op": "max", "field": "pub_end_raw", "as": "pub_end"},
+                        {"op": "max", "field": "priv_start_raw", "as": "priv_start"}, {"op": "max", "field": "priv_end_raw", "as": "priv_end"},
+                        {"op": "max", "field": "home_start_raw", "as": "home_start"}, {"op": "max", "field": "home_end_raw", "as": "home_end"}
+                    ]},
+                    // Keep one row, then turn it into four bar pieces: one red bar, and a second bar made of three pieces
+                    {"window": [{"op": "row_number", "as": "rn"}]},
+                    {"filter": "datum.rn === 1"},
+                    {"calculate": "[{'row': 'Public schools lost', 'name': 'Public schools', 'x0': 0, 'x1': datum.lost, 'kind': 'lost', 'val': datum.lost, 'note': 'From ' + format(datum.pub_start / 1000000, '.2f') + ' to ' + format(datum.pub_end / 1000000, '.2f') + ' million students'}, {'row': 'Where some of them went', 'name': 'Private school', 'x0': 0, 'x1': datum.priv, 'kind': 'private', 'val': datum.priv, 'note': 'From ' + format(datum.priv_start / 1000000, '.2f') + ' to ' + format(datum.priv_end / 1000000, '.2f') + ' million students'}, {'row': 'Where some of them went', 'name': 'Homeschool', 'x0': datum.priv, 'x1': datum.priv + datum.home, 'kind': 'home', 'val': datum.home, 'note': 'From ' + format(datum.home_start / 1000000, '.2f') + ' to ' + format(datum.home_end / 1000000, '.2f') + ' million students'}, {'row': 'Where some of them went', 'name': 'Not found in the data', 'x0': datum.priv + datum.home, 'x1': datum.lost, 'kind': 'gap', 'val': datum.lost - datum.priv - datum.home, 'note': 'Students these three surveys cannot place'}]", "as": "pieces"},
+                    {"flatten": ["pieces"]},
+                    {"calculate": "datum.pieces.row", "as": "row"},
+                    {"calculate": "datum.pieces.name", "as": "name"},
+                    {"calculate": "datum.pieces.x0", "as": "x0"},
+                    {"calculate": "datum.pieces.x1", "as": "x1"},
+                    {"calculate": "datum.pieces.kind", "as": "kind"},
+                    {"calculate": "datum.pieces.val", "as": "val"},
+                    {"calculate": "datum.pieces.note", "as": "note"},
+                    {"calculate": "(datum.x0 + datum.x1) / 2", "as": "mid"},
+                    {"calculate": "(datum.kind === 'lost' ? '\u2212' : datum.kind === 'gap' ? '' : '+') + format(datum.val, '.2f') + ' million'", "as": "val_text"}
+                ],
+
+                "layer": [
+                    // Layer 1: the red bar and the two grey pieces
+                    {
+                        "transform": [{"filter": "datum.kind !== 'gap'"}],
+                        "mark": {"type": "bar", "height": {"band": 0.62}, "stroke": "white", "strokeWidth": 2},
+                        "encoding": {
+                            "y": {"field": "row", "type": "ordinal", "sort": ["Public schools lost", "Where some of them went"], "title": null, "axis": {"labelFontSize": 15, "labelColor": "#0a0a0f", "labelLimit": 220, "ticks": false, "domain": false}},
+                            "x": {"field": "x0", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.3]}},
+                            "x2": {"field": "x1"},
+                            "color": {"field": "kind", "type": "nominal", "legend": null, "scale": {"domain": ["lost", "private", "home", "gap"], "range": ["#d0202e", "#4a4a55", "#9a9aa3", "#f3f4f6"]}},
+                            "tooltip": [
+                                {"field": "name", "type": "nominal", "title": "Group"},
+                                {"field": "val_text", "type": "nominal", "title": "Students"},
+                                {"field": "note", "type": "nominal", "title": "Detail"}
+                            ]
+                        }
+                    },
+                    // Layer 2: the piece we cannot place, drawn as an empty box with a dashed outline
+                    {
+                        "transform": [{"filter": "datum.kind === 'gap'"}],
+                        "mark": {"type": "bar", "height": {"band": 0.62}, "color": "#f3f4f6", "stroke": "#4a4a55", "strokeWidth": 1.5, "strokeDash": [5, 4]},
+                        "encoding": {
+                            "y": {"field": "row", "type": "ordinal", "sort": ["Public schools lost", "Where some of them went"]},
+                            "x": {"field": "x0", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.3]}},
+                            "x2": {"field": "x1"},
+                            "tooltip": [
+                                {"field": "name", "type": "nominal", "title": "Group"},
+                                {"field": "val_text", "type": "nominal", "title": "Students"},
+                                {"field": "note", "type": "nominal", "title": "Detail"}
+                            ]
+                        }
+                    },
+                    // Layer 3: the name of each piece, written inside it (the red bar has no name, the row label says it)
+                    {
+                        "transform": [{"filter": "datum.kind !== 'lost'"}],
+                        "mark": {"type": "text", "dy": -9, "fontSize": 13, "fontWeight": "bold"},
+                        "encoding": {
+                            "y": {"field": "row", "type": "ordinal", "sort": ["Public schools lost", "Where some of them went"]},
+                            "x": {"field": "mid", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.3]}},
+                            "text": {"field": "name", "type": "nominal"},
+                            "color": {"condition": {"test": "datum.kind === 'gap'", "value": "#4a4a55"}, "value": "white"}
+                        }
+                    },
+                    // Layer 4: the number in the red bar
+                    {
+                        "transform": [{"filter": "datum.kind === 'lost'"}],
+                        "mark": {"type": "text", "fontSize": 17, "fontWeight": "bold", "color": "white"},
+                        "encoding": {
+                            "y": {"field": "row", "type": "ordinal", "sort": ["Public schools lost", "Where some of them went"]},
+                            "x": {"field": "mid", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.3]}},
+                            "text": {"field": "val_text", "type": "nominal"}
+                        }
+                    },
+                    // Layer 5: the number in each of the three pieces of the second bar, under the name
+                    {
+                        "transform": [{"filter": "datum.kind !== 'lost'"}],
+                        "mark": {"type": "text", "dy": 10, "fontSize": 15, "fontWeight": "bold"},
+                        "encoding": {
+                            "y": {"field": "row", "type": "ordinal", "sort": ["Public schools lost", "Where some of them went"]},
+                            "x": {"field": "mid", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.3]}},
+                            "text": {"field": "val_text", "type": "nominal"},
+                            "color": {"condition": {"test": "datum.kind === 'gap'", "value": "#4a4a55"}, "value": "white"}
+                        }
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_types', types_spec);
+            });
+        </script>
+
+        <p class="footnote">Public and private: grades K to 12. Homeschool: ages 5 to 17. Three different surveys, so sizes are estimates.</p>
+
+        <p class="blurb">Part of the story is attributed to families choosing alternatives. Between 2019 and 2023, public schools lost approximately 1.27 million students, while private school and homeschooling grew by 0.75 million, making up about 59% of the original drop.<sup class="fn"><a href="#fn8">8</a>, <a href="#fn12" id="ref12">12</a>, <a href="#fn13" id="ref13">13</a></sup> Much of this shift and timing points to COVID, as the share of households homeschooling rose from 4.5% to 7.3% by September 2020.<sup class="fn"><a href="#fn9">9</a></sup> Surveys cannot specify why families left, but among homeschooling parents in 2022-23, 83% named concern about the school environment and 72% dissatisfaction with academics, while only 3% named COVID.<sup class="fn"><a href="#fn14" id="ref14">14</a></sup> One possible explanation is lower trust in public schools, although none of these data measure it directly.</p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech5', this)">Technical Details</button>
+        <div class="tech" id="tech5">
+            <p>TWO BARS: Public school numbers are from NCES Digest 2025, <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp" target="_blank" rel="noopener">Table 203.10</a>. Private school numbers are from Digest 2023 Table 205.20 and the <a href="https://nces.ed.gov/use-work/resource-library/report/first-look-ed-tab/characteristics-private-schools-united-states-results-2023-24-private-school-universe-survey" target="_blank" rel="noopener">2023-24 Private School Universe Survey</a>; NCES rebuilt its private school list for 2023-24, so part of the rise may be better counting. Homeschool numbers are from the <a href="https://nces.ed.gov/nhes/homeschooling.asp" target="_blank" rel="noopener">2019 and 2023 NCES household surveys</a>, which define homeschooling slightly differently. I entered them by hand in <code>school_types.csv</code>. Three different surveys, so the sizes are estimates. The dashed box is the part of the drop that these surveys cannot place.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 6: CLOSURES ===================== -->
+    <section id="step6">
+        <h2>School closures fell in the pandemic and are now rising again</h2>
+        <!--
+        NOTES:
+        - Our own count from the school records: 2,033 closures in 2010-11, 839 in 2021-22 (the low), 1,005 in 2023-24 (up 20% from the low). 50 states and DC.
+        - NCES official count (Digest Table 216.95) for the same years up to 2021-22: 1,741 down to 755. Ours runs about 0% to 20% higher but has the same shape.
+        - Outside check: NWEA (December 2025) used the same records for regular schools only and also found a dip and a rebound: about 1% of schools close each year, 0.7% in 2022-23 and 0.9% in 2024-25.
+        - Why the dip: paused accountability rules, hold-harmless funding and federal COVID relief let districts delay closures (NWEA). Why the rebound: that money ended and enrollment kept falling.
+        - Goulas (2025): schools with recent enrollment declines are more likely to close. This links the map and scatter to the closures without claiming births caused any one closure.
+        - The Washington Post (July 2026), citing NCES data released that month, reports more than 1,000 closures in 2025-26, against 755 in 2021-22. The 755 matches the grey NCES line. I have not seen the NCES table itself.
+        - Careful wording: closures are NOT at a record. They are rising again from a pandemic low. A "closure" in the data can include a school merged into another.
+        - Biggest closure counts since 2019-20: Texas 609, California 362, Florida 297, Ohio 287, Minnesota 280. These are counts, not rates, so big states lead.
+        -->
+        <div id="chart_closures"></div>
+
+        <script>
+            var closures_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Area chart of public school closures per year from 2010-11 to the latest year, falling to a low in 2021-22 and then rising.",
+                "width": "container",
+                "height": 380,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 10, "left": 10, "right": 40, "bottom": 10},
+                "config": {
+                    "font": "Instrument Sans",
+                    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: closures_by_year.csv is built by get_closures.py from the Urban Institute Education Data Portal API (https://educationdata.urban.org/documentation/), which serves the NCES Common Core of Data school directory. NCES's official count is Digest Table 216.95 (https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp). See README.md.
+                // One row per school year and source. To add a year, run get_closures.py again and update project-data/closures_by_year.csv.
+                "data": {"url": "project-data/closures_by_year.csv", "format": {"type": "csv", "parse": {"fall_year": "number", "closed_schools": "number", "students_affected": "number"}}},
+
+                "transform": [
+                    // Keep only my own count (the red line from before)
+                    {"filter": "datum.source === 'URBAN'"},
+                    // Find the first year, the latest year and the lowest year
+                    {"joinaggregate": [{"op": "min", "field": "fall_year", "as": "first_year"}, {"op": "max", "field": "fall_year", "as": "last_year"}, {"op": "min", "field": "closed_schools", "as": "low_value"}]},
+                    {"calculate": "datum.fall_year === datum.first_year ? datum.closed_schools : null", "as": "first_raw"},
+                    {"calculate": "datum.fall_year === datum.last_year ? datum.closed_schools : null", "as": "last_raw"},
+                    {"calculate": "datum.closed_schools === datum.low_value ? datum.fall_year : null", "as": "low_raw"},
+                    {"joinaggregate": [{"op": "max", "field": "first_raw", "as": "first_value"}, {"op": "max", "field": "last_raw", "as": "last_value"}, {"op": "max", "field": "low_raw", "as": "low_year"}]}
+                ],
+
+                "layer": [
+                    // Layer 1: the soft red area
+                    {
+                        "mark": {"type": "area", "color": "#d0202e", "opacity": 0.14},
+                        "encoding": {
+                            "x": {"field": "fall_year", "type": "quantitative", "title": "School year", "scale": {"zero": false, "nice": false, "padding": 10}, "axis": {"tickMinStep": 1, "labelAngle": 0, "labelOverlap": true, "labelExpr": "datum.value + '-' + format((datum.value + 1) % 100, '02d')"}},
+                            "y": {"field": "closed_schools", "type": "quantitative", "title": "Schools closed in the year", "scale": {"zero": true, "nice": true, "padding": 20}, "axis": {"format": ",.0f", "tickCount": 5}}
+                        }
+                    },
+                    // Layer 2: the red line, with a dot for each year and a tooltip
+                    {
+                        "mark": {"type": "line", "color": "#d0202e", "strokeWidth": 3.5, "point": {"filled": true, "size": 50, "color": "#d0202e"}},
+                        "encoding": {
+                            "x": {"field": "fall_year", "type": "quantitative", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "closed_schools", "type": "quantitative", "scale": {"zero": true, "nice": true, "padding": 20}},
+                            "tooltip": [
+                                {"field": "school_year", "type": "nominal", "title": "School year"},
+                                {"field": "closed_schools", "type": "quantitative", "title": "Schools closed", "format": ","},
+                                {"field": "students_affected", "type": "quantitative", "title": "Students in those schools the year before", "format": ","}
+                            ]
+                        }
+                    },
+                    // Layer 3: the number on the first, lowest and latest year
+                    {
+                        "transform": [
+                            {"filter": "datum.fall_year === datum.first_year || datum.fall_year === datum.last_year || datum.fall_year === datum.low_year"},
+                            {"calculate": "format(datum.closed_schools, ',') + (datum.fall_year === datum.low_year && datum.fall_year !== datum.first_year && datum.fall_year !== datum.last_year ? ' (lowest)' : '')", "as": "tag"}
+                        ],
+                        "mark": {"type": "text", "align": "center", "dy": -14, "fontSize": 14, "fontWeight": "bold", "color": "#d0202e"},
+                        "encoding": {
+                            "x": {"field": "fall_year", "type": "quantitative", "scale": {"zero": false, "nice": false, "padding": 10}},
+                            "y": {"field": "closed_schools", "type": "quantitative", "scale": {"zero": true, "nice": true, "padding": 20}},
+                            "text": {"field": "tag", "type": "nominal"}
+                        }
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_closures', closures_spec);
+            });
+        </script>
+
+        <p class="blurb">Looking at the Common Core of Data from the National Center for Education Statistics (NCES), school closures fell from 2,033 in 2010-11 to 839 in 2021-22,<sup class="fn"><a href="#fn15" id="ref15">15</a></sup> a low districts reached partly by using COVID relief money to keep schools open.<sup class="fn"><a href="#fn16" id="ref16">16</a></sup> They then rose to 1,005 in 2023-24,<sup class="fn"><a href="#fn15">15</a></sup> as enrollment kept falling and that money wound down.<sup class="fn"><a href="#fn16">16</a></sup> The Washington Post, reporting new NCES data, says districts closed more than 1,000 schools in 2025-26, up from 755 in 2021-22.<sup class="fn"><a href="#fn11">11</a>, <a href="#fn17" id="ref17">17</a></sup></p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech6', this)">Technical Details</button>
+        <div class="tech" id="tech6">
+            <p>CLOSURES: The red line is my own count. I wrote a short Python script (<code>get_closures.py</code>) that asks the <a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">Urban Institute Education Data Portal</a> for every school marked "closed" in the Common Core of Data school directory, for each year, and counts each school once, in the first year it appears closed. It covers the 50 states and DC. The portal blocked my Google Colab notebook, so I ran the script on my own computer. The grey line is NCES's official yearly count (<a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">Digest Table 216.95</a>), which ends in 2021-22. The two follow the same pattern, but mine runs higher, and I have not reconciled the two. A closure can include a school merged into another. Results are in <code>closures_by_year.csv</code>.</p>
+        </div>
+    </section>
+
+    <!-- ===================== STEP 7: WHAT COMES NEXT ===================== -->
+    <section id="step7">
+        <h2>Smaller classes are still working their way up the grades</h2>
+        <!--
+        NOTES:
+        - Fall 2024 compared with fall 2014: grade 1 is 11.5% smaller, grade 2 is 8.9% smaller, kindergarten is 7.8% smaller. Grades 3 to 9 are 1.4% to 4.2% smaller. Grades 10, 11 and 12 are 2.9%, 6.9% and 8.9% bigger.
+        - Why the pattern: a grade's class is made of children born about 5 years earlier (kindergarten, born 2019) up to about 17 years earlier (grade 12, born 2007). Grade 12 in 2024 is the class born in the 2007 birth peak. Every class after it is smaller, so it graduates in 2025 and the bigger class is replaced by a smaller one.
+        - The comparison with 2019 or 2020 is messier because of COVID (compared with 2019, grades 6 and 7 are the smallest, down about 7%). Say so if you use it.
+        - What comes next: the smaller classes move up one grade each year, so high schools are likely to feel it later. Careful wording: "likely", "consistent with".
+        - Births have stayed near 3.6 million a year since 2020, so the 2020 birth year starts kindergarten in fall 2025. Fall 2025 enrollment is the first real test.
+        -->
+        <div id="chart_grades"></div>
+
+        <script>
+            var grades_spec = {
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "description": "Bar chart of the change in public school students in each grade, kindergarten to grade 12, compared with a year chosen with a slider. The birth year of each grade is shown underneath.",
+                "width": "container",
+                "height": 360,
+                "autosize": {"type": "fit-x", "contains": "padding"},
+                "background": "transparent",
+                "padding": {"top": 10, "left": 10, "right": 20, "bottom": 30},
+                "config": {
+                    "font": "Instrument Sans",
+                    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#5b5b66", "titleColor": "#0a0a0f", "gridColor": "#dcdcd6", "gridDash": [1, 3], "domainColor": "#8a8a94", "tickColor": "#8a8a94"},
+                    "view": {"stroke": null}
+                },
+
+                // SOURCE: grades_national.csv, typed by hand from NCES Digest of Education Statistics 2025, Table 203.10 (https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp). See README.md.
+                // One row per year and grade, made from NCES Digest Table 203.10
+                "data": {"url": "project-data/grades_national.csv", "format": {"type": "csv", "parse": {"year": "number"}}},
+
+                // A slider with every year in the data: which earlier year to compare fall 2024 with
+                "params": [
+                    {"name": "base_pick", "value": 2014, "bind": {"input": "range", "min": 2014, "max": 2023, "step": 1, "name": "Change since fall: "}}
+                ],
+
+                "transform": [
+                    // The number of students in each grade in the year picked
+                    {"calculate": "toNumber(base_pick) === datum.year ? datum.students : null", "as": "base_raw"},
+                    {"joinaggregate": [{"op": "max", "field": "base_raw", "as": "base_students"}, {"op": "max", "field": "year", "as": "last_year"}], "groupby": ["grade"]},
+                    // Keep only the latest year, and work out the change in each grade
+                    {"filter": "datum.year === datum.last_year"},
+                    {"calculate": "(datum.students / datum.base_students - 1) * 100", "as": "change"},
+                    {"calculate": "datum.grade === 'K' ? 'kindergarten' : 'grade ' + datum.grade", "as": "grade_name"},
+                    // The year the children in each grade were born (kindergarten starts about five years after birth)
+                    {"calculate": "datum.last_year - 5 - (datum.grade === 'K' ? 0 : toNumber(datum.grade))", "as": "born_year"},
+                    {"calculate": "'' + datum.born_year", "as": "born_text"}
+                ],
+
+                "layer": [
+                    // Layer 1: one bar for each grade. Red = fewer students, grey = more.
+                    {
+                        "mark": {"type": "bar", "cornerRadiusEnd": 3},
+                        "encoding": {
+                            "x": {"field": "grade", "type": "ordinal", "sort": ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "title": "Grade (birth year underneath)", "axis": {"labelAngle": 0, "labelFontSize": 13, "titlePadding": 30}},
+                            "y": {"field": "change", "type": "quantitative", "title": "Change in students (%)", "scale": {"domain": [-14, 12]}, "axis": {"format": "+.0f", "values": [-10, -5, 0, 5, 10]}},
+                            "color": {"condition": {"test": "datum.change < 0", "value": "#d0202e"}, "value": "#4a4a55"},
+                            "tooltip": [
+                                {"field": "grade_name", "type": "nominal", "title": "Grade"},
+                                {"field": "born_year", "type": "quantitative", "title": "Children born in about", "format": "d"},
+                                {"field": "base_students", "type": "quantitative", "title": "Students in the earlier year", "format": ","},
+                                {"field": "students", "type": "quantitative", "title": "Students in fall 2024", "format": ","},
+                                {"field": "change", "type": "quantitative", "title": "Change (%)", "format": "+.1f"}
+                            ]
+                        }
+                    },
+                    // Layer 2: the number above each bar that grew
+                    {
+                        "transform": [{"filter": "datum.change >= 0"}],
+                        "mark": {"type": "text", "dy": -8, "fontSize": 13, "fontWeight": "bold", "color": "#4a4a55"},
+                        "encoding": {
+                            "x": {"field": "grade", "type": "ordinal", "sort": ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]},
+                            "y": {"field": "change", "type": "quantitative", "scale": {"domain": [-14, 12]}},
+                            "text": {"field": "change", "type": "quantitative", "format": "+.1f"}
+                        }
+                    },
+                    // Layer 3: the number below each bar that shrank
+                    {
+                        "transform": [{"filter": "datum.change < 0"}],
+                        "mark": {"type": "text", "dy": 14, "fontSize": 13, "fontWeight": "bold", "color": "#d0202e"},
+                        "encoding": {
+                            "x": {"field": "grade", "type": "ordinal", "sort": ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]},
+                            "y": {"field": "change", "type": "quantitative", "scale": {"domain": [-14, 12]}},
+                            "text": {"field": "change", "type": "quantitative", "format": "+.1f"}
+                        }
+                    },
+                    // Layer 4: the year of birth under each grade, in small grey type
+                    {
+                        "mark": {"type": "text", "fontSize": 11, "color": "#5b5b66"},
+                        "encoding": {
+                            "x": {"field": "grade", "type": "ordinal", "sort": ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]},
+                            "y": {"value": {"expr": "height + 34"}},
+                            "text": {"field": "born_text", "type": "nominal"}
+                        }
+                    }
+                ]
+            };
+
+            // Wait for the fonts to load before drawing, so the chart text looks right
+            document.fonts.ready.then(function () {
+                vegaEmbed('#chart_grades', grades_spec);
+            });
+        </script>
+
+        <p class="footnote">Red bars are grades with fewer students, grey bars are grades with more. Small numbers under each grade show its birth year.</p>
+
+        <p class="blurb">Each grade is made up of children born in a different year, so the chart can be read as a history of births. In fall 2024, grade 12 consisted of children born around the 2007 peak and was 8.9% larger than in 2014, while kindergarten, born around 2019, was 7.8% smaller.<sup class="fn"><a href="#fn8">8</a>, <a href="#fn4">4</a></sup> Thus, as these smaller groups advance one grade each year, high schools are likely to feel the decline later. NCES projects public school enrollment of 46.9 million in 2031, down from 50.8 million in 2019.<sup class="fn"><a href="#fn18" id="ref18">18</a>, <a href="#fn19" id="ref19">19</a></sup> The class born in 2020 started kindergarten in fall 2025, and that count is not in the tables used here, so fall 2025 enrollment will be the first test of whether smaller birth years are now reaching classrooms.<sup class="fn"><a href="#fn4">4</a></sup></p>
+
+        <button class="tech-toggle" onclick="toggleTech('tech7', this)">Technical Details</button>
+        <div class="tech" id="tech7">
+            <p>GRADES: Public school students in each grade (kindergarten to grade 12) for every fall from 2014 to 2024, from NCES Digest 2025, <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp" target="_blank" rel="noopener">Table 203.10</a>. I typed them into <code>grades_national.csv</code>. To update, add the rows for the new fall and raise the slider's top year. The small grey numbers are the year of birth: kindergarten starts about five years after birth, and each grade up is one year older.</p>
+        </div>
+    </section>
+
+    <!-- ===================== CONCLUSIONS ===================== -->
+    <section id="conclusions">
+        <h2>Conclusions</h2>
+        <!--
+        NOTES (what to write about):
+        - Answer the bold question plainly: "Both." The big 2020 break was mostly families leaving public schools during COVID. Falling births explain the slower slide, and matter more each year as the smaller classes move up.
+        - Fall 2025 enrollment is the first real test of whether the births drop is now arriving.
+        - Further work: state funding, school closure data by state, literacy.
+        -->
+        <p>In summation, this project finds that the drop in public school enrollment cannot be attributed to falling births alone, but rather to a combination of falling births and families adopting other forms of education, which operate on different timescales. Births act as a slow, steady pressure working its way through the grades, while the pandemic-era shift to private school and homeschooling appears to better explain the sudden break in 2020.<sup class="fn"><a href="#fn9">9</a></sup> This data cannot show why families left, nor measure immigration, moves between states, or state funding, which leaves open questions that require further study.</p>
+        <p>As such, this project points to two directions for further work: matching state funding to school closures state by state, and adding immigration data to explain the share of the change in enrollment that births do not. As the data are open and each chart reads a single CSV file, others can extend either by adding a new file.</p>
+        <p>Arguably, the question is no longer whether falling births will reach America's schools, but how much of the decline they will account for, and, as aforementioned, fall 2025 enrollment, the first to include children born in 2020, will be the first test.</p>
+    </section>
+
+    <!-- ===================== DATA (DROPDOWN) ===================== -->
+    <section id="data">
+        <details class="drop">
+            <summary>Data and limitations</summary>
+            <!--
+            NOTES (what to write about):
+            - The sources: CDC WONDER births; NCES Digest tables 203.10, 203.20, 205.20, 216.95; Private School Universe Survey 2023-24; NCES household surveys 2019 and 2023 (homeschooling); the Common Core of Data school directory through the Urban Institute portal (closures).
+            - Limits: state funding is not included (further work).
+            -->
+            <p>All data in this project is public and open source. Births by state from 2007 to 2025 are derived from the CDC.<sup class="fn"><a href="#fn4">4</a>, <a href="#fn7">7</a></sup> Enrollment by state and grade, from fall 2014 to fall 2024, comes from the National Center for Education Statistics (NCES).<sup class="fn"><a href="#fn5">5</a>, <a href="#fn8">8</a></sup> Private school and homeschool surveys from 2019 to 2023 are also supplied by the NCES, with results separated by education attribute.<sup class="fn"><a href="#fn12">12</a>, <a href="#fn13">13</a></sup> Public school closure counts through 2021 to 2022 can also be found in the NCES,<sup class="fn"><a href="#fn17">17</a></sup> alongside my own count through 2023 to 2024, derived from the Common Core of Data through the Urban Institute's portal.<sup class="fn"><a href="#fn15">15</a></sup></p>
+            <p>Limitations to this include: (1) private and homeschool figures are produced from different surveys; (2) NCES rebuilt its private school list for 2023 to 2024, so part of the apparent rise in private school enrollment may come from schools the earlier surveys missed, rather than new enrollment; and (3) my closure count is higher than NCES's official count for the same years, although both follow the same pattern, and I have not reconciled the two. Finally, migration and school funding are not incorporated in the data analysis.</p>
+        </details>
+    </section>
+
+    <!-- ===================== TOOLS (DROPDOWN) ===================== -->
+    <section id="tools">
+        <details class="drop">
+            <summary>Tools, challenges and how to update</summary>
+            <!--
+            NOTES (what to write about):
+            - Python (pandas) for cleaning, Vega-Lite for charts, GitHub Pages for hosting.
+            - Updating: add a row or replace a CSV, push to GitHub, and the charts redraw.
+            - Replication: scripts in project-data/scripts, raw downloads in project-data/raw.
+            - Honest note: the Urban Institute data portal blocked my Google Colab notebook, so I ran the closures script (get_closures.py) on my own computer instead.
+            -->
+            <p>To complete this project, I used Python in VS Code and Google Colab to collect, clean and merge the data. Every chart was built in Vega-Lite from the resulting CSV files, which are hosted on <a href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">GitHub</a>. Each chart reads its CSV file directly, and the headline numbers on each chart are calculated from that data, so updating the project mostly requires adding a row and pushing to GitHub (the steps are below). Scripts are in <code>project-data/scripts</code> and the raw downloads are in <code>project-data/raw</code>.</p>
+            <p>Challenges: the Urban Institute portal blocked my Google Colab notebook, so I ran the closures script (<code>get_closures.py</code>) on my own computer. Private school and homeschool figures come from three different surveys, so I present them as estimates and mark the part of the drop that they cannot place. My closure count is higher than NCES's official count, so I kept the two separate and have not reconciled them.</p>
+            <!-- CHECK: add the base URL and the parameters that get_closures.py sends to the Urban Institute API, in the next paragraph -->
+            <p>APIs: the closures data comes from the Urban Institute Education Data Portal API, which returns Common Core of Data school records as JSON. The other sources (CDC WONDER and the NCES tables) are published as downloads, so they are cleaned in Python and saved as CSV files.</p>
+            <p>To update this project when new data is published:</p>
+            <ol>
+                <li>Births: add the new year to <code>births_state.csv</code>.</li>
+                <li>Enrollment: add the new fall as a column in <code>state_enrollment_wide.csv</code>, and as rows in <code>kindergarten_national.csv</code> and <code>grades_national.csv</code>. Then add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.</li>
+                <li>School types: change the numbers in <code>school_types.csv</code>.</li>
+                <li>Closures: run <code>get_closures.py</code> and replace <code>closures_by_year.csv</code> (the map's closure totals come from the same script).</li>
+                <li>Scatter: run <code>make_state_changes.py</code> to rebuild <code>state_changes.csv</code>.</li>
+                <li>Push the changes to GitHub. The charts and their headline numbers redraw themselves.</li>
+            </ol>
+            <p>Full notes are in the <a href="https://github.com/a-christofides/a-christofides.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p>
+        </details>
+    </section>
+
+    <!-- ===================== SOURCES ===================== -->
+    <section id="sources">
+        <h2>Sources</h2>
+        <p class="fn-note">Percentages, counts and the 28% figure on this page are my calculations derived from the sources below, unless stated. The arrow after each source returns you to where it is first cited.</p>
+        <p class="fn-note">Chart aesthetic and design choices are based on best practices for data visualization and inspired by <a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener">Professor Richard Davies' chart library</a>.</p>
+
+        <ol>
+            <li id="fn1"><a href="https://www.wral.com/news/ap/16c5c-school-closures-are-accelerating-in-us-but-more-financial-pain-lies-ahead/" target="_blank" rel="noopener">Associated Press, "School closures are accelerating in US, but more financial pain lies ahead" (November 2026)</a> <a class="back" href="#ref1">&#8617;</a></li>
+            <li id="fn2"><a href="https://www.nhpr.org/2026-11-06/why-public-schools-nationwide-are-facing-a-massive-drop-in-student-enrollment" target="_blank" rel="noopener">NPR, "Why public schools nationwide are facing a massive drop in student enrollment" (November 2026)</a> <a class="back" href="#ref2">&#8617;</a></li>
+            <li id="fn3"><a href="https://bellwether.org/wp-content/uploads/2026/06/DecliningEnrollment_Bellwether_WestEd_June2026.pdf" target="_blank" rel="noopener">Bellwether and WestEd, Declining Enrollment report (June 2026)</a> <a class="back" href="#ref3">&#8617;</a></li>
+            <li id="fn4"><a href="https://wonder.cdc.gov/natality.html" target="_blank" rel="noopener">CDC WONDER, natality data (births by state, 2007 to 2025)</a> <a class="back" href="#ref4">&#8617;</a></li>
+            <li id="fn5"><a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp" target="_blank" rel="noopener">National Center for Education Statistics (NCES), Digest of Education Statistics 2025, Table 203.20: public school enrollment by state</a> <a class="back" href="#ref5">&#8617;</a></li>
+            <li id="fn6"><a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">EdWorkingPaper 26-1624 (reports the 1.4 million drop between fall 2019 and fall 2020)</a> <a class="back" href="#ref6">&#8617;</a></li>
+            <li id="fn7"><a href="https://www.cdc.gov/nchs/products/databriefs/db571.htm" target="_blank" rel="noopener">NCHS Data Brief 571, "Births in the United States, 2025"</a> <a class="back" href="#ref7">&#8617;</a></li>
+            <li id="fn8"><a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics 2025, Table 203.10: public school enrollment by grade</a> <a class="back" href="#ref8">&#8617;</a></li>
+            <li id="fn9">NBER Digest, <a href="https://www.nber.org/digest/202111/what-covid-19-pandemic-meant-public-schools" target="_blank" rel="noopener">"What the COVID-19 Pandemic Meant for Public Schools" (November 2021)</a>, summarizing <a href="https://www.nber.org/papers/w29262" target="_blank" rel="noopener">Musaddiq, Stange, Bacher-Hicks and Goodman, NBER Working Paper 29262</a> <a class="back" href="#ref9">&#8617;</a></li>
+            <li id="fn10"><a href="https://www.edweek.org/leadership/kindergarteners-havent-returned-heres-how-that-may-prolong-academic-recovery/2023/08" target="_blank" rel="noopener">Education Week, "Kindergarteners Haven't Returned. Here's How That May Prolong Academic Recovery" (August 2023)</a> <a class="back" href="#ref10">&#8617;</a></li>
+            <li id="fn11"><a href="https://www.inquirer.com/education/public-school-closures-surge-us-philadelphia-pittsburgh-houston-broward-enrollment-budgets-20260720.html" target="_blank" rel="noopener">Washington Post, "Shrinking student populations cause spike in public school closures" (July 2026), reproduced by the Philadelphia Inquirer</a> <a class="back" href="#ref11">&#8617;</a></li>
+            <li id="fn12"><a href="https://nces.ed.gov/use-work/resource-library/report/first-look-ed-tab/characteristics-private-schools-united-states-results-2023-24-private-school-universe-survey" target="_blank" rel="noopener">NCES, Private School Universe Survey 2023-24, First Look</a> <a class="back" href="#ref12">&#8617;</a></li>
+            <li id="fn13"><a href="https://nces.ed.gov/nhes/homeschooling.asp" target="_blank" rel="noopener">NCES, National Household Education Surveys, homeschooling data page (2019 and 2023)</a> <a class="back" href="#ref13">&#8617;</a></li>
+            <li id="fn14"><a href="https://ies.ed.gov/use-work/resource-library/report/first-look-ed-tab/parent-and-family-involvement-education-2023" target="_blank" rel="noopener">NCES, Parent and Family Involvement in Education: 2023 (reasons for homeschooling)</a> <a class="back" href="#ref14">&#8617;</a></li>
+            <li id="fn15"><a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">NCES, Common Core of Data, school directory, accessed through the Urban Institute Education Data Portal</a>. Closure counts are the author's calculations: each school is counted once, in the first year it appears as closed, for the 50 states and D.C. <a class="back" href="#ref15">&#8617;</a></li>
+            <li id="fn16"><a href="https://www.nwea.org/research/publication/post-pandemic-school-closure-trends-schools-serving-black-students-disproportionately-closed/" target="_blank" rel="noopener">NWEA, "Post-Pandemic School Closure Trends" (December 2025)</a> <a class="back" href="#ref16">&#8617;</a></li>
+            <li id="fn17"><a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES, Digest of Education Statistics, Table 216.95: public school closures, 2010-11 to 2021-22</a>. This is NCES's official count, which ends in 2021-22 and runs lower than the author's count. <a class="back" href="#ref17">&#8617;</a></li>
+            <li id="fn18"><a href="https://nces.ed.gov/programs/coe/indicator/cga?tid=4" target="_blank" rel="noopener">NCES, Condition of Education, public school enrollment indicator</a> <a class="back" href="#ref18">&#8617;</a></li>
+            <li id="fn19"><a href="https://www.edweek.org/leadership/whats-driving-k-12-enrollment-declines-edweek-resources-explain-major-shifts/2026/12" target="_blank" rel="noopener">Education Week, "What's Driving K-12 Enrollment Declines" (December 2026)</a> <a class="back" href="#ref19">&#8617;</a></li>
+        </ol>
+
+        <h3>Further reading (background, not cited above)</h3>
+        <ul>
+            <li><a href="https://www.nytimes.com/2026/11/17/us/public-schools-closing-birth-rate-enrollment.html" target="_blank" rel="noopener">New York Times, public schools closing as birth rates fall (November 2026)</a></li>
+            <li><a href="https://www.brookings.edu/articles/why-did-schools-lose-students-after-covid-19" target="_blank" rel="noopener">Goulas and Pula, Why did schools lose students after COVID-19? (Brookings, May 2024)</a></li>
+            <li><a href="https://www.brookings.edu/wp-content/uploads/2025/08/20250827_ES_Goulas_LearningLossFINAL.pdf" target="_blank" rel="noopener">Council, Goulas and Monachou, Declining Public School Enrollment (Brookings, August 2025)</a></li>
+            <li><a href="https://www.pewresearch.org/fact-tank/2025/02/20/a-look-at-homeschooling-in-the-us/" target="_blank" rel="noopener">Pew Research Center, A look at homeschooling in the U.S. (February 2025)</a></li>
+            <li><a href="https://nces.ed.gov/fastfacts/display.asp?id=619" target="_blank" rel="noopener">NCES Fast Facts: how many public schools have closed</a></li>
+        </ul>
+    </section>
+
+    <!-- Shows and hides the Technical Details boxes -->
+    <script>
+        function toggleTech(id, button) {
+            var box = document.getElementById(id);
+            var open = box.classList.toggle('open');
+            button.textContent = open ? 'Hide Technical Details' : 'Technical Details';
+        }
+    </script>
+</body>
+
+</html>
