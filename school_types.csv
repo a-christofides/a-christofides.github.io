@@ -1,0 +1,4 @@
+type,period,students_start,students_end,source
+Public school,Fall 2019 to fall 2023,49210000,47942000,"NCES Digest of Education Statistics 2024, Table 203.10 (all grades minus prekindergarten; grades K to 12)"
+Private school,2019-20 to 2023-24,4652900,5096365,"NCES Private School Universe Survey: Digest 2023 Table 205.20 (grades K to 12) and 2023-24 First Look NCES 2026-015"
+Homeschool,2018-19 to 2022-23,1457000,1765000,"NCES National Household Education Surveys: 2019 (Condition of Education) and 2023 (First Look NCES 2024-113); ages 5 to 17"

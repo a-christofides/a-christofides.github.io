@@ -1,0 +1,111 @@
+region,year,measure,change
+Midwest,2014,Public school enrollment,0.0
+Midwest,2015,Public school enrollment,-0.05
+Midwest,2016,Public school enrollment,-0.2
+Midwest,2017,Public school enrollment,-0.35
+Midwest,2018,Public school enrollment,-0.65
+Midwest,2019,Public school enrollment,-1.13
+Midwest,2020,Public school enrollment,-3.87
+Midwest,2021,Public school enrollment,-3.42
+Midwest,2022,Public school enrollment,-3.63
+Midwest,2023,Public school enrollment,-4.01
+Midwest,2024,Public school enrollment,-4.16
+Northeast,2014,Public school enrollment,0.0
+Northeast,2015,Public school enrollment,-0.58
+Northeast,2016,Public school enrollment,-0.26
+Northeast,2017,Public school enrollment,-0.42
+Northeast,2018,Public school enrollment,-0.87
+Northeast,2019,Public school enrollment,-0.9
+Northeast,2020,Public school enrollment,-3.77
+Northeast,2021,Public school enrollment,-4.6
+Northeast,2022,Public school enrollment,-4.62
+Northeast,2023,Public school enrollment,-4.71
+Northeast,2024,Public school enrollment,-4.92
+South,2014,Public school enrollment,0.0
+South,2015,Public school enrollment,0.69
+South,2016,Public school enrollment,1.25
+South,2017,Public school enrollment,1.63
+South,2018,Public school enrollment,1.83
+South,2019,Public school enrollment,2.52
+South,2020,Public school enrollment,-0.1
+South,2021,Public school enrollment,0.66
+South,2022,Public school enrollment,1.9
+South,2023,Public school enrollment,1.83
+South,2024,Public school enrollment,1.65
+West,2014,Public school enrollment,0.0
+West,2015,Public school enrollment,0.34
+West,2016,Public school enrollment,0.82
+West,2017,Public school enrollment,1.02
+West,2018,Public school enrollment,1.32
+West,2019,Public school enrollment,1.49
+West,2020,Public school enrollment,-1.7
+West,2021,Public school enrollment,-2.28
+West,2022,Public school enrollment,-2.54
+West,2023,Public school enrollment,-2.88
+West,2024,Public school enrollment,-3.39
+United States,2014,Public school enrollment,0.0
+United States,2015,Public school enrollment,0.25
+United States,2016,Public school enrollment,0.6
+United States,2017,Public school enrollment,0.74
+United States,2018,Public school enrollment,0.76
+United States,2019,Public school enrollment,0.96
+United States,2020,Public school enrollment,-1.86
+United States,2021,Public school enrollment,-1.75
+United States,2022,Public school enrollment,-1.38
+United States,2023,Public school enrollment,-1.58
+United States,2024,Public school enrollment,-1.84
+Midwest,2014,Births five years earlier,0.0
+Midwest,2015,Births five years earlier,-3.05
+Midwest,2016,Births five years earlier,-4.04
+Midwest,2017,Births five years earlier,-4.22
+Midwest,2018,Births five years earlier,-4.47
+Midwest,2019,Births five years earlier,-3.58
+Midwest,2020,Births five years earlier,-3.88
+Midwest,2021,Births five years earlier,-4.79
+Midwest,2022,Births five years earlier,-6.82
+Midwest,2023,Births five years earlier,-8.16
+Midwest,2024,Births five years earlier,-9.76
+Northeast,2014,Births five years earlier,0.0
+Northeast,2015,Births five years earlier,-2.22
+Northeast,2016,Births five years earlier,-2.98
+Northeast,2017,Births five years earlier,-3.69
+Northeast,2018,Births five years earlier,-4.96
+Northeast,2019,Births five years earlier,-4.33
+Northeast,2020,Births five years earlier,-4.91
+Northeast,2021,Births five years earlier,-5.73
+Northeast,2022,Births five years earlier,-7.21
+Northeast,2023,Births five years earlier,-8.44
+Northeast,2024,Births five years earlier,-9.85
+South,2014,Births five years earlier,0.0
+South,2015,Births five years earlier,-3.55
+South,2016,Births five years earlier,-4.66
+South,2017,Births five years earlier,-4.52
+South,2018,Births five years earlier,-4.4
+South,2019,Births five years earlier,-2.48
+South,2020,Births five years earlier,-1.93
+South,2021,Births five years earlier,-2.82
+South,2022,Births five years earlier,-4.73
+South,2023,Births five years earlier,-5.82
+South,2024,Births five years earlier,-6.34
+West,2014,Births five years earlier,0.0
+West,2015,Births five years earlier,-3.34
+West,2016,Births five years earlier,-4.77
+West,2017,Births five years earlier,-4.44
+West,2018,Births five years earlier,-5.62
+West,2019,Births five years earlier,-4.29
+West,2020,Births five years earlier,-5.43
+West,2021,Births five years earlier,-5.95
+West,2022,Births five years earlier,-9.16
+West,2023,Births five years earlier,-11.79
+West,2024,Births five years earlier,-13.03
+United States,2014,Births five years earlier,0.0
+United States,2015,Births five years earlier,-3.18
+United States,2016,Births five years earlier,-4.29
+United States,2017,Births five years earlier,-4.3
+United States,2018,Births five years earlier,-4.81
+United States,2019,Births five years earlier,-3.45
+United States,2020,Births five years earlier,-3.68
+United States,2021,Births five years earlier,-4.47
+United States,2022,Births five years earlier,-6.66
+United States,2023,Births five years earlier,-8.21
+United States,2024,Births five years earlier,-9.28
