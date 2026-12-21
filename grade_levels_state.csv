@@ -1,0 +1,1429 @@
+state,year,level,enrollment
+Alabama,1990,PreK to grade 8,527097
+Alabama,2000,PreK to grade 8,538634
+Alabama,2010,PreK to grade 8,533612
+Alabama,2014,PreK to grade 8,523096
+Alabama,2015,PreK to grade 8,521607
+Alabama,2016,PreK to grade 8,522292
+Alabama,2017,PreK to grade 8,523057
+Alabama,2018,PreK to grade 8,523523
+Alabama,2019,PreK to grade 8,529147
+Alabama,2020,PreK to grade 8,518011
+Alabama,2021,PreK to grade 8,528264
+Alabama,2022,PreK to grade 8,528834
+Alabama,2023,PreK to grade 8,525122
+Alabama,2024,PreK to grade 8,526753
+Alaska,1990,PreK to grade 8,85297
+Alaska,2000,PreK to grade 8,94442
+Alaska,2010,PreK to grade 8,91990
+Alaska,2014,PreK to grade 8,92745
+Alaska,2015,PreK to grade 8,93789
+Alaska,2016,PreK to grade 8,94164
+Alaska,2017,PreK to grade 8,94618
+Alaska,2018,PreK to grade 8,93642
+Alaska,2019,PreK to grade 8,94367
+Alaska,2020,PreK to grade 8,92101
+Alaska,2021,PreK to grade 8,91670
+Alaska,2022,PreK to grade 8,91810
+Alaska,2023,PreK to grade 8,91467
+Alaska,2024,PreK to grade 8,90278
+Arizona,1990,PreK to grade 8,479046
+Arizona,2000,PreK to grade 8,640564
+Arizona,2010,PreK to grade 8,751992
+Arizona,2014,PreK to grade 8,780123
+Arizona,2015,PreK to grade 8,775446
+Arizona,2016,PreK to grade 8,783905
+Arizona,2017,PreK to grade 8,777744
+Arizona,2018,PreK to grade 8,793964
+Arizona,2019,PreK to grade 8,797840
+Arizona,2020,PreK to grade 8,757853
+Arizona,2021,PreK to grade 8,768692
+Arizona,2022,PreK to grade 8,763225
+Arizona,2023,PreK to grade 8,748330
+Arizona,2024,PreK to grade 8,738463
+Arkansas,1990,PreK to grade 8,313505
+Arkansas,2000,PreK to grade 8,318023
+Arkansas,2010,PreK to grade 8,345808
+Arkansas,2014,PreK to grade 8,349174
+Arkansas,2015,PreK to grade 8,349817
+Arkansas,2016,PreK to grade 8,350297
+Arkansas,2017,PreK to grade 8,352513
+Arkansas,2018,PreK to grade 8,351719
+Arkansas,2019,PreK to grade 8,352919
+Arkansas,2020,PreK to grade 8,342357
+Arkansas,2021,PreK to grade 8,343802
+Arkansas,2022,PreK to grade 8,344594
+Arkansas,2023,PreK to grade 8,335032
+Arkansas,2024,PreK to grade 8,340258
+California,1990,PreK to grade 8,3613734
+California,2000,PreK to grade 8,4407035
+California,2010,PreK to grade 8,4293968
+California,2014,PreK to grade 8,4360241
+California,2015,PreK to grade 8,4361930
+California,2016,PreK to grade 8,4367509
+California,2017,PreK to grade 8,4357267
+California,2018,PreK to grade 8,4321648
+California,2019,PreK to grade 8,4285816
+California,2020,PreK to grade 8,4094008
+California,2021,PreK to grade 8,4004105
+California,2022,PreK to grade 8,3993947
+California,2023,PreK to grade 8,4010306
+California,2024,PreK to grade 8,4007885
+Colorado,1990,PreK to grade 8,419910
+Colorado,2000,PreK to grade 8,516566
+Colorado,2010,PreK to grade 8,601077
+Colorado,2014,PreK to grade 8,634363
+Colorado,2015,PreK to grade 8,638203
+Colorado,2016,PreK to grade 8,639519
+Colorado,2017,PreK to grade 8,639875
+Colorado,2018,PreK to grade 8,637758
+Colorado,2019,PreK to grade 8,636247
+Colorado,2020,PreK to grade 8,604662
+Colorado,2021,PreK to grade 8,600760
+Colorado,2022,PreK to grade 8,591041
+Colorado,2023,PreK to grade 8,585339
+Colorado,2024,PreK to grade 8,585297
+Connecticut,1990,PreK to grade 8,347396
+Connecticut,2000,PreK to grade 8,406445
+Connecticut,2010,PreK to grade 8,387475
+Connecticut,2014,PreK to grade 8,374888
+Connecticut,2015,PreK to grade 8,370877
+Connecticut,2016,PreK to grade 8,368843
+Connecticut,2017,PreK to grade 8,365546
+Connecticut,2018,PreK to grade 8,362125
+Connecticut,2019,PreK to grade 8,359799
+Connecticut,2020,PreK to grade 8,345480
+Connecticut,2021,PreK to grade 8,346593
+Connecticut,2022,PreK to grade 8,348592
+Connecticut,2023,PreK to grade 8,348114
+Connecticut,2024,PreK to grade 8,345033
+Delaware,1990,PreK to grade 8,72606
+Delaware,2000,PreK to grade 8,80801
+Delaware,2010,PreK to grade 8,90279
+Delaware,2014,PreK to grade 8,94696
+Delaware,2015,PreK to grade 8,95002
+Delaware,2016,PreK to grade 8,95760
+Delaware,2017,PreK to grade 8,95390
+Delaware,2018,PreK to grade 8,96753
+Delaware,2019,PreK to grade 8,97548
+Delaware,2020,PreK to grade 8,95141
+Delaware,2021,PreK to grade 8,95876
+Delaware,2022,PreK to grade 8,96331
+Delaware,2023,PreK to grade 8,96485
+Delaware,2024,PreK to grade 8,96463
+District of Columbia,1990,PreK to grade 8,61282
+District of Columbia,2000,PreK to grade 8,53692
+District of Columbia,2010,PreK to grade 8,53548
+District of Columbia,2014,PreK to grade 8,62997
+District of Columbia,2015,PreK to grade 8,64955
+District of Columbia,2016,PreK to grade 8,66798
+District of Columbia,2017,PreK to grade 8,68142
+District of Columbia,2018,PreK to grade 8,69581
+District of Columbia,2019,PreK to grade 8,70887
+District of Columbia,2020,PreK to grade 8,70501
+District of Columbia,2021,PreK to grade 8,68940
+District of Columbia,2022,PreK to grade 8,69762
+District of Columbia,2023,PreK to grade 8,70904
+District of Columbia,2024,PreK to grade 8,71517
+Florida,1990,PreK to grade 8,1369934
+Florida,2000,PreK to grade 8,1759902
+Florida,2010,PreK to grade 8,1858498
+Florida,2014,PreK to grade 8,1933695
+Florida,2015,PreK to grade 8,1952461
+Florida,2016,PreK to grade 8,1969010
+Florida,2017,PreK to grade 8,1980941
+Florida,2018,PreK to grade 8,1994347
+Florida,2019,PreK to grade 8,2004202
+Florida,2020,PreK to grade 8,1930465
+Florida,2021,PreK to grade 8,1959161
+Florida,2022,PreK to grade 8,1976463
+Florida,2023,PreK to grade 8,1968546
+Florida,2024,PreK to grade 8,1954143
+Georgia,1990,PreK to grade 8,849082
+Georgia,2000,PreK to grade 8,1059983
+Georgia,2010,PreK to grade 8,1202479
+Georgia,2014,PreK to grade 8,1242832
+Georgia,2015,PreK to grade 8,1243372
+Georgia,2016,PreK to grade 8,1245574
+Georgia,2017,PreK to grade 8,1246608
+Georgia,2018,PreK to grade 8,1245461
+Georgia,2019,PreK to grade 8,1245759
+Georgia,2020,PreK to grade 8,1199416
+Georgia,2021,PreK to grade 8,1202718
+Georgia,2022,PreK to grade 8,1205048
+Georgia,2023,PreK to grade 8,1199336
+Georgia,2024,PreK to grade 8,1195250
+Hawaii,1990,PreK to grade 8,122840
+Hawaii,2000,PreK to grade 8,132293
+Hawaii,2010,PreK to grade 8,127525
+Hawaii,2014,PreK to grade 8,131307
+Hawaii,2015,PreK to grade 8,131593
+Hawaii,2016,PreK to grade 8,131141
+Hawaii,2017,PreK to grade 8,130255
+Hawaii,2018,PreK to grade 8,130402
+Hawaii,2019,PreK to grade 8,129375
+Hawaii,2020,PreK to grade 8,124242
+Hawaii,2021,PreK to grade 8,120745
+Hawaii,2022,PreK to grade 8,118109
+Hawaii,2023,PreK to grade 8,119587
+Hawaii,2024,PreK to grade 8,117672
+Idaho,1990,PreK to grade 8,160091
+Idaho,2000,PreK to grade 8,170421
+Idaho,2010,PreK to grade 8,194144
+Idaho,2014,PreK to grade 8,205460
+Idaho,2015,PreK to grade 8,205857
+Idaho,2016,PreK to grade 8,208561
+Idaho,2017,PreK to grade 8,210927
+Idaho,2018,PreK to grade 8,216919
+Idaho,2019,PreK to grade 8,217111
+Idaho,2020,PreK to grade 8,212424
+Idaho,2021,PreK to grade 8,216873
+Idaho,2022,PreK to grade 8,218219
+Idaho,2023,PreK to grade 8,216605
+Idaho,2024,PreK to grade 8,215386
+Illinois,1990,PreK to grade 8,1309516
+Illinois,2000,PreK to grade 8,1473933
+Illinois,2010,PreK to grade 8,1454793
+Illinois,2014,PreK to grade 8,1428964
+Illinois,2015,PreK to grade 8,1422487
+Illinois,2016,PreK to grade 8,1408702
+Illinois,2017,PreK to grade 8,1388977
+Illinois,2018,PreK to grade 8,1370182
+Illinois,2019,PreK to grade 8,1341099
+Illinois,2020,PreK to grade 8,1280694
+Illinois,2021,PreK to grade 8,1265454
+Illinois,2022,PreK to grade 8,1256477
+Illinois,2023,PreK to grade 8,1254865
+Illinois,2024,PreK to grade 8,1256166
+Indiana,1990,PreK to grade 8,675804
+Indiana,2000,PreK to grade 8,703261
+Indiana,2010,PreK to grade 8,729414
+Indiana,2014,PreK to grade 8,729804
+Indiana,2015,PreK to grade 8,725444
+Indiana,2016,PreK to grade 8,725811
+Indiana,2017,PreK to grade 8,728666
+Indiana,2018,PreK to grade 8,726878
+Indiana,2019,PreK to grade 8,730068
+Indiana,2020,PreK to grade 8,710467
+Indiana,2021,PreK to grade 8,712312
+Indiana,2022,PreK to grade 8,709829
+Indiana,2023,PreK to grade 8,706087
+Indiana,2024,PreK to grade 8,710168
+Iowa,1990,PreK to grade 8,344804
+Iowa,2000,PreK to grade 8,333750
+Iowa,2010,PreK to grade 8,348112
+Iowa,2014,PreK to grade 8,359449
+Iowa,2015,PreK to grade 8,361206
+Iowa,2016,PreK to grade 8,362666
+Iowa,2017,PreK to grade 8,363718
+Iowa,2018,PreK to grade 8,365737
+Iowa,2019,PreK to grade 8,366825
+Iowa,2020,PreK to grade 8,354841
+Iowa,2021,PreK to grade 8,356371
+Iowa,2022,PreK to grade 8,354955
+Iowa,2023,PreK to grade 8,351784
+Iowa,2024,PreK to grade 8,349030
+Kansas,1990,PreK to grade 8,319648
+Kansas,2000,PreK to grade 8,323157
+Kansas,2010,PreK to grade 8,342927
+Kansas,2014,PreK to grade 8,355305
+Kansas,2015,PreK to grade 8,352910
+Kansas,2016,PreK to grade 8,351447
+Kansas,2017,PreK to grade 8,353430
+Kansas,2018,PreK to grade 8,353649
+Kansas,2019,PreK to grade 8,353370
+Kansas,2020,PreK to grade 8,337208
+Kansas,2021,PreK to grade 8,339715
+Kansas,2022,PreK to grade 8,340659
+Kansas,2023,PreK to grade 8,335567
+Kansas,2024,PreK to grade 8,333028
+Kentucky,1990,PreK to grade 8,459200
+Kentucky,2000,PreK to grade 8,471429
+Kentucky,2010,PreK to grade 8,480334
+Kentucky,2014,PreK to grade 8,491766
+Kentucky,2015,PreK to grade 8,487634
+Kentucky,2016,PreK to grade 8,485275
+Kentucky,2017,PreK to grade 8,481962
+Kentucky,2018,PreK to grade 8,479561
+Kentucky,2019,PreK to grade 8,490580
+Kentucky,2020,PreK to grade 8,458169
+Kentucky,2021,PreK to grade 8,454627
+Kentucky,2022,PreK to grade 8,458738
+Kentucky,2023,PreK to grade 8,456552
+Kentucky,2024,PreK to grade 8,457407
+Louisiana,1990,PreK to grade 8,586202
+Louisiana,2000,PreK to grade 8,546579
+Louisiana,2010,PreK to grade 8,512266
+Louisiana,2014,PreK to grade 8,522009
+Louisiana,2015,PreK to grade 8,520134
+Louisiana,2016,PreK to grade 8,516206
+Louisiana,2017,PreK to grade 8,514159
+Louisiana,2018,PreK to grade 8,511587
+Louisiana,2019,PreK to grade 8,509912
+Louisiana,2020,PreK to grade 8,492008
+Louisiana,2021,PreK to grade 8,482964
+Louisiana,2022,PreK to grade 8,505370
+Louisiana,2023,PreK to grade 8,496989
+Louisiana,2024,PreK to grade 8,468511
+Maine,1990,PreK to grade 8,155203
+Maine,2000,PreK to grade 8,145701
+Maine,2010,PreK to grade 8,128929
+Maine,2014,PreK to grade 8,126109
+Maine,2015,PreK to grade 8,125340
+Maine,2016,PreK to grade 8,124938
+Maine,2017,PreK to grade 8,124937
+Maine,2018,PreK to grade 8,124850
+Maine,2019,PreK to grade 8,124658
+Maine,2020,PreK to grade 8,116965
+Maine,2021,PreK to grade 8,117646
+Maine,2022,PreK to grade 8,118406
+Maine,2023,PreK to grade 8,117478
+Maine,2024,PreK to grade 8,116372
+Maryland,1990,PreK to grade 8,526744
+Maryland,2000,PreK to grade 8,609043
+Maryland,2010,PreK to grade 8,588156
+Maryland,2014,PreK to grade 8,620442
+Maryland,2015,PreK to grade 8,626505
+Maryland,2016,PreK to grade 8,630440
+Maryland,2017,PreK to grade 8,633791
+Maryland,2018,PreK to grade 8,635285
+Maryland,2019,PreK to grade 8,643092
+Maryland,2020,PreK to grade 8,614539
+Maryland,2021,PreK to grade 8,610399
+Maryland,2022,PreK to grade 8,613476
+Maryland,2023,PreK to grade 8,612520
+Maryland,2024,PreK to grade 8,613315
+Massachusetts,1990,PreK to grade 8,604234
+Massachusetts,2000,PreK to grade 8,702575
+Massachusetts,2010,PreK to grade 8,666402
+Massachusetts,2014,PreK to grade 8,666910
+Massachusetts,2015,PreK to grade 8,669129
+Massachusetts,2016,PreK to grade 8,669178
+Massachusetts,2017,PreK to grade 8,668415
+Massachusetts,2018,PreK to grade 8,665324
+Massachusetts,2019,PreK to grade 8,663354
+Massachusetts,2020,PreK to grade 8,627604
+Massachusetts,2021,PreK to grade 8,628437
+Massachusetts,2022,PreK to grade 8,629990
+Massachusetts,2023,PreK to grade 8,626453
+Massachusetts,2024,PreK to grade 8,627572
+Michigan,1990,PreK to grade 8,1144878
+Michigan,2000,PreK to grade 8,1222482
+Michigan,2010,PreK to grade 8,1075584
+Michigan,2014,PreK to grade 8,1051722
+Michigan,2015,PreK to grade 8,1052418
+Michigan,2016,PreK to grade 8,1047414
+Michigan,2017,PreK to grade 8,1037784
+Michigan,2018,PreK to grade 8,1031332
+Michigan,2019,PreK to grade 8,1028257
+Michigan,2020,PreK to grade 8,971179
+Michigan,2021,PreK to grade 8,978744
+Michigan,2022,PreK to grade 8,980212
+Michigan,2023,PreK to grade 8,979689
+Michigan,2024,PreK to grade 8,982760
+Minnesota,1990,PreK to grade 8,545556
+Minnesota,2000,PreK to grade 8,577766
+Minnesota,2010,PreK to grade 8,569963
+Minnesota,2014,PreK to grade 8,594161
+Minnesota,2015,PreK to grade 8,598675
+Minnesota,2016,PreK to grade 8,607084
+Minnesota,2017,PreK to grade 8,614476
+Minnesota,2018,PreK to grade 8,615709
+Minnesota,2019,PreK to grade 8,617870
+Minnesota,2020,PreK to grade 8,594472
+Minnesota,2021,PreK to grade 8,590732
+Minnesota,2022,PreK to grade 8,589171
+Minnesota,2023,PreK to grade 8,588348
+Minnesota,2024,PreK to grade 8,593745
+Mississippi,1990,PreK to grade 8,371641
+Mississippi,2000,PreK to grade 8,363873
+Mississippi,2010,PreK to grade 8,350885
+Mississippi,2014,PreK to grade 8,352884
+Mississippi,2015,PreK to grade 8,348569
+Mississippi,2016,PreK to grade 8,345125
+Mississippi,2017,PreK to grade 8,341927
+Mississippi,2018,PreK to grade 8,338465
+Mississippi,2019,PreK to grade 8,334743
+Mississippi,2020,PreK to grade 8,313028
+Mississippi,2021,PreK to grade 8,311080
+Mississippi,2022,PreK to grade 8,308096
+Mississippi,2023,PreK to grade 8,303916
+Mississippi,2024,PreK to grade 8,301806
+Missouri,1990,PreK to grade 8,588070
+Missouri,2000,PreK to grade 8,644766
+Missouri,2010,PreK to grade 8,642991
+Missouri,2014,PreK to grade 8,648864
+Missouri,2015,PreK to grade 8,649885
+Missouri,2016,PreK to grade 8,647307
+Missouri,2017,PreK to grade 8,648697
+Missouri,2018,PreK to grade 8,647461
+Missouri,2019,PreK to grade 8,644250
+Missouri,2020,PreK to grade 8,613960
+Missouri,2021,PreK to grade 8,618139
+Missouri,2022,PreK to grade 8,618908
+Missouri,2023,PreK to grade 8,616195
+Missouri,2024,PreK to grade 8,614667
+Montana,1990,PreK to grade 8,111169
+Montana,2000,PreK to grade 8,105226
+Montana,2010,PreK to grade 8,98491
+Montana,2014,PreK to grade 8,102716
+Montana,2015,PreK to grade 8,103497
+Montana,2016,PreK to grade 8,104337
+Montana,2017,PreK to grade 8,106075
+Montana,2018,PreK to grade 8,106357
+Montana,2019,PreK to grade 8,107292
+Montana,2020,PreK to grade 8,102705
+Montana,2021,PreK to grade 8,105515
+Montana,2022,PreK to grade 8,105355
+Montana,2023,PreK to grade 8,104092
+Montana,2024,PreK to grade 8,102873
+Nebraska,1990,PreK to grade 8,198080
+Nebraska,2000,PreK to grade 8,195486
+Nebraska,2010,PreK to grade 8,210292
+Nebraska,2014,PreK to grade 8,222671
+Nebraska,2015,PreK to grade 8,224364
+Nebraska,2016,PreK to grade 8,226051
+Nebraska,2017,PreK to grade 8,228831
+Nebraska,2018,PreK to grade 8,230122
+Nebraska,2019,PreK to grade 8,232335
+Nebraska,2020,PreK to grade 8,226920
+Nebraska,2021,PreK to grade 8,229944
+Nebraska,2022,PreK to grade 8,230262
+Nebraska,2023,PreK to grade 8,229566
+Nebraska,2024,PreK to grade 8,230067
+Nevada,1990,PreK to grade 8,149881
+Nevada,2000,PreK to grade 8,250720
+Nevada,2010,PreK to grade 8,307297
+Nevada,2014,PreK to grade 8,324518
+Nevada,2015,PreK to grade 8,330593
+Nevada,2016,PreK to grade 8,333991
+Nevada,2017,PreK to grade 8,343807
+Nevada,2018,PreK to grade 8,349619
+Nevada,2019,PreK to grade 8,351819
+Nevada,2020,PreK to grade 8,334843
+Nevada,2021,PreK to grade 8,335621
+Nevada,2022,PreK to grade 8,331787
+Nevada,2023,PreK to grade 8,327186
+Nevada,2024,PreK to grade 8,325228
+New Hampshire,1990,PreK to grade 8,126301
+New Hampshire,2000,PreK to grade 8,147121
+New Hampshire,2010,PreK to grade 8,131576
+New Hampshire,2014,PreK to grade 8,125845
+New Hampshire,2015,PreK to grade 8,124305
+New Hampshire,2016,PreK to grade 8,123602
+New Hampshire,2017,PreK to grade 8,122657
+New Hampshire,2018,PreK to grade 8,121965
+New Hampshire,2019,PreK to grade 8,121394
+New Hampshire,2020,PreK to grade 8,113559
+New Hampshire,2021,PreK to grade 8,114699
+New Hampshire,2022,PreK to grade 8,114699
+New Hampshire,2023,PreK to grade 8,113249
+New Hampshire,2024,PreK to grade 8,112127
+New Jersey,1990,PreK to grade 8,783422
+New Jersey,2000,PreK to grade 8,967533
+New Jersey,2010,PreK to grade 8,981255
+New Jersey,2014,PreK to grade 8,982202
+New Jersey,2015,PreK to grade 8,989332
+New Jersey,2016,PreK to grade 8,990740
+New Jersey,2017,PreK to grade 8,987988
+New Jersey,2018,PreK to grade 8,979147
+New Jersey,2019,PreK to grade 8,988018
+New Jersey,2020,PreK to grade 8,949696
+New Jersey,2021,PreK to grade 8,946529
+New Jersey,2022,PreK to grade 8,955088
+New Jersey,2023,PreK to grade 8,962384
+New Jersey,2024,PreK to grade 8,966178
+New Mexico,1990,PreK to grade 8,208087
+New Mexico,2000,PreK to grade 8,224879
+New Mexico,2010,PreK to grade 8,239345
+New Mexico,2014,PreK to grade 8,241105
+New Mexico,2015,PreK to grade 8,238896
+New Mexico,2016,PreK to grade 8,236407
+New Mexico,2017,PreK to grade 8,235839
+New Mexico,2018,PreK to grade 8,234323
+New Mexico,2019,PreK to grade 8,231940
+New Mexico,2020,PreK to grade 8,216891
+New Mexico,2021,PreK to grade 8,215561
+New Mexico,2022,PreK to grade 8,213369
+New Mexico,2023,PreK to grade 8,209714
+New Mexico,2024,PreK to grade 8,206727
+New York,1990,PreK to grade 8,1827418
+New York,2000,PreK to grade 8,2028906
+New York,2010,PreK to grade 8,1869150
+New York,2014,PreK to grade 8,1889428
+New York,2015,PreK to grade 8,1870048
+New York,2016,PreK to grade 8,1886863
+New York,2017,PreK to grade 8,1880208
+New York,2018,PreK to grade 8,1874568
+New York,2019,PreK to grade 8,1871145
+New York,2020,PreK to grade 8,1793572
+New York,2021,PreK to grade 8,1747372
+New York,2022,PreK to grade 8,1736736
+New York,2023,PreK to grade 8,1733026
+New York,2024,PreK to grade 8,1725555
+North Carolina,1990,PreK to grade 8,783132
+North Carolina,2000,PreK to grade 8,945470
+North Carolina,2010,PreK to grade 8,1058409
+North Carolina,2014,PreK to grade 8,1092368
+North Carolina,2015,PreK to grade 8,1080536
+North Carolina,2016,PreK to grade 8,1080196
+North Carolina,2017,PreK to grade 8,1080861
+North Carolina,2018,PreK to grade 8,1087608
+North Carolina,2019,PreK to grade 8,1095860
+North Carolina,2020,PreK to grade 8,1049660
+North Carolina,2021,PreK to grade 8,1053942
+North Carolina,2022,PreK to grade 8,1058248
+North Carolina,2023,PreK to grade 8,1056304
+North Carolina,2024,PreK to grade 8,1068036
+North Dakota,1990,PreK to grade 8,84943
+North Dakota,2000,PreK to grade 8,72421
+North Dakota,2010,PreK to grade 8,66035
+North Dakota,2014,PreK to grade 8,76165
+North Dakota,2015,PreK to grade 8,77969
+North Dakota,2016,PreK to grade 8,79249
+North Dakota,2017,PreK to grade 8,81031
+North Dakota,2018,PreK to grade 8,82288
+North Dakota,2019,PreK to grade 8,84202
+North Dakota,2020,PreK to grade 8,82276
+North Dakota,2021,PreK to grade 8,83417
+North Dakota,2022,PreK to grade 8,84328
+North Dakota,2023,PreK to grade 8,84405
+North Dakota,2024,PreK to grade 8,84881
+Ohio,1990,PreK to grade 8,1257580
+Ohio,2000,PreK to grade 8,1293646
+Ohio,2010,PreK to grade 8,1222808
+Ohio,2014,PreK to grade 8,1204872
+Ohio,2015,PreK to grade 8,1194990
+Ohio,2016,PreK to grade 8,1190358
+Ohio,2017,PreK to grade 8,1187254
+Ohio,2018,PreK to grade 8,1184755
+Ohio,2019,PreK to grade 8,1184678
+Ohio,2020,PreK to grade 8,1142181
+Ohio,2021,PreK to grade 8,1148029
+Ohio,2022,PreK to grade 8,1145083
+Ohio,2023,PreK to grade 8,1139069
+Ohio,2024,PreK to grade 8,1134348
+Oklahoma,1990,PreK to grade 8,424899
+Oklahoma,2000,PreK to grade 8,445402
+Oklahoma,2010,PreK to grade 8,483464
+Oklahoma,2014,PreK to grade 8,503846
+Oklahoma,2015,PreK to grade 8,505311
+Oklahoma,2016,PreK to grade 8,504388
+Oklahoma,2017,PreK to grade 8,503796
+Oklahoma,2018,PreK to grade 8,505349
+Oklahoma,2019,PreK to grade 8,509534
+Oklahoma,2020,PreK to grade 8,497546
+Oklahoma,2021,PreK to grade 8,498515
+Oklahoma,2022,PreK to grade 8,496707
+Oklahoma,2023,PreK to grade 8,490571
+Oklahoma,2024,PreK to grade 8,486838
+Oregon,1990,PreK to grade 8,340243
+Oregon,2000,PreK to grade 8,379264
+Oregon,2010,PreK to grade 8,392601
+Oregon,2014,PreK to grade 8,421561
+Oregon,2015,PreK to grade 8,427227
+Oregon,2016,PreK to grade 8,425768
+Oregon,2017,PreK to grade 8,427690
+Oregon,2018,PreK to grade 8,428997
+Oregon,2019,PreK to grade 8,429663
+Oregon,2020,PreK to grade 8,397400
+Oregon,2021,PreK to grade 8,394238
+Oregon,2022,PreK to grade 8,394114
+Oregon,2023,PreK to grade 8,389434
+Oregon,2024,PreK to grade 8,387941
+Pennsylvania,1990,PreK to grade 8,1172164
+Pennsylvania,2000,PreK to grade 8,1257824
+Pennsylvania,2010,PreK to grade 8,1209766
+Pennsylvania,2014,PreK to grade 8,1193762
+Pennsylvania,2015,PreK to grade 8,1176868
+Pennsylvania,2016,PreK to grade 8,1183671
+Pennsylvania,2017,PreK to grade 8,1182944
+Pennsylvania,2018,PreK to grade 8,1186383
+Pennsylvania,2019,PreK to grade 8,1187808
+Pennsylvania,2020,PreK to grade 8,1156394
+Pennsylvania,2021,PreK to grade 8,1145719
+Pennsylvania,2022,PreK to grade 8,1141351
+Pennsylvania,2023,PreK to grade 8,1138103
+Pennsylvania,2024,PreK to grade 8,1136186
+Rhode Island,1990,PreK to grade 8,101797
+Rhode Island,2000,PreK to grade 8,113545
+Rhode Island,2010,PreK to grade 8,97734
+Rhode Island,2014,PreK to grade 8,99067
+Rhode Island,2015,PreK to grade 8,99143
+Rhode Island,2016,PreK to grade 8,98871
+Rhode Island,2017,PreK to grade 8,98737
+Rhode Island,2018,PreK to grade 8,98461
+Rhode Island,2019,PreK to grade 8,98367
+Rhode Island,2020,PreK to grade 8,94006
+Rhode Island,2021,PreK to grade 8,93509
+Rhode Island,2022,PreK to grade 8,92916
+Rhode Island,2023,PreK to grade 8,91892
+Rhode Island,2024,PreK to grade 8,91922
+South Carolina,1990,PreK to grade 8,452033
+South Carolina,2000,PreK to grade 8,493226
+South Carolina,2010,PreK to grade 8,515581
+South Carolina,2014,PreK to grade 8,539800
+South Carolina,2015,PreK to grade 8,542753
+South Carolina,2016,PreK to grade 8,547928
+South Carolina,2017,PreK to grade 8,553414
+South Carolina,2018,PreK to grade 8,556875
+South Carolina,2019,PreK to grade 8,561509
+South Carolina,2020,PreK to grade 8,538037
+South Carolina,2021,PreK to grade 8,545791
+South Carolina,2022,PreK to grade 8,548768
+South Carolina,2023,PreK to grade 8,549225
+South Carolina,2024,PreK to grade 8,551176
+South Dakota,1990,PreK to grade 8,95165
+South Dakota,2000,PreK to grade 8,87838
+South Dakota,2010,PreK to grade 8,87936
+South Dakota,2014,PreK to grade 8,95739
+South Dakota,2015,PreK to grade 8,97011
+South Dakota,2016,PreK to grade 8,98712
+South Dakota,2017,PreK to grade 8,99878
+South Dakota,2018,PreK to grade 8,100700
+South Dakota,2019,PreK to grade 8,100831
+South Dakota,2020,PreK to grade 8,99036
+South Dakota,2021,PreK to grade 8,99607
+South Dakota,2022,PreK to grade 8,99852
+South Dakota,2023,PreK to grade 8,99170
+South Dakota,2024,PreK to grade 8,98692
+Tennessee,1990,PreK to grade 8,598111
+Tennessee,2000,PreK to grade 8,668123
+Tennessee,2010,PreK to grade 8,701707
+Tennessee,2014,PreK to grade 8,707067
+Tennessee,2015,PreK to grade 8,709394
+Tennessee,2016,PreK to grade 8,708027
+Tennessee,2017,PreK to grade 8,710398
+Tennessee,2018,PreK to grade 8,716021
+Tennessee,2019,PreK to grade 8,722878
+Tennessee,2020,PreK to grade 8,690465
+Tennessee,2021,PreK to grade 8,698341
+Tennessee,2022,PreK to grade 8,705841
+Tennessee,2023,PreK to grade 8,705232
+Tennessee,2024,PreK to grade 8,706189
+Texas,1990,PreK to grade 8,2510955
+Texas,2000,PreK to grade 8,2943047
+Texas,2010,PreK to grade 8,3586609
+Texas,2014,PreK to grade 8,3783324
+Texas,2015,PreK to grade 8,3809025
+Texas,2016,PreK to grade 8,3835671
+Texas,2017,PreK to grade 8,3852952
+Texas,2018,PreK to grade 8,3868443
+Texas,2019,PreK to grade 8,3906590
+Texas,2020,PreK to grade 8,3761597
+Texas,2021,PreK to grade 8,3791583
+Texas,2022,PreK to grade 8,3850858
+Texas,2023,PreK to grade 8,3844601
+Texas,2024,PreK to grade 8,3845627
+Utah,1990,PreK to grade 8,324982
+Utah,2000,PreK to grade 8,333104
+Utah,2010,PreK to grade 8,424979
+Utah,2014,PreK to grade 8,456667
+Utah,2015,PreK to grade 8,463567
+Utah,2016,PreK to grade 8,471213
+Utah,2017,PreK to grade 8,475107
+Utah,2018,PreK to grade 8,479370
+Utah,2019,PreK to grade 8,483131
+Utah,2020,PreK to grade 8,473101
+Utah,2021,PreK to grade 8,479578
+Utah,2022,PreK to grade 8,477106
+Utah,2023,PreK to grade 8,473197
+Utah,2024,PreK to grade 8,467542
+Vermont,1990,PreK to grade 8,70860
+Vermont,2000,PreK to grade 8,70320
+Vermont,2010,PreK to grade 8,67989
+Vermont,2014,PreK to grade 8,60973
+Vermont,2015,PreK to grade 8,61864
+Vermont,2016,PreK to grade 8,62855
+Vermont,2017,PreK to grade 8,63052
+Vermont,2018,PreK to grade 8,62486
+Vermont,2019,PreK to grade 8,62057
+Vermont,2020,PreK to grade 8,57904
+Vermont,2021,PreK to grade 8,59327
+Vermont,2022,PreK to grade 8,59270
+Vermont,2023,PreK to grade 8,58565
+Vermont,2024,PreK to grade 8,57476
+Virginia,1990,PreK to grade 8,728280
+Virginia,2000,PreK to grade 8,815748
+Virginia,2010,PreK to grade 8,871446
+Virginia,2014,PreK to grade 8,897688
+Virginia,2015,PreK to grade 8,896809
+Virginia,2016,PreK to grade 8,897696
+Virginia,2017,PreK to grade 8,900027
+Virginia,2018,PreK to grade 8,898317
+Virginia,2019,PreK to grade 8,903037
+Virginia,2020,PreK to grade 8,857282
+Virginia,2021,PreK to grade 8,853678
+Virginia,2022,PreK to grade 8,859854
+Virginia,2023,PreK to grade 8,858418
+Virginia,2024,PreK to grade 8,859347
+Washington,1990,PreK to grade 8,612597
+Washington,2000,PreK to grade 8,694367
+Washington,2010,PreK to grade 8,714172
+Washington,2014,PreK to grade 8,740320
+Washington,2015,PreK to grade 8,750222
+Washington,2016,PreK to grade 8,762362
+Washington,2017,PreK to grade 8,769992
+Washington,2018,PreK to grade 8,786827
+Washington,2019,PreK to grade 8,799378
+Washington,2020,PreK to grade 8,744195
+Washington,2021,PreK to grade 8,736568
+Washington,2022,PreK to grade 8,741413
+Washington,2023,PreK to grade 8,741689
+Washington,2024,PreK to grade 8,740619
+West Virginia,1990,PreK to grade 8,224097
+West Virginia,2000,PreK to grade 8,201201
+West Virginia,2010,PreK to grade 8,201472
+West Virginia,2014,PreK to grade 8,199767
+West Virginia,2015,PreK to grade 8,197310
+West Virginia,2016,PreK to grade 8,194413
+West Virginia,2017,PreK to grade 8,193961
+West Virginia,2018,PreK to grade 8,190424
+West Virginia,2019,PreK to grade 8,186825
+West Virginia,2020,PreK to grade 8,176744
+West Virginia,2021,PreK to grade 8,175355
+West Virginia,2022,PreK to grade 8,174324
+West Virginia,2023,PreK to grade 8,171267
+West Virginia,2024,PreK to grade 8,168190
+Wisconsin,1990,PreK to grade 8,565457
+Wisconsin,2000,PreK to grade 8,594740
+Wisconsin,2010,PreK to grade 8,598479
+Wisconsin,2014,PreK to grade 8,606882
+Wisconsin,2015,PreK to grade 8,603904
+Wisconsin,2016,PreK to grade 8,601751
+Wisconsin,2017,PreK to grade 8,598837
+Wisconsin,2018,PreK to grade 8,597619
+Wisconsin,2019,PreK to grade 8,594462
+Wisconsin,2020,PreK to grade 8,568960
+Wisconsin,2021,PreK to grade 8,566137
+Wisconsin,2022,PreK to grade 8,560413
+Wisconsin,2023,PreK to grade 8,553123
+Wisconsin,2024,PreK to grade 8,547066
+Wyoming,1990,PreK to grade 8,70941
+Wyoming,2000,PreK to grade 8,60148
+Wyoming,2010,PreK to grade 8,62786
+Wyoming,2014,PreK to grade 8,67335
+Wyoming,2015,PreK to grade 8,67803
+Wyoming,2016,PreK to grade 8,67246
+Wyoming,2017,PreK to grade 8,66897
+Wyoming,2018,PreK to grade 8,66862
+Wyoming,2019,PreK to grade 8,66735
+Wyoming,2020,PreK to grade 8,64476
+Wyoming,2021,PreK to grade 8,64169
+Wyoming,2022,PreK to grade 8,63316
+Wyoming,2023,PreK to grade 8,62107
+Wyoming,2024,PreK to grade 8,61301
+Alabama,1990,Grades 9 to 12,194709
+Alabama,2000,Grades 9 to 12,201358
+Alabama,2010,Grades 9 to 12,221940
+Alabama,2014,Grades 9 to 12,221068
+Alabama,2015,Grades 9 to 12,222182
+Alabama,2016,Grades 9 to 12,222638
+Alabama,2017,Grades 9 to 12,219387
+Alabama,2018,Grades 9 to 12,216193
+Alabama,2019,Grades 9 to 12,215088
+Alabama,2020,Grades 9 to 12,216548
+Alabama,2021,Grades 9 to 12,220010
+Alabama,2022,Grades 9 to 12,222089
+Alabama,2023,Grades 9 to 12,223528
+Alabama,2024,Grades 9 to 12,224307
+Alaska,1990,Grades 9 to 12,28606
+Alaska,2000,Grades 9 to 12,38914
+Alaska,2010,Grades 9 to 12,40114
+Alaska,2014,Grades 9 to 12,38431
+Alaska,2015,Grades 9 to 12,38688
+Alaska,2016,Grades 9 to 12,38573
+Alaska,2017,Grades 9 to 12,38254
+Alaska,2018,Grades 9 to 12,37321
+Alaska,2019,Grades 9 to 12,37650
+Alaska,2020,Grades 9 to 12,37771
+Alaska,2021,Grades 9 to 12,38274
+Alaska,2022,Grades 9 to 12,38913
+Alaska,2023,Grades 9 to 12,39776
+Alaska,2024,Grades 9 to 12,39598
+Arizona,1990,Grades 9 to 12,160807
+Arizona,2000,Grades 9 to 12,237132
+Arizona,2010,Grades 9 to 12,319759
+Arizona,2014,Grades 9 to 12,331572
+Arizona,2015,Grades 9 to 12,333594
+Arizona,2016,Grades 9 to 12,339232
+Arizona,2017,Grades 9 to 12,333107
+Arizona,2018,Grades 9 to 12,347547
+Arizona,2019,Grades 9 to 12,354746
+Arizona,2020,Grades 9 to 12,353647
+Arizona,2021,Grades 9 to 12,364592
+Arizona,2022,Grades 9 to 12,368998
+Arizona,2023,Grades 9 to 12,369300
+Arizona,2024,Grades 9 to 12,365431
+Arkansas,1990,Grades 9 to 12,122781
+Arkansas,2000,Grades 9 to 12,131936
+Arkansas,2010,Grades 9 to 12,136306
+Arkansas,2014,Grades 9 to 12,141743
+Arkansas,2015,Grades 9 to 12,142315
+Arkansas,2016,Grades 9 to 12,143150
+Arkansas,2017,Grades 9 to 12,143572
+Arkansas,2018,Grades 9 to 12,143572
+Arkansas,2019,Grades 9 to 12,144008
+Arkansas,2020,Grades 9 to 12,143948
+Arkansas,2021,Grades 9 to 12,145763
+Arkansas,2022,Grades 9 to 12,148536
+Arkansas,2023,Grades 9 to 12,149946
+Arkansas,2024,Grades 9 to 12,150981
+California,1990,Grades 9 to 12,1336740
+California,2000,Grades 9 to 12,1733779
+California,2010,Grades 9 to 12,1995610
+California,2014,Grades 9 to 12,1951920
+California,2015,Grades 9 to 12,1943417
+California,2016,Grades 9 to 12,1941629
+California,2017,Grades 9 to 12,1946999
+California,2018,Grades 9 to 12,1951086
+California,2019,Grades 9 to 12,1963189
+California,2020,Grades 9 to 12,1970496
+California,2021,Grades 9 to 12,1955753
+California,2022,Grades 9 to 12,1936526
+California,2023,Grades 9 to 12,1913807
+California,2024,Grades 9 to 12,1890001
+Colorado,1990,Grades 9 to 12,154303
+Colorado,2000,Grades 9 to 12,207942
+Colorado,2010,Grades 9 to 12,242239
+Colorado,2014,Grades 9 to 12,254643
+Colorado,2015,Grades 9 to 12,260909
+Colorado,2016,Grades 9 to 12,265500
+Colorado,2017,Grades 9 to 12,270405
+Colorado,2018,Grades 9 to 12,273778
+Colorado,2019,Grades 9 to 12,276976
+Colorado,2020,Grades 9 to 12,278537
+Colorado,2021,Grades 9 to 12,279837
+Colorado,2022,Grades 9 to 12,279830
+Colorado,2023,Grades 9 to 12,280322
+Colorado,2024,Grades 9 to 12,279780
+Connecticut,1990,Grades 9 to 12,121727
+Connecticut,2000,Grades 9 to 12,155734
+Connecticut,2010,Grades 9 to 12,173071
+Connecticut,2014,Grades 9 to 12,167790
+Connecticut,2015,Grades 9 to 12,167056
+Connecticut,2016,Grades 9 to 12,166275
+Connecticut,2017,Grades 9 to 12,165742
+Connecticut,2018,Grades 9 to 12,164509
+Connecticut,2019,Grades 9 to 12,163891
+Connecticut,2020,Grades 9 to 12,163578
+Connecticut,2021,Grades 9 to 12,163155
+Connecticut,2022,Grades 9 to 12,164921
+Connecticut,2023,Grades 9 to 12,164538
+Connecticut,2024,Grades 9 to 12,163369
+Delaware,1990,Grades 9 to 12,27052
+Delaware,2000,Grades 9 to 12,33875
+Delaware,2010,Grades 9 to 12,39124
+Delaware,2014,Grades 9 to 12,39346
+Delaware,2015,Grades 9 to 12,39845
+Delaware,2016,Grades 9 to 12,40504
+Delaware,2017,Grades 9 to 12,40903
+Delaware,2018,Grades 9 to 12,41652
+Delaware,2019,Grades 9 to 12,42382
+Delaware,2020,Grades 9 to 12,42951
+Delaware,2021,Grades 9 to 12,44059
+Delaware,2022,Grades 9 to 12,45134
+Delaware,2023,Grades 9 to 12,45357
+Delaware,2024,Grades 9 to 12,45693
+District of Columbia,1990,Grades 9 to 12,19412
+District of Columbia,2000,Grades 9 to 12,15233
+District of Columbia,2010,Grades 9 to 12,17736
+District of Columbia,2014,Grades 9 to 12,17961
+District of Columbia,2015,Grades 9 to 12,19069
+District of Columbia,2016,Grades 9 to 12,19052
+District of Columbia,2017,Grades 9 to 12,19173
+District of Columbia,2018,Grades 9 to 12,18912
+District of Columbia,2019,Grades 9 to 12,18991
+District of Columbia,2020,Grades 9 to 12,19382
+District of Columbia,2021,Grades 9 to 12,19968
+District of Columbia,2022,Grades 9 to 12,21239
+District of Columbia,2023,Grades 9 to 12,21890
+District of Columbia,2024,Grades 9 to 12,22694
+Florida,1990,Grades 9 to 12,491658
+Florida,2000,Grades 9 to 12,674919
+Florida,2010,Grades 9 to 12,784849
+Florida,2014,Grades 9 to 12,823249
+Florida,2015,Grades 9 to 12,839773
+Florida,2016,Grades 9 to 12,847781
+Florida,2017,Grades 9 to 12,851483
+Florida,2018,Grades 9 to 12,852097
+Florida,2019,Grades 9 to 12,854259
+Florida,2020,Grades 9 to 12,861242
+Florida,2021,Grades 9 to 12,874025
+Florida,2022,Grades 9 to 12,894064
+Florida,2023,Grades 9 to 12,903789
+Florida,2024,Grades 9 to 12,905457
+Georgia,1990,Grades 9 to 12,302605
+Georgia,2000,Grades 9 to 12,384954
+Georgia,2010,Grades 9 to 12,474588
+Georgia,2014,Grades 9 to 12,501605
+Georgia,2015,Grades 9 to 12,513865
+Georgia,2016,Grades 9 to 12,518772
+Georgia,2017,Grades 9 to 12,522034
+Georgia,2018,Grades 9 to 12,521741
+Georgia,2019,Grades 9 to 12,523898
+Georgia,2020,Grades 9 to 12,530599
+Georgia,2021,Grades 9 to 12,538157
+Georgia,2022,Grades 9 to 12,545924
+Georgia,2023,Grades 9 to 12,550365
+Georgia,2024,Grades 9 to 12,549412
+Hawaii,1990,Grades 9 to 12,48868
+Hawaii,2000,Grades 9 to 12,52067
+Hawaii,2010,Grades 9 to 12,52076
+Hawaii,2014,Grades 9 to 12,51077
+Hawaii,2015,Grades 9 to 12,50402
+Hawaii,2016,Grades 9 to 12,50409
+Hawaii,2017,Grades 9 to 12,50582
+Hawaii,2018,Grades 9 to 12,50876
+Hawaii,2019,Grades 9 to 12,51713
+Hawaii,2020,Grades 9 to 12,52199
+Hawaii,2021,Grades 9 to 12,52433
+Hawaii,2022,Grades 9 to 12,52100
+Hawaii,2023,Grades 9 to 12,49721
+Hawaii,2024,Grades 9 to 12,49399
+Idaho,1990,Grades 9 to 12,60749
+Idaho,2000,Grades 9 to 12,74696
+Idaho,2010,Grades 9 to 12,81715
+Idaho,2014,Grades 9 to 12,85425
+Idaho,2015,Grades 9 to 12,86420
+Idaho,2016,Grades 9 to 12,88639
+Idaho,2017,Grades 9 to 12,90259
+Idaho,2018,Grades 9 to 12,93603
+Idaho,2019,Grades 9 to 12,93985
+Idaho,2020,Grades 9 to 12,95157
+Idaho,2021,Grades 9 to 12,97385
+Idaho,2022,Grades 9 to 12,99336
+Idaho,2023,Grades 9 to 12,99809
+Idaho,2024,Grades 9 to 12,100240
+Illinois,1990,Grades 9 to 12,511891
+Illinois,2000,Grades 9 to 12,574859
+Illinois,2010,Grades 9 to 12,636861
+Illinois,2014,Grades 9 to 12,621275
+Illinois,2015,Grades 9 to 12,619292
+Illinois,2016,Grades 9 to 12,618016
+Illinois,2017,Grades 9 to 12,616176
+Illinois,2018,Grades 9 to 12,612145
+Illinois,2019,Grades 9 to 12,602018
+Illinois,2020,Grades 9 to 12,605443
+Illinois,2021,Grades 9 to 12,603028
+Illinois,2022,Grades 9 to 12,595765
+Illinois,2023,Grades 9 to 12,591399
+Illinois,2024,Grades 9 to 12,586715
+Indiana,1990,Grades 9 to 12,278721
+Indiana,2000,Grades 9 to 12,286006
+Indiana,2010,Grades 9 to 12,317818
+Indiana,2014,Grades 9 to 12,316465
+Indiana,2015,Grades 9 to 12,321313
+Indiana,2016,Grades 9 to 12,323736
+Indiana,2017,Grades 9 to 12,325521
+Indiana,2018,Grades 9 to 12,328828
+Indiana,2019,Grades 9 to 12,321343
+Indiana,2020,Grades 9 to 12,323497
+Indiana,2021,Grades 9 to 12,324313
+Indiana,2022,Grades 9 to 12,326279
+Indiana,2023,Grades 9 to 12,326636
+Indiana,2024,Grades 9 to 12,330022
+Iowa,1990,Grades 9 to 12,138848
+Iowa,2000,Grades 9 to 12,161330
+Iowa,2010,Grades 9 to 12,147663
+Iowa,2014,Grades 9 to 12,145862
+Iowa,2015,Grades 9 to 12,146808
+Iowa,2016,Grades 9 to 12,147165
+Iowa,2017,Grades 9 to 12,148132
+Iowa,2018,Grades 9 to 12,149096
+Iowa,2019,Grades 9 to 12,150499
+Iowa,2020,Grades 9 to 12,151815
+Iowa,2021,Grades 9 to 12,154290
+Iowa,2022,Grades 9 to 12,156342
+Iowa,2023,Grades 9 to 12,156328
+Iowa,2024,Grades 9 to 12,155262
+Kansas,1990,Grades 9 to 12,117386
+Kansas,2000,Grades 9 to 12,147453
+Kansas,2010,Grades 9 to 12,140774
+Kansas,2014,Grades 9 to 12,141970
+Kansas,2015,Grades 9 to 12,142974
+Kansas,2016,Grades 9 to 12,142900
+Kansas,2017,Grades 9 to 12,143658
+Kansas,2018,Grades 9 to 12,144084
+Kansas,2019,Grades 9 to 12,144593
+Kansas,2020,Grades 9 to 12,144542
+Kansas,2021,Grades 9 to 12,145709
+Kansas,2022,Grades 9 to 12,147319
+Kansas,2023,Grades 9 to 12,147938
+Kansas,2024,Grades 9 to 12,148598
+Kentucky,1990,Grades 9 to 12,177201
+Kentucky,2000,Grades 9 to 12,194421
+Kentucky,2010,Grades 9 to 12,192794
+Kentucky,2014,Grades 9 to 12,196874
+Kentucky,2015,Grades 9 to 12,198964
+Kentucky,2016,Grades 9 to 12,198742
+Kentucky,2017,Grades 9 to 12,199016
+Kentucky,2018,Grades 9 to 12,198260
+Kentucky,2019,Grades 9 to 12,201416
+Kentucky,2020,Grades 9 to 12,200640
+Kentucky,2021,Grades 9 to 12,199612
+Kentucky,2022,Grades 9 to 12,201291
+Kentucky,2023,Grades 9 to 12,200968
+Kentucky,2024,Grades 9 to 12,199856
+Louisiana,1990,Grades 9 to 12,198555
+Louisiana,2000,Grades 9 to 12,196510
+Louisiana,2010,Grades 9 to 12,184292
+Louisiana,2014,Grades 9 to 12,194791
+Louisiana,2015,Grades 9 to 12,198577
+Louisiana,2016,Grades 9 to 12,200087
+Louisiana,2017,Grades 9 to 12,200976
+Louisiana,2018,Grades 9 to 12,200196
+Louisiana,2019,Grades 9 to 12,200527
+Louisiana,2020,Grades 9 to 12,201142
+Louisiana,2021,Grades 9 to 12,200252
+Louisiana,2022,Grades 9 to 12,212775
+Louisiana,2023,Grades 9 to 12,211201
+Louisiana,2024,Grades 9 to 12,198329
+Maine,1990,Grades 9 to 12,59946
+Maine,2000,Grades 9 to 12,61336
+Maine,2010,Grades 9 to 12,60148
+Maine,2014,Grades 9 to 12,56361
+Maine,2015,Grades 9 to 12,56273
+Maine,2016,Grades 9 to 12,55574
+Maine,2017,Grades 9 to 12,55536
+Maine,2018,Grades 9 to 12,55611
+Maine,2019,Grades 9 to 12,55633
+Maine,2020,Grades 9 to 12,55490
+Maine,2021,Grades 9 to 12,55569
+Maine,2022,Grades 9 to 12,55447
+Maine,2023,Grades 9 to 12,55067
+Maine,2024,Grades 9 to 12,50937
+Maryland,1990,Grades 9 to 12,188432
+Maryland,2000,Grades 9 to 12,243877
+Maryland,2010,Grades 9 to 12,264055
+Maryland,2014,Grades 9 to 12,254072
+Maryland,2015,Grades 9 to 12,253096
+Maryland,2016,Grades 9 to 12,255781
+Maryland,2017,Grades 9 to 12,259893
+Maryland,2018,Grades 9 to 12,261542
+Maryland,2019,Grades 9 to 12,266312
+Maryland,2020,Grades 9 to 12,267988
+Maryland,2021,Grades 9 to 12,271062
+Maryland,2022,Grades 9 to 12,276484
+Maryland,2023,Grades 9 to 12,277602
+Maryland,2024,Grades 9 to 12,278210
+Massachusetts,1990,Grades 9 to 12,230080
+Massachusetts,2000,Grades 9 to 12,272575
+Massachusetts,2010,Grades 9 to 12,289161
+Massachusetts,2014,Grades 9 to 12,288934
+Massachusetts,2015,Grades 9 to 12,294897
+Massachusetts,2016,Grades 9 to 12,295336
+Massachusetts,2017,Grades 9 to 12,296376
+Massachusetts,2018,Grades 9 to 12,296973
+Massachusetts,2019,Grades 9 to 12,296040
+Massachusetts,2020,Grades 9 to 12,294108
+Massachusetts,2021,Grades 9 to 12,292743
+Massachusetts,2022,Grades 9 to 12,293359
+Massachusetts,2023,Grades 9 to 12,288505
+Massachusetts,2024,Grades 9 to 12,288360
+Michigan,1990,Grades 9 to 12,439553
+Michigan,2000,Grades 9 to 12,498144
+Michigan,2010,Grades 9 to 12,511483
+Michigan,2014,Grades 9 to 12,486200
+Michigan,2015,Grades 9 to 12,483813
+Michigan,2016,Grades 9 to 12,481252
+Michigan,2017,Grades 9 to 12,478614
+Michigan,2018,Grades 9 to 12,472862
+Michigan,2019,Grades 9 to 12,467668
+Michigan,2020,Grades 9 to 12,462958
+Michigan,2021,Grades 9 to 12,461346
+Michigan,2022,Grades 9 to 12,453702
+Michigan,2023,Grades 9 to 12,446802
+Michigan,2024,Grades 9 to 12,441173
+Minnesota,1990,Grades 9 to 12,210818
+Minnesota,2000,Grades 9 to 12,276574
+Minnesota,2010,Grades 9 to 12,268074
+Minnesota,2014,Grades 9 to 12,263074
+Minnesota,2015,Grades 9 to 12,265709
+Minnesota,2016,Grades 9 to 12,267937
+Minnesota,2017,Grades 9 to 12,270468
+Minnesota,2018,Grades 9 to 12,273595
+Minnesota,2019,Grades 9 to 12,275333
+Minnesota,2020,Grades 9 to 12,277611
+Minnesota,2021,Grades 9 to 12,279774
+Minnesota,2022,Grades 9 to 12,280848
+Minnesota,2023,Grades 9 to 12,281619
+Minnesota,2024,Grades 9 to 12,282437
+Mississippi,1990,Grades 9 to 12,130776
+Mississippi,2000,Grades 9 to 12,133998
+Mississippi,2010,Grades 9 to 12,139641
+Mississippi,2014,Grades 9 to 12,138033
+Mississippi,2015,Grades 9 to 12,138631
+Mississippi,2016,Grades 9 to 12,138025
+Mississippi,2017,Grades 9 to 12,136394
+Mississippi,2018,Grades 9 to 12,132833
+Mississippi,2019,Grades 9 to 12,131259
+Mississippi,2020,Grades 9 to 12,129599
+Mississippi,2021,Grades 9 to 12,130920
+Mississippi,2022,Grades 9 to 12,132189
+Mississippi,2023,Grades 9 to 12,132607
+Mississippi,2024,Grades 9 to 12,130058
+Missouri,1990,Grades 9 to 12,228488
+Missouri,2000,Grades 9 to 12,267978
+Missouri,2010,Grades 9 to 12,275719
+Missouri,2014,Grades 9 to 12,268921
+Missouri,2015,Grades 9 to 12,269349
+Missouri,2016,Grades 9 to 12,267733
+Missouri,2017,Grades 9 to 12,266775
+Missouri,2018,Grades 9 to 12,265980
+Missouri,2019,Grades 9 to 12,266216
+Missouri,2020,Grades 9 to 12,268517
+Missouri,2021,Grades 9 to 12,270684
+Missouri,2022,Grades 9 to 12,273338
+Missouri,2023,Grades 9 to 12,275053
+Missouri,2024,Grades 9 to 12,274392
+Montana,1990,Grades 9 to 12,41805
+Montana,2000,Grades 9 to 12,49649
+Montana,2010,Grades 9 to 12,43202
+Montana,2014,Grades 9 to 12,41816
+Montana,2015,Grades 9 to 12,41822
+Montana,2016,Grades 9 to 12,42038
+Montana,2017,Grades 9 to 12,43399
+Montana,2018,Grades 9 to 12,42487
+Montana,2019,Grades 9 to 12,42625
+Montana,2020,Grades 9 to 12,43547
+Montana,2021,Grades 9 to 12,44680
+Montana,2022,Grades 9 to 12,45378
+Montana,2023,Grades 9 to 12,45199
+Montana,2024,Grades 9 to 12,44335
+Nebraska,1990,Grades 9 to 12,76001
+Nebraska,2000,Grades 9 to 12,90713
+Nebraska,2010,Grades 9 to 12,88208
+Nebraska,2014,Grades 9 to 12,89964
+Nebraska,2015,Grades 9 to 12,91650
+Nebraska,2016,Grades 9 to 12,93143
+Nebraska,2017,Grades 9 to 12,94935
+Nebraska,2018,Grades 9 to 12,96270
+Nebraska,2019,Grades 9 to 12,97683
+Nebraska,2020,Grades 9 to 12,97777
+Nebraska,2021,Grades 9 to 12,97620
+Nebraska,2022,Grades 9 to 12,98972
+Nebraska,2023,Grades 9 to 12,99596
+Nebraska,2024,Grades 9 to 12,100555
+Nevada,1990,Grades 9 to 12,51435
+Nevada,2000,Grades 9 to 12,89986
+Nevada,2010,Grades 9 to 12,129852
+Nevada,2014,Grades 9 to 12,134671
+Nevada,2015,Grades 9 to 12,136934
+Nevada,2016,Grades 9 to 12,139753
+Nevada,2017,Grades 9 to 12,141978
+Nevada,2018,Grades 9 to 12,143021
+Nevada,2019,Grades 9 to 12,145115
+Nevada,2020,Grades 9 to 12,147505
+Nevada,2021,Grades 9 to 12,151027
+Nevada,2022,Grades 9 to 12,152405
+Nevada,2023,Grades 9 to 12,152388
+Nevada,2024,Grades 9 to 12,152335
+New Hampshire,1990,Grades 9 to 12,46484
+New Hampshire,2000,Grades 9 to 12,61340
+New Hampshire,2010,Grades 9 to 12,63135
+New Hampshire,2014,Grades 9 to 12,58825
+New Hampshire,2015,Grades 9 to 12,58120
+New Hampshire,2016,Grades 9 to 12,57286
+New Hampshire,2017,Grades 9 to 12,56776
+New Hampshire,2018,Grades 9 to 12,56550
+New Hampshire,2019,Grades 9 to 12,55957
+New Hampshire,2020,Grades 9 to 12,55468
+New Hampshire,2021,Grades 9 to 12,55306
+New Hampshire,2022,Grades 9 to 12,54210
+New Hampshire,2023,Grades 9 to 12,53345
+New Hampshire,2024,Grades 9 to 12,52026
+New Jersey,1990,Grades 9 to 12,306224
+New Jersey,2000,Grades 9 to 12,345872
+New Jersey,2010,Grades 9 to 12,421293
+New Jersey,2014,Grades 9 to 12,418377
+New Jersey,2015,Grades 9 to 12,419513
+New Jersey,2016,Grades 9 to 12,419681
+New Jersey,2017,Grades 9 to 12,420114
+New Jersey,2018,Grades 9 to 12,420922
+New Jersey,2019,Grades 9 to 12,423899
+New Jersey,2020,Grades 9 to 12,424264
+New Jersey,2021,Grades 9 to 12,425852
+New Jersey,2022,Grades 9 to 12,428742
+New Jersey,2023,Grades 9 to 12,430183
+New Jersey,2024,Grades 9 to 12,428793
+New Mexico,1990,Grades 9 to 12,93794
+New Mexico,2000,Grades 9 to 12,95427
+New Mexico,2010,Grades 9 to 12,98777
+New Mexico,2014,Grades 9 to 12,99260
+New Mexico,2015,Grades 9 to 12,96798
+New Mexico,2016,Grades 9 to 12,99856
+New Mexico,2017,Grades 9 to 12,98506
+New Mexico,2018,Grades 9 to 12,99214
+New Mexico,2019,Grades 9 to 12,99266
+New Mexico,2020,Grades 9 to 12,99949
+New Mexico,2021,Grades 9 to 12,101224
+New Mexico,2022,Grades 9 to 12,101654
+New Mexico,2023,Grades 9 to 12,102005
+New Mexico,2024,Grades 9 to 12,100383
+New York,1990,Grades 9 to 12,770919
+New York,2000,Grades 9 to 12,853282
+New York,2010,Grades 9 to 12,865805
+New York,2014,Grades 9 to 12,851757
+New York,2015,Grades 9 to 12,841578
+New York,2016,Grades 9 to 12,842913
+New York,2017,Grades 9 to 12,844455
+New York,2018,Grades 9 to 12,826265
+New York,2019,Grades 9 to 12,821444
+New York,2020,Grades 9 to 12,813176
+New York,2021,Grades 9 to 12,801118
+New York,2022,Grades 9 to 12,796152
+New York,2023,Grades 9 to 12,800423
+New York,2024,Grades 9 to 12,801703
+North Carolina,1990,Grades 9 to 12,303739
+North Carolina,2000,Grades 9 to 12,348168
+North Carolina,2010,Grades 9 to 12,432196
+North Carolina,2014,Grades 9 to 12,456527
+North Carolina,2015,Grades 9 to 12,464398
+North Carolina,2016,Grades 9 to 12,469866
+North Carolina,2017,Grades 9 to 12,472652
+North Carolina,2018,Grades 9 to 12,464889
+North Carolina,2019,Grades 9 to 12,464490
+North Carolina,2020,Grades 9 to 12,464017
+North Carolina,2021,Grades 9 to 12,471281
+North Carolina,2022,Grades 9 to 12,483474
+North Carolina,2023,Grades 9 to 12,487985
+North Carolina,2024,Grades 9 to 12,487382
+North Dakota,1990,Grades 9 to 12,32882
+North Dakota,2000,Grades 9 to 12,36780
+North Dakota,2010,Grades 9 to 12,30288
+North Dakota,2014,Grades 9 to 12,30421
+North Dakota,2015,Grades 9 to 12,30675
+North Dakota,2016,Grades 9 to 12,30457
+North Dakota,2017,Grades 9 to 12,30889
+North Dakota,2018,Grades 9 to 12,31557
+North Dakota,2019,Grades 9 to 12,31983
+North Dakota,2020,Grades 9 to 12,32679
+North Dakota,2021,Grades 9 to 12,33447
+North Dakota,2022,Grades 9 to 12,34185
+North Dakota,2023,Grades 9 to 12,34628
+North Dakota,2024,Grades 9 to 12,34911
+Ohio,1990,Grades 9 to 12,513509
+Ohio,2000,Grades 9 to 12,541403
+Ohio,2010,Grades 9 to 12,531383
+Ohio,2014,Grades 9 to 12,519938
+Ohio,2015,Grades 9 to 12,521595
+Ohio,2016,Grades 9 to 12,519785
+Ohio,2017,Grades 9 to 12,517145
+Ohio,2018,Grades 9 to 12,511007
+Ohio,2019,Grades 9 to 12,505189
+Ohio,2020,Grades 9 to 12,503231
+Ohio,2021,Grades 9 to 12,535583
+Ohio,2022,Grades 9 to 12,535556
+Ohio,2023,Grades 9 to 12,536231
+Ohio,2024,Grades 9 to 12,531218
+Oklahoma,1990,Grades 9 to 12,154188
+Oklahoma,2000,Grades 9 to 12,177708
+Oklahoma,2010,Grades 9 to 12,176447
+Oklahoma,2014,Grades 9 to 12,184665
+Oklahoma,2015,Grades 9 to 12,187567
+Oklahoma,2016,Grades 9 to 12,189515
+Oklahoma,2017,Grades 9 to 12,191296
+Oklahoma,2018,Grades 9 to 12,193542
+Oklahoma,2019,Grades 9 to 12,194185
+Oklahoma,2020,Grades 9 to 12,196567
+Oklahoma,2021,Grades 9 to 12,200181
+Oklahoma,2022,Grades 9 to 12,204594
+Oklahoma,2023,Grades 9 to 12,208190
+Oklahoma,2024,Grades 9 to 12,210520
+Oregon,1990,Grades 9 to 12,132151
+Oregon,2000,Grades 9 to 12,166967
+Oregon,2010,Grades 9 to 12,178119
+Oregon,2014,Grades 9 to 12,179757
+Oregon,2015,Grades 9 to 12,181598
+Oregon,2016,Grades 9 to 12,180509
+Oregon,2017,Grades 9 to 12,180324
+Oregon,2018,Grades 9 to 12,180510
+Oregon,2019,Grades 9 to 12,180985
+Oregon,2020,Grades 9 to 12,181323
+Oregon,2021,Grades 9 to 12,181963
+Oregon,2022,Grades 9 to 12,183221
+Oregon,2023,Grades 9 to 12,183190
+Oregon,2024,Grades 9 to 12,182292
+Pennsylvania,1990,Grades 9 to 12,495670
+Pennsylvania,2000,Grades 9 to 12,556487
+Pennsylvania,2010,Grades 9 to 12,583518
+Pennsylvania,2014,Grades 9 to 12,549398
+Pennsylvania,2015,Grades 9 to 12,540546
+Pennsylvania,2016,Grades 9 to 12,543826
+Pennsylvania,2017,Grades 9 to 12,543865
+Pennsylvania,2018,Grades 9 to 12,544374
+Pennsylvania,2019,Grades 9 to 12,544641
+Pennsylvania,2020,Grades 9 to 12,548002
+Pennsylvania,2021,Grades 9 to 12,549373
+Pennsylvania,2022,Grades 9 to 12,551996
+Pennsylvania,2023,Grades 9 to 12,554726
+Pennsylvania,2024,Grades 9 to 12,555270
+Rhode Island,1990,Grades 9 to 12,37016
+Rhode Island,2000,Grades 9 to 12,43802
+Rhode Island,2010,Grades 9 to 12,46059
+Rhode Island,2014,Grades 9 to 12,42892
+Rhode Island,2015,Grades 9 to 12,42871
+Rhode Island,2016,Grades 9 to 12,43279
+Rhode Island,2017,Grades 9 to 12,44212
+Rhode Island,2018,Grades 9 to 12,44975
+Rhode Island,2019,Grades 9 to 12,45190
+Rhode Island,2020,Grades 9 to 12,45178
+Rhode Island,2021,Grades 9 to 12,45057
+Rhode Island,2022,Grades 9 to 12,44533
+Rhode Island,2023,Grades 9 to 12,44262
+Rhode Island,2024,Grades 9 to 12,44056
+South Carolina,1990,Grades 9 to 12,170079
+South Carolina,2000,Grades 9 to 12,184185
+South Carolina,2010,Grades 9 to 12,210257
+South Carolina,2014,Grades 9 to 12,216723
+South Carolina,2015,Grades 9 to 12,220780
+South Carolina,2016,Grades 9 to 12,223322
+South Carolina,2017,Grades 9 to 12,224093
+South Carolina,2018,Grades 9 to 12,224007
+South Carolina,2019,Grades 9 to 12,225370
+South Carolina,2020,Grades 9 to 12,228782
+South Carolina,2021,Grades 9 to 12,235087
+South Carolina,2022,Grades 9 to 12,240463
+South Carolina,2023,Grades 9 to 12,244635
+South Carolina,2024,Grades 9 to 12,245604
+South Dakota,1990,Grades 9 to 12,33999
+South Dakota,2000,Grades 9 to 12,40765
+South Dakota,2010,Grades 9 to 12,38192
+South Dakota,2014,Grades 9 to 12,37301
+South Dakota,2015,Grades 9 to 12,37242
+South Dakota,2016,Grades 9 to 12,37590
+South Dakota,2017,Grades 9 to 12,37945
+South Dakota,2018,Grades 9 to 12,38275
+South Dakota,2019,Grades 9 to 12,39118
+South Dakota,2020,Grades 9 to 12,40530
+South Dakota,2021,Grades 9 to 12,41700
+South Dakota,2022,Grades 9 to 12,42036
+South Dakota,2023,Grades 9 to 12,42297
+South Dakota,2024,Grades 9 to 12,42373
+Tennessee,1990,Grades 9 to 12,226484
+Tennessee,2000,Grades 9 to 12,241038
+Tennessee,2010,Grades 9 to 12,285715
+Tennessee,2014,Grades 9 to 12,288408
+Tennessee,2015,Grades 9 to 12,291841
+Tennessee,2016,Grades 9 to 12,293535
+Tennessee,2017,Grades 9 to 12,291569
+Tennessee,2018,Grades 9 to 12,291603
+Tennessee,2019,Grades 9 to 12,291866
+Tennessee,2020,Grades 9 to 12,294742
+Tennessee,2021,Grades 9 to 12,298368
+Tennessee,2022,Grades 9 to 12,300911
+Tennessee,2023,Grades 9 to 12,299393
+Tennessee,2024,Grades 9 to 12,297433
+Texas,1990,Grades 9 to 12,871932
+Texas,2000,Grades 9 to 12,1116572
+Texas,2010,Grades 9 to 12,1349106
+Texas,2014,Grades 9 to 12,1450441
+Texas,2015,Grades 9 to 12,1492452
+Texas,2016,Grades 9 to 12,1525178
+Texas,2017,Grades 9 to 12,1548389
+Texas,2018,Grades 9 to 12,1565028
+Texas,2019,Grades 9 to 12,1588808
+Texas,2020,Grades 9 to 12,1611209
+Texas,2021,Grades 9 to 12,1637030
+Texas,2022,Grades 9 to 12,1668741
+Texas,2023,Grades 9 to 12,1687917
+Texas,2024,Grades 9 to 12,1700013
+Utah,1990,Grades 9 to 12,121670
+Utah,2000,Grades 9 to 12,148381
+Utah,2010,Grades 9 to 12,160573
+Utah,2014,Grades 9 to 12,178910
+Utah,2015,Grades 9 to 12,184303
+Utah,2016,Grades 9 to 12,188588
+Utah,2017,Grades 9 to 12,193167
+Utah,2018,Grades 9 to 12,197661
+Utah,2019,Grades 9 to 12,201563
+Utah,2020,Grades 9 to 12,207558
+Utah,2021,Grades 9 to 12,211356
+Utah,2022,Grades 9 to 12,214800
+Utah,2023,Grades 9 to 12,216686
+Utah,2024,Grades 9 to 12,217062
+Vermont,1990,Grades 9 to 12,24902
+Vermont,2000,Grades 9 to 12,31729
+Vermont,2010,Grades 9 to 12,28869
+Vermont,2014,Grades 9 to 12,26338
+Vermont,2015,Grades 9 to 12,26002
+Vermont,2016,Grades 9 to 12,25573
+Vermont,2017,Grades 9 to 12,24976
+Vermont,2018,Grades 9 to 12,24588
+Vermont,2019,Grades 9 to 12,24702
+Vermont,2020,Grades 9 to 12,24497
+Vermont,2021,Grades 9 to 12,24648
+Vermont,2022,Grades 9 to 12,24384
+Vermont,2023,Grades 9 to 12,23890
+Vermont,2024,Grades 9 to 12,23922
+Virginia,1990,Grades 9 to 12,270321
+Virginia,2000,Grades 9 to 12,329167
+Virginia,2010,Grades 9 to 12,379994
+Virginia,2014,Grades 9 to 12,382693
+Virginia,2015,Grades 9 to 12,386781
+Virginia,2016,Grades 9 to 12,389330
+Virginia,2017,Grades 9 to 12,391435
+Virginia,2018,Grades 9 to 12,391050
+Virginia,2019,Grades 9 to 12,393975
+Virginia,2020,Grades 9 to 12,394357
+Virginia,2021,Grades 9 to 12,396137
+Virginia,2022,Grades 9 to 12,400497
+Virginia,2023,Grades 9 to 12,400434
+Virginia,2024,Grades 9 to 12,397968
+Washington,1990,Grades 9 to 12,227112
+Washington,2000,Grades 9 to 12,310403
+Washington,2010,Grades 9 to 12,329616
+Washington,2014,Grades 9 to 12,333318
+Washington,2015,Grades 9 to 12,336808
+Washington,2016,Grades 9 to 12,339349
+Washington,2017,Grades 9 to 12,340375
+Washington,2018,Grades 9 to 12,336909
+Washington,2019,Grades 9 to 12,342695
+Washington,2020,Grades 9 to 12,343159
+Washington,2021,Grades 9 to 12,345267
+Washington,2022,Grades 9 to 12,348814
+Washington,2023,Grades 9 to 12,352056
+Washington,2024,Grades 9 to 12,353883
+West Virginia,1990,Grades 9 to 12,98292
+West Virginia,2000,Grades 9 to 12,85166
+West Virginia,2010,Grades 9 to 12,81407
+West Virginia,2014,Grades 9 to 12,80543
+West Virginia,2015,Grades 9 to 12,80142
+West Virginia,2016,Grades 9 to 12,79442
+West Virginia,2017,Grades 9 to 12,78305
+West Virginia,2018,Grades 9 to 12,77552
+West Virginia,2019,Grades 9 to 12,76661
+West Virginia,2020,Grades 9 to 12,77186
+West Virginia,2021,Grades 9 to 12,77365
+West Virginia,2022,Grades 9 to 12,76900
+West Virginia,2023,Grades 9 to 12,75616
+West Virginia,2024,Grades 9 to 12,73965
+Wisconsin,1990,Grades 9 to 12,232164
+Wisconsin,2000,Grades 9 to 12,284736
+Wisconsin,2010,Grades 9 to 12,273807
+Wisconsin,2014,Grades 9 to 12,264550
+Wisconsin,2015,Grades 9 to 12,263896
+Wisconsin,2016,Grades 9 to 12,262681
+Wisconsin,2017,Grades 9 to 12,261916
+Wisconsin,2018,Grades 9 to 12,261714
+Wisconsin,2019,Grades 9 to 12,260938
+Wisconsin,2020,Grades 9 to 12,261106
+Wisconsin,2021,Grades 9 to 12,263222
+Wisconsin,2022,Grades 9 to 12,262627
+Wisconsin,2023,Grades 9 to 12,261079
+Wisconsin,2024,Grades 9 to 12,258999
+Wyoming,1990,Grades 9 to 12,27285
+Wyoming,2000,Grades 9 to 12,29792
+Wyoming,2010,Grades 9 to 12,26223
+Wyoming,2014,Grades 9 to 12,26732
+Wyoming,2015,Grades 9 to 12,26914
+Wyoming,2016,Grades 9 to 12,26924
+Wyoming,2017,Grades 9 to 12,27361
+Wyoming,2018,Grades 9 to 12,27451
+Wyoming,2019,Grades 9 to 12,27881
+Wyoming,2020,Grades 9 to 12,28296
+Wyoming,2021,Grades 9 to 12,28924
+Wyoming,2022,Grades 9 to 12,29151
+Wyoming,2023,Grades 9 to 12,28929
+Wyoming,2024,Grades 9 to 12,28614
