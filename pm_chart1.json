@@ -1,120 +1,72 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Longshot win rates compared with the 35% ceiling implied by prices",
-  "title": {
-    "text": ["Unlikely military bets", "won 52% of the time"],
-    "subtitle": [
-      "Bets priced at a 35% chance or less should",
-      "win at most 35% of the time. Bars show the actual",
-      "win rate minus 35. Grey zone: in line with prices."
-    ],
-    "font": "Instrument Serif",
-    "fontSize": 26,
-    "fontWeight": "normal",
-    "color": "#0a0a0f",
-    "lineHeight": 30,
-    "subtitleFont": "Instrument Sans",
-    "subtitleFontSize": 13,
-    "subtitleColor": "#5b5b66",
-    "subtitleLineHeight": 18,
-    "subtitlePadding": 6,
-    "anchor": "middle",
-    "offset": 16
-  },
+
+  "width": "container",
+  "height": 300,
+  "autosize": { "type": "fit", "contains": "padding" },
+  "padding": { "top": 10, "left": 10, "right": 30, "bottom": 10 },
   "background": "transparent",
-  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
   "config": {
-    "font": "Instrument Sans",
-    "view": {"stroke": null},
-    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#3a3a42", "titleColor": "#0a0a0f"}
+    "view": { "stroke": null },
+    "axis": { "labelFontSize": 14, "titleFontSize": 14, "grid": false }
   },
-  "width": 260,
-  "height": 220,
-  "data": {"url": "cc3_pm_longshot.csv"},
+  "data": {
+    "values": [
+      { "market": "Military and defense", "win": 51.8, "label": "51.8%" },
+      { "market": "All political markets", "win": 25, "label": "25%" },
+      { "market": "Politician speech", "win": 23.6, "label": "23.6%" },
+      { "market": "Elections", "win": 23.5, "label": "23.5%" },
+      { "market": "All markets", "win": 14, "label": "14%" }
+    ]
+  },
   "layer": [
     {
-      "data": {"values": [{"y1": -35, "y2": 0}]},
-      "mark": {"type": "rect", "color": "#c4c4bc", "opacity": 0.3},
-      "encoding": {
-        "x": {"field": "y1", "type": "quantitative", "scale": {"domain": [-40, 20]}},
-        "x2": {"field": "y2"}
-      }
-    },
-    {
-      "transform": [{"calculate": "datum.win_rate - 35", "as": "diff"}],
-      "mark": {"type": "bar"},
+      "mark": { "type": "bar", "cornerRadiusEnd": 2 },
       "encoding": {
         "y": {
-          "field": "topic",
-          "type": "nominal",
+          "field": "market", "type": "nominal", "title": null,
           "sort": ["Military and defense", "All political markets", "Politician speech", "Elections", "All markets"],
-          "axis": {"ticks": false, "domain": false, "labelPadding": 8, "title": null}
+          "scale": { "paddingInner": 0.3 },
+          "axis": { "domain": false, "ticks": false, "labelLimit": 220 }
         },
         "x": {
-          "field": "diff",
-          "type": "quantitative",
-          "scale": {"domain": [-40, 20]},
-          "axis": {
-            "title": "Win rate vs the 35% ceiling, percentage points",
-            "ticks": false,
-            "domain": false,
-            "grid": false,
-            "labelPadding": 5,
-            "values": [-40, -30, -20, -10, 0, 10, 20],
-            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value"
-          }
+          "field": "win", "type": "quantitative",
+          "title": "Share of longshot bets that won (%)",
+          "scale": { "domain": [0, 60], "nice": false },
+          "axis": { "values": [0, 10, 20, 30, 40, 50, 60] }
         },
         "color": {
-          "condition": [
-            {"test": "datum.diff > 0", "value": "#e1262d"},
-            {"test": "datum.diff <= 0", "value": "#3a3a42"}
-          ],
-          "field": "diff",
-          "type": "quantitative",
-          "legend": null
-        },
-        "tooltip": [
-          {"field": "topic", "title": "Topic"},
-          {"field": "win_rate", "title": "Win rate, %"}
-        ]
+          "condition": { "test": "datum.win > 35", "value": "#e1262d" },
+          "value": "#3a3a42"
+        }
       }
     },
     {
-      "mark": {"type": "rule", "color": "#0a0a0f", "strokeWidth": 1.5},
-      "encoding": {"x": {"datum": 0}}
-    },
-    {
-      "transform": [
-        {"calculate": "datum.win_rate - 35", "as": "diff"},
-        {"calculate": "datum.win_rate + '%'", "as": "label"},
-        {"filter": "datum.diff > 0"}
-      ],
-      "mark": {"type": "text", "align": "left", "dx": 4, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
+      "mark": { "type": "text", "align": "left", "dx": 6, "fontWeight": "bold", "fontSize": 14 },
       "encoding": {
         "y": {
-          "field": "topic",
-          "type": "nominal",
+          "field": "market", "type": "nominal",
           "sort": ["Military and defense", "All political markets", "Politician speech", "Elections", "All markets"]
         },
-        "x": {"field": "diff", "type": "quantitative"},
-        "text": {"field": "label", "type": "nominal"}
+        "x": { "field": "win", "type": "quantitative" },
+        "text": { "field": "label" }
       }
     },
     {
-      "transform": [
-        {"calculate": "datum.win_rate - 35", "as": "diff"},
-        {"calculate": "datum.win_rate + '%'", "as": "label"},
-        {"filter": "datum.diff <= 0"}
-      ],
-      "mark": {"type": "text", "align": "right", "dx": -4, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
+      "data": { "values": [{ "x": 35 }] },
+      "mark": { "type": "rule", "strokeDash": [5, 4], "color": "#0a0a0f" },
+      "encoding": { "x": { "field": "x", "type": "quantitative" } }
+    },
+    {
+      "data": { "values": [{ "x": 35, "market": "All markets", "label": "35% ceiling implied by prices" }] },
+      "mark": { "type": "text", "align": "left", "dx": 6, "fontSize": 12, "color": "#0a0a0f" },
       "encoding": {
         "y": {
-          "field": "topic",
-          "type": "nominal",
+          "field": "market", "type": "nominal",
           "sort": ["Military and defense", "All political markets", "Politician speech", "Elections", "All markets"]
         },
-        "x": {"field": "diff", "type": "quantitative"},
-        "text": {"field": "label", "type": "nominal"}
+        "x": { "field": "x", "type": "quantitative" },
+        "text": { "field": "label" }
       }
     }
   ]
