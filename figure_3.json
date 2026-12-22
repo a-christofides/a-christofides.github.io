@@ -3,52 +3,38 @@
   "title": {
     "text": "Unemployment Rate in the USA",
     "anchor": "start",
-    "subtitle": "Ages 16 and over, % | Source: FRED through ECO API",
-    "fontSize": "18",
-    "subtitleFontSize": "8",
+    "subtitle": [
+      "Ages 16+, seasonally adjusted, monthly",
+      "Source: FRED (UNRATE) via Economics Observatory API"
+    ],
+    "fontSize": 18,
+    "subtitleFontSize": 11,
     "color": "#ea1f52",
     "subtitleColor": "#000000"
   },
-  "height": "250",
+  "height": 250,
   "width": "container",
-  "autosize": {
-    "type": "fit",
-    "contains": "padding"
-  },
+  "autosize": { "type": "fit", "contains": "padding" },
   "background": "#ffffff",
-  "view": {
-    "fill": "#ffffff",
-    "strokeOpacity": 0
-  },
+  "view": { "fill": "#ffffff", "strokeOpacity": 0 },
   "data": {
     "url": "https://api.economicsobservatory.com/usa/unem?vega",
-    "format": {
-      "type": "json"
-    }
+    "format": { "type": "json" }
   },
-  "mark": {
-    "type": "line",
-    "color": "#f4134d",
-    "strokeWidth": "2"
-  },
+  "transform": [
+    { "filter": "datum.value > 0" }
+  ],
+  "mark": { "type": "line", "color": "#f4134d", "strokeWidth": 2 },
   "encoding": {
     "x": {
       "field": "date",
       "type": "temporal",
-      "axis": {
-        "title": "Year",
-        "titleColor": "#122B39",
-        "grid": false
-      }
+      "axis": { "title": "Year", "titleColor": "#122B39", "grid": false }
     },
     "y": {
       "field": "value",
       "type": "quantitative",
-      "axis": {
-        "title": "Percentage Unemployed",
-        "titleColor": "#122B39",
-        "grid": false
-      }
+      "axis": { "title": "Unemployment rate (%)", "titleColor": "#122B39", "grid": false }
     }
   }
 }
