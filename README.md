@@ -1,14 +1,16 @@
 # Empty Desks: Have Falling Births Reached America's Schools?
 
-PP434 data science project, LSE. Live page: https://a-christofides.github.io/project.html
+PP434 Data Visualization for Public Policy project, LSE. Live page: https://a-christofides.github.io/project.html
 
-This project tests how far falling US births explain the drop in public school enrollment since 2020, and what that means for school closures. All data is public.
+This project tests the extent to which falling US births can explain the drop in public school enrollment since 2020, analyzing national birth trends, state trends, and associated private and homeschooling data. Note, all data is open sourced and public.
 
-This repository also holds my portfolio and personal site. The PP434 project is project.html and the data and script files listed below. Everything else is part of the portfolio or the site.
+To ensure replicability as well as easy updating capabilities, this repository contains all data and script files listed below. Everything else is part of the portfolio or the site.
 
 ## How the project is built
 
-Each chart in project.html reads one CSV file from this repository. The Vega-Lite code for each chart sits next to the chart in the page, with a SOURCE comment above its data line. The headline numbers on each chart are calculated from the data, so updating means changing a CSV file and pushing it.
+Each chart in project.html reads one CSV file from this repository. The Vega-Lite code for each chart sits next to the chart in the page, with a SOURCE comment above its data line. The headline numbers on each chart are calculated from the data, so updating means changing a CSV file and pushing or uploading it directly to GitHub.
+
+*Claude is a helpful tool in reading, merging and cleaning data if the scripts are unclear, or require further explanation*
 
 ## Data files and sources
 
@@ -39,13 +41,14 @@ Python 3 with pandas, requests and openpyxl. Run each from the folder that holds
 
 ## How to update when new data is published
 
-1. Births: save the new CDC WONDER export as births_wonder.csv and run clean_births.py.
-2. Enrollment: save the new NCES Table 203.20 download as nces_enrollment.xlsx, add the new year to the two lists in clean_enrollment.py, and run it. Then run make_state_changes.py.
-3. Closures: run closures.py, then add the new school year's total (50 states and DC, summed from closures_by_state_year.csv) to closures_by_year.csv.
-4. Map and grades: save the new Table 203.10 download as tabn203.10.xlsx and run build_wide_files.py.
-5. Kindergarten: add one row to kindergarten_national.csv. School types: change the numbers in school_types.csv.
-6. In project.html, add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.
-7. Commit and push to GitHub. The charts and their headline numbers update.
+1. *Births:* save the new CDC WONDER export as births_wonder.csv and run clean_births.py.
+2. *Enrollment:* save the new NCES Table 203.20 download as nces_enrollment.xlsx, add the new year to the two lists in clean_enrollment.py, and run it. Then run make_state_changes.py.
+3. *Closures:* run closures.py, then add the new school year's total (50 states and ensure you include the nations capitol, DC, summed from closures_by_state_year.csv) to closures_by_year.csv.
+4. *Map and grades:* save the new Table 203.10 download as tabn203.10.xlsx and run build_wide_files.py.
+5. *Kindergarten:* add one row to kindergarten_national.csv.
+6. *School types:* change the numbers in school_types.csv.
+7. In project.html, add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.
+8. Commit and push to GitHub. The charts and their headline numbers update.
 
 ## Notebook
 
