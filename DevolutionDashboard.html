@@ -12,27 +12,50 @@
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+    <!-- Centres the text paragraphs on this page, and makes sure the red button style is available here -->
+    <style>
+        .dash-center {
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-red {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #e1262d;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+        .btn-red:hover { background: #b81e24; }
+    </style>
 </head>
 
-<body>
-    <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="pp434-class-exercises.html">PP434: Class Exercises</a>
-        <a href="DevolutionDashboard.html" class="active">Devolution Dashboard</a>
-        <a href="Annais_Christofides_Resume_2026_LDN.pdf" target="_blank">Resume</a>
-    </nav>
+<!-- theme-lse switches the page to the LSE colours: red, black and purple -->
+<body class="theme-lse">
+<nav class="site-nav">
+    <a class="brand" href="index.html">Annaïs Christofides</a>
+    <a href="index.html">Home</a>
+    <a href="lse.html">LSE</a>
+    <span class="soon" title="Coming soon">Georgetown</span>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="project.html">Project</a>
+    <a href="Christofides_Resume_2027.pdf" target="_blank">Resume</a>
+</nav>
+
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="lse.html">LSE</a> / <a href="portfolio.html#cc6">PP434</a> / Devolution dashboard</p>
 
     <h1 class="big">UK Devolution Dashboard</h1>
-    <p class="byline">Annaïs Christofides | <a href="https://www.linkedin.com/in/annaïs">LinkedIn</a></p>
-
     <h3 class="small">
-        Gambling and betting sites across six UK regions, 2010 to 2026
+        Looking at gambling and betting sites across six UK regions from 2010 to 2026
     </h3>
 
-    <p>
+    <p class="dash-center">
         Scotland, Wales and Northern Ireland each have their own devolved government, and London has its own mayor and assembly. The charts below show how many gambling and betting sites were operating in each of these regions every year from 2010 to 2026.
-        Each chart has its own scale, since the regions differ a lot in size, so the lines are best read for their direction and not compared by height. More research would be needed to link the fall in gambling sites to devolution, if there is any link at all.
+        Each chart has its own scale, since the regions differ a lot in size, so the lines are best read for their direction and not compared by height. <strong>Hover over any chart to see the exact number of sites in each year.</strong> More research would be needed to link the fall in gambling sites to devolution, if there is any link at all.
     </p>
 
     <!-- Six empty spaces, one for each chart. The loop below fills them in. -->
@@ -60,6 +83,19 @@
             "gambling_v2_north_east.json"
         ];
 
+        // The look shared by all six charts: fonts, colours, dotted gridlines and a transparent background
+        const chartLook = {
+            "background": "transparent",
+            "padding": { "top": 12, "left": 8, "right": 12, "bottom": 8 },
+            "config": {
+                "font": "Instrument Sans",
+                "title": { "font": "Instrument Serif", "fontSize": 22, "fontWeight": "normal", "color": "#0a0a0f", "anchor": "middle", "offset": 12 },
+                "axis": { "labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#3a3a42", "titleColor": "#0a0a0f",
+                          "gridColor": "#c4c4bc", "gridDash": [2, 3], "domainColor": "#3a3a42", "tickColor": "#3a3a42" },
+                "view": { "stroke": null }
+            }
+        };
+
         // The loop. This is the same idea as "for i in range(6)" in Python.
         // i starts at 0, the loop repeats while i is less than 6, and i++ adds 1 each time.
         for (let i = 0; i < 6; i++) {
@@ -67,14 +103,21 @@
             // The chart. titles[i] and files[i] pick the i-th item from each list.
             const spec = {
                 "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-                "width": 220,
+                "width": 240,
                 "height": 200,
+                "background": chartLook.background,
+                "padding": chartLook.padding,
+                "config": chartLook.config,
                 "title": titles[i],
                 "data": { "url": rawBase + files[i] },
-                "mark": { "type": "line", "color": "#a3174f" },
+                "mark": { "type": "line", "color": "#e1262d", "strokeWidth": 3.5, "point": { "filled": true, "size": 40, "color": "#e1262d" } },
                 "encoding": {
                     "x": { "field": "year", "type": "quantitative", "title": "Year", "axis": { "format": "d" } },
-                    "y": { "field": "sites", "type": "quantitative", "title": "Gambling sites" }
+                    "y": { "field": "sites", "type": "quantitative", "title": "Gambling sites" },
+                    "tooltip": [
+                        { "field": "year", "type": "quantitative", "title": "Year", "format": "d" },
+                        { "field": "sites", "type": "quantitative", "title": "Sites", "format": "," }
+                    ]
                 }
             };
 
@@ -83,10 +126,14 @@
         }
     </script>
 
-    <p><a href="https://colab.research.google.com/drive/1LIDU_E1gStlbJMvmPPF3xpSx05yv6zQj?usp=sharing" target="_blank">Open the Google Colab notebook</a></p>
+    <p class="dash-center">
+        <a class="btn-red" href="https://colab.research.google.com/drive/1LIDU_E1gStlbJMvmPPF3xpSx05yv6zQj?usp=sharing" target="_blank" rel="noopener">Open the Google Colab notebook</a>
+    </p>
 
-    <p>
-        Source: Office for National Statistics, UK Business Counts (local units), SIC 92000 Gambling and betting activities, accessed via Nomis, March of each year. These count sites, not betting activity or spending.
+    <p class="dash-center">
+        Source: <a href="https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation" target="_blank" rel="noopener">Office for National Statistics</a>,
+        <a href="https://www.nomisweb.co.uk/datasets/idbrlu" target="_blank" rel="noopener">UK Business Counts (local units)</a>,
+        SIC 92000 Gambling and betting activities, accessed via <a href="https://www.nomisweb.co.uk" target="_blank" rel="noopener">Nomis</a>, March of each year. These count sites, not betting activity or spending.
     </p>
 </body>
 
