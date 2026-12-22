@@ -35,13 +35,6 @@ body.theme-lse {
   --accent-2: var(--ink);
 }
 
-/* LATER, for a Georgetown page: <body class="theme-georgetown"> with navy and silver.
-body.theme-georgetown {
-  --accent: #8a8d91;
-  --accent-2: #041e42;
-}
-*/
-
 
 /* ---------------------------------------------------------------- */
 /* BASICS                                                            */
@@ -92,12 +85,6 @@ h3 { font-size: 1.6rem; margin: 28px 0 8px; }
   color: var(--muted);
 }
 
-/* The line with my name and LinkedIn link */
-.byline {
-  margin: 0 0 12px;
-  color: var(--muted);
-}
-
 p {
   margin: 0 0 14px;
   max-width: 72ch; /* stops lines of text getting too long to read */
@@ -107,8 +94,6 @@ section {
   border-top: 1px solid var(--rule);
   padding: 40px 0 16px;
 }
-
-hr { display: none; }
 
 a {
   color: var(--accent-2);
@@ -212,15 +197,6 @@ img {
 body > h1.big {
   margin: 56px auto 0;
   text-align: center;
-}
-
-body > .byline {
-  max-width: none;
-  margin: 20px 0 0;
-  text-align: center;
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.5rem;
 }
 
 body > h3.small {
@@ -423,88 +399,14 @@ body > h3.small::after {
   background: var(--accent);
 }
 
-.tabpanel h3 {
-  font-size: 1.8rem;
-}
-
 
 /* ---------------------------------------------------------------- */
 /* CHARTS AND BUTTONS                                                */
 /* ---------------------------------------------------------------- */
-.chart-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-}
-
 figure {
   margin: 0 0 16px;
   max-width: 100%;
   overflow-x: auto;
-}
-
-/* A set of small cards that explain a chart, shown beside it */
-div.key {
-  width: 240px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.key-title {
-  margin: 0 0 4px;
-  font-size: 1.3rem;
-}
-
-.key-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  background: #fff;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-
-.key-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-/* The little pictures in each card. Their colours are fixed so they always match the chart. */
-.swatch {
-  flex-shrink: 0;
-  width: 28px;
-  display: grid;
-  place-items: center;
-}
-
-.swatch::before {
-  content: "";
-  display: block;
-}
-
-.swatch-dot::before {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #b4a0d1;
-}
-
-.swatch-picked::before {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #e1262d;
-  border: 1.5px solid var(--ink);
-}
-
-.swatch-line::before {
-  width: 28px;
-  border-top: 2px dashed #5b2a86;
 }
 
 .footnote {
@@ -702,6 +604,94 @@ body #vg-tooltip-element table tr td.value {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+
+/* ---------------------------------------------------------------- */
+/* PORTFOLIO TABS: stacked charts and centred text                   */
+/* ---------------------------------------------------------------- */
+
+/* CC3: stacked charts and centred text */
+.cc3-center .chart-description p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cc3-center .chart-description .big-question {
+    font-size: 1.35rem;
+    line-height: 1.45;
+    max-width: 900px;
+}
+.cc3-center .footnote {
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cc3-center .compare-caption {
+    text-align: center;
+}
+.cc3-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.cc3-stack .compare-box {
+    width: 100%;
+    max-width: 860px;
+}
+
+/* CC4: centred text */
+.cc4-center .chart-description p {
+    text-align: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cc4-center .footnote {
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Red button */
+.btn-red {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #e1262d;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+.btn-red:hover { background: #b81e24; }
+
+/* CC5: stacked cards, centred */
+.cc5-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.cc5-stack .compare-box {
+    width: 100%;
+    max-width: 860px;
+}
+.cc5-center .footnote,
+.cc5-center .cc5-comment,
+.cc5-center .cc5-button {
+    text-align: center;
+}
+.cc5-center .cc5-notes {
+    text-align: left;
+    margin-top: 16px;
+}
+.cc5-center .cc5-notes code {
+    word-break: break-all;
 }
 
 /* END OF STYLE.CSS */
