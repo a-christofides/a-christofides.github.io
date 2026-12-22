@@ -1,117 +1,55 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Near-perfect wallets compared with election markets",
-  "title": {
-    "text": ["Near-perfect bettors rise", "with insider risk"],
-    "subtitle": [
-      "Share of betting accounts that won 90-100%",
-      "of their longshot bets, vs election markets (11%).",
-      "Red = most insider risk."
-    ],
-    "font": "Instrument Serif",
-    "fontSize": 26,
-    "fontWeight": "normal",
-    "color": "#0a0a0f",
-    "lineHeight": 30,
-    "subtitleFont": "Instrument Sans",
-    "subtitleFontSize": 13,
-    "subtitleColor": "#5b5b66",
-    "subtitleLineHeight": 18,
-    "subtitlePadding": 6,
-    "anchor": "middle",
-    "offset": 16
-  },
+  "width": "container",
+  "height": 240,
+  "autosize": { "type": "fit", "contains": "padding" },
+  "padding": { "top": 10, "left": 10, "right": 30, "bottom": 10 },
   "background": "transparent",
-  "padding": {"top": 24, "left": 10, "right": 10, "bottom": 10},
   "config": {
-    "font": "Instrument Sans",
-    "view": {"stroke": null},
-    "axis": {"labelFont": "Instrument Sans", "titleFont": "Instrument Sans", "labelColor": "#3a3a42", "titleColor": "#0a0a0f"}
+    "view": { "stroke": null },
+    "axis": { "labelFontSize": 14, "titleFontSize": 14, "grid": false }
   },
-  "width": 260,
-  "height": 220,
-  "data": {"url": "cc3_pm_wallets.csv"},
+  "data": {
+    "values": [
+      { "order": 1, "group": "Military, central banks and other institutions", "share": 18, "label": "18%" },
+      { "order": 2, "group": "Individual politicians (e.g. speeches)", "share": 14, "label": "14%" },
+      { "order": 3, "group": "Elections", "share": 11, "label": "11% (baseline)" }
+    ]
+  },
   "layer": [
     {
-      "transform": [{"calculate": "datum.near_perfect_wallets_pct - 11", "as": "diff"}],
-      "mark": {"type": "bar"},
+      "mark": { "type": "bar", "cornerRadiusEnd": 2 },
       "encoding": {
         "y": {
-          "field": "outcome_maker",
-          "type": "nominal",
-          "sort": ["Public (elections)", "Individual (speeches)", "Group (military, central banks)"],
-          "axis": {"ticks": false, "domain": false, "labelPadding": 8, "title": null, "labelLimit": 260}
+          "field": "group", "type": "nominal", "title": null,
+          "sort": { "field": "order" },
+          "scale": { "paddingInner": 0.3 },
+          "axis": { "domain": false, "ticks": false, "labelLimit": 300 }
         },
         "x": {
-          "field": "diff",
-          "type": "quantitative",
-          "scale": {"domain": [-1, 10]},
-          "axis": {
-            "title": "Percentage points above election markets",
-            "ticks": false,
-            "domain": false,
-            "grid": false,
-            "labelPadding": 5,
-            "values": [0, 2, 4, 6, 8, 10],
-            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value"
-          }
+          "field": "share", "type": "quantitative",
+          "title": "Accounts that won 90% or more of their longshot bets (%)",
+          "scale": { "domain": [0, 22], "nice": false },
+          "axis": { "values": [0, 5, 10, 15, 20] }
         },
         "color": {
-          "condition": [
-            {"test": "datum.diff == 0", "value": "#a9a9a1"},
-            {"test": "datum.diff > 0 && datum.diff < 5", "value": "#3a3a42"},
-            {"test": "datum.diff >= 5", "value": "#e1262d"}
-          ],
-          "field": "diff",
-          "type": "quantitative",
-          "legend": null
-        },
-        "tooltip": [
-          {"field": "outcome_maker", "title": "Who decides the outcome"},
-          {"field": "near_perfect_wallets_pct", "title": "% of wallets"},
-          {"field": "insider_risk", "title": "Insider risk"}
-        ]
+          "condition": { "test": "datum.share > 15", "value": "#e1262d" },
+          "value": "#3a3a42"
+        }
       }
     },
     {
-      "mark": {"type": "rule", "color": "#0a0a0f", "strokeWidth": 1.5},
-      "encoding": {"x": {"datum": 0}}
-    },
-    {
-      "transform": [
-        {"calculate": "datum.near_perfect_wallets_pct - 11", "as": "diff"},
-        {"filter": "datum.diff == 0"}
-      ],
-      "mark": {"type": "point", "filled": true, "color": "#a9a9a1", "size": 130, "opacity": 1},
+      "mark": { "type": "text", "align": "left", "dx": 6, "fontWeight": "bold", "fontSize": 14 },
       "encoding": {
-        "y": {
-          "field": "outcome_maker",
-          "type": "nominal",
-          "sort": ["Public (elections)", "Individual (speeches)", "Group (military, central banks)"]
-        },
-        "x": {"field": "diff", "type": "quantitative"},
-        "tooltip": [
-          {"field": "outcome_maker", "title": "Who decides the outcome"},
-          {"field": "near_perfect_wallets_pct", "title": "% of wallets"},
-          {"field": "insider_risk", "title": "Insider risk"}
-        ]
+        "y": { "field": "group", "type": "nominal", "sort": { "field": "order" } },
+        "x": { "field": "share", "type": "quantitative" },
+        "text": { "field": "label" }
       }
     },
     {
-      "transform": [
-        {"calculate": "datum.near_perfect_wallets_pct - 11", "as": "diff"},
-        {"calculate": "datum.diff == 0 ? datum.near_perfect_wallets_pct + '% (baseline)' : datum.near_perfect_wallets_pct + '%'", "as": "label"}
-      ],
-      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 14, "fontWeight": "bold", "color": "#0a0a0f"},
-      "encoding": {
-        "y": {
-          "field": "outcome_maker",
-          "type": "nominal",
-          "sort": ["Public (elections)", "Individual (speeches)", "Group (military, central banks)"]
-        },
-        "x": {"field": "diff", "type": "quantitative"},
-        "text": {"field": "label", "type": "nominal"}
-      }
+      "data": { "values": [{ "x": 11 }] },
+      "mark": { "type": "rule", "strokeDash": [5, 4], "strokeWidth": 2, "color": "#8a8a94" },
+      "encoding": { "x": { "field": "x", "type": "quantitative" } }
     }
   ]
 }
