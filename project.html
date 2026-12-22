@@ -14,8 +14,8 @@
     <!-- Small extra styles for this page only (the Colab button, footnotes, dropdowns) -->
     <style>
         /* The Colab link button: outlined, turns red when hovered */
-        a.colab-link { display: inline-block; margin: 14px 0 6px; padding: 9px 18px; border: 1.5px solid #0a0a0f; background: transparent; border-radius: 6px; font: inherit; color: #0a0a0f; text-decoration: none; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-        a.colab-link:hover, a.colab-link:focus-visible { background: #b3122e; border-color: #b3122e; color: #fff; }
+        a.colab-link, a.github-link { display: inline-block; margin: 14px 0 6px; padding: 9px 18px; border: 1.5px solid #0a0a0f; background: transparent; border-radius: 6px; font: inherit; color: #0a0a0f; text-decoration: none; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+        a.colab-link:hover, a.colab-link:focus-visible, a.github-link:hover, a.github-link:focus-visible { background: #b3122e; border-color: #b3122e; color: #fff; }
 
         section { text-align: center; }
         section p { margin-left: auto; margin-right: auto; }
@@ -61,10 +61,12 @@
     <p class="crumbs"><a href="index.html">Home</a> / <a href="lse.html">LSE</a> / PP434 Project</p>
 
     <h1 class="big">Empty Desks: Have Falling Births Reached America's Schools?</h1>
+        <p style="text-align: center; max-width: none; margin-left: auto; margin-right: auto;"><a class="github-link" href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">View the code and data on GitHub</a></p>
 
     <!-- ===================== AIMS ===================== -->
     <section id="aims">
         <p>U.S. public schools are closing again as districts endure dwindling enrollment, rising operating costs, and shrinking budgets.<sup class="fn"><a href="#fn1" id="ref1">1</a></sup> Reporters and researchers point to falling births as the leading cause,<sup class="fn"><a href="#fn2" id="ref2">2</a>, <a href="#fn3" id="ref3">3</a></sup> and while births have fallen since their peak in 2007,<sup class="fn"><a href="#fn4" id="ref4">4</a></sup> public enrollment itself fell by approximately 1.4 million in fall 2020 alone.<sup class="fn"><a href="#fn5" id="ref5">5</a>, <a href="#fn6" id="ref6">6</a></sup> Arguably, this sudden drop is far faster than births alone can explain. This project uses state data to assess the extent to which births are the driver, and I argue that the drop is an amalgamation of births and families choosing other forms of education, operating on different timescales.</p>
+        <p class="footnote">This project was inspired by a recent November 2026 NYT article, for further information please click <a href="https://www.nytimes.com/2026/11/17/us/public-schools-closing-birth-rate-enrollment.html" target="_blank" rel="noopener" style="text-decoration: underline;">here</a>.</p>
     </section>
 
     <!-- ===================== STEP 1: FEWER BABIES ===================== -->
@@ -203,7 +205,7 @@
             });
         </script>
 
-        <p class="footnote">The vertical axis starts at 3 million, not zero. Source: CDC WONDER.</p>
+        <p class="footnote">Please note, the vertical axis starts at 3 million, not zero. Source: CDC WONDER.</p>
 
         <p class="blurb">U.S. births peaked at 4.32 million in 2007, and have since fallen 16%, to roughly 3.61 million in 2025.<sup class="fn"><a href="#fn4">4</a>, <a href="#fn7" id="ref7">7</a></sup> Since children, on average, start kindergarten around five years of age, this decline reaches classrooms with a lag.</p>
     </section>
@@ -231,7 +233,7 @@
                         {
                             "mark": {"type": "bar", "cornerRadiusEnd": 3},
                             "encoding": {
-                                "x": {"field": "year", "type": "ordinal", "sort": "ascending", "title": showAxis ? "Fall of the school year" : null, "axis": showAxis ? {"labelAngle": 0, "format": "d", "labelFontSize": 13} : {"labels": false, "ticks": false}},
+                                "x": {"field": "year", "type": "ordinal", "sort": "ascending", "title": showAxis ? "School year" : null, "axis": showAxis ? {"labelAngle": 0, "format": "d", "labelFontSize": 13} : {"labels": false, "ticks": false}},
                                 "y": {"field": "change", "type": "quantitative", "title": "Change (%)", "scale": yScale, "axis": {"format": "+.0f", "values": [-10, -5, 0, 5]}},
                                 "color": sign,
                                 "tooltip": [
@@ -337,9 +339,8 @@
             });
         </script>
 
-        <p class="footnote">Red bars represent a decrease in student enrollment from the year before, grey bars illustrate an increase. Note, both panels use the same scale. To find the associated statistics, please hover over the bar. Source: NCES.</p>
-        <p class="blurb">Between fall 2014 and fall 2019, kindergarten classes shrank 1.5%, but fell 9.1% in fall 2020 alone,<sup class="fn"><a href="#fn8" id="ref8">8</a></sup> a drop that cannot be solely attributed to births as children born five years earlier were almost as many as the year before.<sup class="fn"><a href="#fn4">4</a></sup> Researchers attribute part of this reduction to families shifting to private school or homeschooling during the COVID-19 pandemic,<sup class="fn"><a href="#fn9" id="ref9">9</a></sup> and some children may have skipped kindergarten altogether.<sup class="fn"><a href="#fn10" id="ref10">10</a></sup> One hypothesis is diminished trust in public schools, although none of these studies measure that directly.</p>
-    </section>
+        <p class="footnote">Red bars represent a decrease in student enrollment from the year before, grey bars illustrate an increase. Note, both panels use the same scale. <strong>To find the associated statistics, please hover over the bar.</strong> Source: NCES.</p>
+        <p class="blurb">Between fall 2014 and fall 2019, kindergarten classes shrank 1.5%, but fell 9.1% in fall 2020 alone.<sup class="fn"><a href="#fn8" id="ref8">8</a></sup> A sudden drop this large cannot be attributed solely to declining births, as the children starting kindergarten in fall 2020 were born around 2015, and births that year (3.98 million) were almost the same as in 2014 (3.99 million).<sup class="fn"><a href="#fn4">4</a></sup> Researchers attribute part of this reduction to families shifting to private school or homeschooling during the COVID-19 pandemic,<sup class="fn"><a href="#fn9" id="ref9">9</a></sup> or some children possibly skipping kindergarten altogether.<sup class="fn"><a href="#fn10" id="ref10">10</a></sup> One hypothesis is diminished trust in the State during the pandemic, translating to public schools, yet none of these studies measure that directly.</p>    </section>
 
     <!-- ===================== STEP 3: MAP ===================== -->
     <section id="step3">
@@ -502,7 +503,7 @@
                         "params": [{"name": "hover", "select": {"type": "point", "fields": ["state"], "on": "mouseover", "clear": "mouseout", "nearest": true}}],
                         "mark": {"type": "circle", "opacity": 0.85, "stroke": "#0a0a0f"},
                         "encoding": {
-                            "x": {"field": "births_2014_2019", "type": "quantitative", "title": "Change in births, 2014 to 2019 (%)", "scale": {"zero": false, "domain": [-16, 1]}, "axis": {"format": ".0f", "tickMinStep": 1}},
+                            "x": {"field": "births_2014_2019", "type": "quantitative", "title": "Change in births, 2014 to 2019 (%), about five years before the enrollment change", "scale": {"zero": false, "domain": [-16, 1]}, "axis": {"format": ".0f", "tickMinStep": 1}},
                             "y": {"field": "enroll_2020_2024", "type": "quantitative", "title": "Change in public school students, 2020 to 2024 (%)", "scale": {"zero": false}, "axis": {"format": ".0f", "tickMinStep": 1}},
                             "size": {"condition": {"param": "hover", "empty": false, "value": 340}, "value": 90},
                             "strokeWidth": {"condition": {"param": "hover", "empty": false, "value": 2.5}, "value": 0},
@@ -536,7 +537,7 @@
                     // Layer 5: Florida sits on the right edge, so its name goes above the dot
                     {
                         "transform": [{"filter": "datum.state === 'Florida'"}],
-                        "mark": {"type": "text", "align": "center", "dy": -14, "fontSize": 13, "fontWeight": 600, "color": "#0a0a0f"},
+                        "mark": {"type": "text", "align": "center", "dy": 18, "fontSize": 13, "fontWeight": 600, "color": "#0a0a0f"},
                         "encoding": {
                             "x": {"field": "births_2014_2019", "type": "quantitative"},
                             "y": {"field": "enroll_2020_2024", "type": "quantitative"},
@@ -579,7 +580,7 @@
             });
         </script>
 
-        <p class="footnote">Each dot is a state. Red dots lost students from 2020 to 2024, grey dots gained. Labelled states are discussed in the text. Hover over any dot for its numbers, or pick a state from the dropdown. Sources: CDC WONDER, NCES.</p>
+        <p class="footnote">Each dot is a state. Red dots lost students from 2020 to 2024, while grey dots gained. Births are measured about five years earlier than enrollment, since children start school at about age five. Labelled states are discussed in the graph description below. <strong>Hover over any dot for its numbers, or pick a state from the dropdown.</strong> Sources: CDC WONDER, NCES.</p>
 
         <p class="blurb">States where births fell more tended to lose more students, but births explain only about 28% of the differences (comparing births from 2014 to 2019 with enrollment from 2020 to 2024).<sup class="fn"><a href="#fn4">4</a>, <a href="#fn5">5</a></sup> Texas, Florida, and the Carolinas gained students despite fewer births, while Hawaii, West Virginia and Louisiana lost more than births alone would predict. This data cannot capture immigration or moves between states, which could also account for shifts in overall enrollment.<sup class="fn"><a href="#fn2">2</a>, <a href="#fn11" id="ref11">11</a></sup></p>
 
@@ -744,7 +745,7 @@
         </script>
 
         <p class="footnote">Public and private: grades K to 12. Homeschool: ages 5 to 17. Public: fall 2019 to fall 2023. Private: 2019 to 2023-24. Homeschool: 2019 to 2022-23. Three different surveys, so sizes are estimates. Source: NCES.</p>
-        <p class="blurb">Part of the story is attributed to families choosing alternatives. Between 2019 and 2023, public schools lost approximately 1.27 million students, while private school and homeschooling grew by 0.75 million, making up about 59% of the original drop.<sup class="fn"><a href="#fn8">8</a>, <a href="#fn12" id="ref12">12</a>, <a href="#fn13" id="ref13">13</a></sup> Much of this shift and timing points to COVID, as the share of households homeschooling rose from 4.5% to 7.3% by September 2020.<sup class="fn"><a href="#fn9">9</a></sup> Surveys cannot specify why families left, but among homeschooling parents in 2022-23, 83% named concern about the school environment and 72% dissatisfaction with academics, while only 3% named COVID.<sup class="fn"><a href="#fn14" id="ref14">14</a></sup> One possible explanation is lower trust in public schools, although none of these data measure it directly.</p>
+        <p class="blurb">Part of the story is attributed to families choosing alternatives. Between 2019 and 2023, public schools lost approximately 1.27 million students, while private school and homeschooling grew by 0.75 million, making up about 59% of the original drop.<sup class="fn"><a href="#fn8">8</a>, <a href="#fn12" id="ref12">12</a>, <a href="#fn13" id="ref13">13</a></sup> Much of this shift and timing points to COVID, as share of households choosing to homeschool rose from 4.5% to 7.3% by September 2020.<sup class="fn"><a href="#fn9">9</a></sup> Surveys cannot specify why families left, but among homeschooling parents in 2022-23, 83% named concern about the school environment and 72% dissatisfaction with academics, while only 3% named COVID.<sup class="fn"><a href="#fn14" id="ref14">14</a></sup> One possible explanation is a weakened faith in the public school education system, although none of these data measure it directly.</p>
     </section>
 
     <!-- ===================== STEP 6: CLOSURES ===================== -->
@@ -857,7 +858,7 @@
             });
         </script>
 
-        <p class="footnote">Source: NCES Common Core of Data, author's count.</p>
+        <p class="footnote">Source: NCES Common Core of Data, author's count. NCES's own official count, which ends in 2021-22 and runs lower, is in Digest Table 216.95.<sup class="fn"><a href="#fn17" id="ref17">17</a></sup></p>
 
         <p class="blurb">Looking at the Common Core of Data from the National Center for Education Statistics (NCES), school closures fell from 2,033 in 2010-11 to 839 in 2021-22,<sup class="fn"><a href="#fn15" id="ref15">15</a></sup> a low districts reached partly by using COVID relief money to keep schools open.<sup class="fn"><a href="#fn16" id="ref16">16</a></sup> They then rose to 1,005 in 2023-24,<sup class="fn"><a href="#fn15">15</a></sup> as enrollment kept falling and that money wound down.<sup class="fn"><a href="#fn16">16</a></sup> </p>
     </section>
@@ -974,7 +975,7 @@
 
         <p class="footnote">Red bars are grades with fewer students, grey bars are grades with more. Small numbers under each grade show its approximate birth year. Source: NCES.</p>
 
-        <p class="blurb">Each grade is made up of children born in a different year, so the chart can be read as a history of births. In fall 2024, grade 12 consisted of children born around the 2007 peak and was 8.9% larger than in 2014, while kindergarten, born around 2019, was 7.8% smaller.<sup class="fn"><a href="#fn8">8</a>, <a href="#fn4">4</a></sup> Thus, as these smaller groups advance one grade each year, high schools are likely to feel the decline later. NCES projects public school enrollment of 46.9 million in 2031, down from 50.8 million in 2019.<sup class="fn"><a href="#fn18" id="ref18">18</a>, <a href="#fn19" id="ref19">19</a></sup> The class born in 2020 started kindergarten in fall 2025, and that count is not in the tables used here, so fall 2025 enrollment will be the first test of whether smaller birth years are now reaching classrooms.<sup class="fn"><a href="#fn4">4</a></sup></p>
+        <p class="blurb">Each grade is made up of children born in a different year, so the chart can be read as a history of births. In fall 2024, grade 12 consisted of children born around the 2007 peak and was 8.9% larger than in 2014, while kindergarten, born around 2019, was 7.8% smaller.<sup class="fn"><a href="#fn4">4</a>,<a href="#fn8">8</a></sup> Thus, as these smaller groups advance one grade each year, high schools are likely to feel the decline later. NCES projects public school enrollment of 46.9 million in 2031, down from 50.8 million in 2019.<sup class="fn"><a href="#fn18" id="ref18">18</a>, <a href="#fn19" id="ref19">19</a></sup> The class born in 2020 started kindergarten in fall 2025, and that count is not in the tables used here, so fall 2025 enrollment will be the first test of whether smaller birth years are now reaching classrooms.<sup class="fn"><a href="#fn4">4</a></sup></p>
     </section>
 
     <!-- ===================== CONCLUSIONS ===================== -->
@@ -989,7 +990,7 @@
     <section id="data">
         <details class="drop">
             <summary>Data and limitations</summary>
-            <p>All data in this project is public and open source. Births by state from 2007 to 2025 are derived from the CDC.<sup class="fn"><a href="#fn4">4</a>, <a href="#fn7">7</a></sup> Enrollment by state and grade, from fall 2014 to fall 2024, comes from the National Center for Education Statistics (NCES).<sup class="fn"><a href="#fn5">5</a>, <a href="#fn8">8</a></sup> Private school and homeschool surveys from 2019 to 2023 are also supplied by the NCES, with results separated by education attribute.<sup class="fn"><a href="#fn12">12</a>, <a href="#fn13">13</a></sup> Public school closure counts through 2021 to 2022 can also be found in the NCES,<sup class="fn"><a href="#fn17" id="ref17">17</a></sup> alongside my own count through 2023 to 2024, derived from the Common Core of Data through the Urban Institute's portal.<sup class="fn"><a href="#fn15">15</a></sup></p>
+            <p>All data in this project is public and open source. Births by state from 2007 to 2025 are derived from the CDC.<sup class="fn"><a href="#fn4">4</a>, <a href="#fn7">7</a></sup> Enrollment by state and grade, from fall 2014 to fall 2024, comes from the National Center for Education Statistics (NCES).<sup class="fn"><a href="#fn5">5</a>, <a href="#fn8">8</a></sup> Private school and homeschool surveys from 2019 to 2023 are also supplied by the NCES, with results separated by education attribute.<sup class="fn"><a href="#fn12">12</a>, <a href="#fn13">13</a></sup> Public school closure counts through 2021 to 2022 can also be found in the NCES,<sup class="fn"><a href="#fn17">17</a></sup> alongside my own count through 2023 to 2024, derived from the Common Core of Data through the Urban Institute's portal.<sup class="fn"><a href="#fn15">15</a></sup></p>
             <p>Limitations to this include: (1) private and homeschool figures are produced from different surveys, which define homeschooling slightly differently; (2) NCES rebuilt its private school list for 2023 to 2024, so part of the apparent rise in private school enrollment may come from schools the earlier surveys missed, rather than new enrollment; (3) my closure count is higher than NCES's official count for the same years, although both follow the same pattern, I have not reconciled the two, and a closure can include a school merged into another; (4) kindergarten counts are rounded to the nearest thousand, so their percentages are accurate to about 0.1 points; and (5) the 28% link between births and enrollment depends on the years compared, ranging from 17% to 47% across the windows I tested, and it shows an association, not cause. Finally, migration and school funding are not incorporated in the data analysis.</p>
         </details>
     </section>
@@ -998,17 +999,18 @@
     <section id="tools">
         <details class="drop">
             <summary>Tools, challenges and how to update</summary>
-            <p>To complete this project, I used Python in VS Code and Google Colab to collect, clean and merge the data. Every chart was built in Vega-Lite from the resulting CSV files, which are hosted on <a href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">GitHub</a>. Each chart reads its CSV file directly, and the headline numbers on each chart are calculated from that data, so updating the project mostly requires adding a row and pushing to GitHub (the steps are below). The scripts and cleaned CSV files are in the main folder of the repository.</p>
-            <p>Challenges: the Urban Institute portal blocked my Google Colab notebook, so I ran the closures script (<code>closures.py</code>) on my own computer. Private school and homeschool figures come from three different surveys, so I present them as estimates and mark the part of the drop that they cannot place. My closure count is higher than NCES's official count, so I kept the two separate and have not reconciled them.</p>
-            <p>APIs: the closures data comes from the Urban Institute Education Data Portal API, which returns Common Core of Data school records as JSON. Requests follow the pattern <code>https://educationdata.urban.org/api/v1/{topic}/{source}/{endpoint}/{year}/</code>, with filters added after a question mark (<a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">documentation</a>). For example, <code>https://educationdata.urban.org/api/v1/schools/ccd/directory/2019/?school_status=2</code> asks for the 2019 school directory and keeps only schools marked as closed. The script repeats this request for each year and counts each school once, in the first year it appears as closed. The other sources (CDC WONDER and the NCES tables) are published as downloads, so they are cleaned in Python and saved as CSV files.</p>
+            <p>To complete this project, I used a combination of Python in VS Code and Google Colab to collect, clean and merge the data, as well as assistance from Claude to ensure that all data is functional, and appropriate for the project. Every chart was built in Vega-Lite from the resulting CSV files, which are hosted on <a href="https://github.com/a-christofides/a-christofides.github.io" target="_blank" rel="noopener">GitHub</a>. Each chart reads its CSV file directly, and the headline numbers on each chart are calculated from that data, so updating the project mostly requires adding a row and pushing to GitHub (the steps are below). The scripts and cleaned CSV files are in the main folder of the repository.</p>
+            <p><strong>Challenges:</strong> the Urban Institute portal blocked my Google Colab notebook, so I ran the closures script (<code>closures.py</code>) on my own computer. Private school and homeschool figures come from three different surveys, so I present them as estimates and mark the part of the drop that they cannot place. My closure count is higher than NCES's official count, so I kept the two separate and have not reconciled them.</p>
+            <p><strong>APIs:</strong> the closures data comes from the Urban Institute Education Data Portal API, which returns Common Core of Data school records as JSON. Requests follow the pattern <code>https://educationdata.urban.org/api/v1/{topic}/{source}/{endpoint}/{year}/</code>, with filters added after a question mark (<a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener">documentation</a>). For example, <code>https://educationdata.urban.org/api/v1/schools/ccd/directory/2019/?school_status=2</code> asks for the 2019 school directory and keeps only schools marked as closed. The script repeats this request for each year and counts each school once, in the first year it appears as closed. The other sources (CDC WONDER and the NCES tables) are published as downloads, so they are cleaned in Python and saved as CSV files.</p>
             <p>To update this project when new data is published:</p>
             <ol>
-                <li>Births: add the new year to <code>births_state.csv</code>.</li>
-                <li>Enrollment: add the new fall as a column in <code>state_enrollment_wide.csv</code>, and as rows in <code>kindergarten_national.csv</code> and <code>grades_national.csv</code>. Then add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.</li>
-                <li>School types: change the numbers in <code>school_types.csv</code>.</li>
-                <li>Closures: run <code>closures.py</code> and replace <code>closures_by_year.csv</code> (the map's closure totals come from the same script).</li>
-                <li>Scatter: run <code>make_state_changes.py</code> to rebuild <code>state_changes.csv</code>.</li>
-                <li>Push the changes to GitHub. The charts and their headline numbers redraw themselves.</li>
+                <li><strong>Births:</strong> save the new CDC WONDER export as <code>births_wonder.csv</code> and run <code>clean_births.py</code>.</li>
+                <li><strong>Enrollment:</strong> save the new NCES Table 203.20 download as <code>nces_enrollment.xlsx</code>, add the new year to the two lists in <code>clean_enrollment.py</code>, and run it. Then run <code>make_state_changes.py</code>.</li>
+                <li><strong>Closures:</strong> run <code>closures.py</code>, then add the new school year's total (50 states and DC) to <code>closures_by_year.csv</code>.</li>
+                <li><strong>Map and grades:</strong> save the new Table 203.10 download as <code>tabn203.10.xlsx</code> and run <code>build_wide_files.py</code>.</li>
+                <li><strong>Kindergarten:</strong> add one row to <code>kindergarten_national.csv</code>. <strong>School types:</strong> change the numbers in <code>school_types.csv</code>.</li>
+                <li><strong>Page:</strong> in <code>project.html</code>, add the new year to the lists of years in the enrollment chart and the map, and raise the slider maximums.</li>
+                <li><strong>Publish:</strong> push the changes to GitHub. The charts and their headline numbers redraw themselves.</li>
             </ol>
             <p>Full notes are in the <a href="https://github.com/a-christofides/a-christofides.github.io/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p>
         </details>
@@ -1043,14 +1045,6 @@
                 <li id="fn19"><a href="https://www.edweek.org/leadership/whats-driving-k-12-enrollment-declines-edweek-resources-explain-major-shifts/2026/12" target="_blank" rel="noopener">Education Week, "What's Driving K-12 Enrollment Declines" (December 2026)</a> <a class="back" href="#ref19">&#8617;</a></li>
             </ol>
 
-            <h3>Further reading (background, not cited above)</h3>
-            <ul>
-                <li><a href="https://www.nytimes.com/2026/11/17/us/public-schools-closing-birth-rate-enrollment.html" target="_blank" rel="noopener">New York Times, public schools closing as birth rates fall (November 2026)</a></li>
-                <li><a href="https://www.brookings.edu/articles/why-did-schools-lose-students-after-covid-19" target="_blank" rel="noopener">Goulas and Pula, Why did schools lose students after COVID-19? (Brookings, May 2024)</a></li>
-                <li><a href="https://www.brookings.edu/wp-content/uploads/2025/08/20250827_ES_Goulas_LearningLossFINAL.pdf" target="_blank" rel="noopener">Council, Goulas and Monachou, Declining Public School Enrollment (Brookings, August 2025)</a></li>
-                <li><a href="https://www.pewresearch.org/fact-tank/2025/02/20/a-look-at-homeschooling-in-the-us/" target="_blank" rel="noopener">Pew Research Center, A look at homeschooling in the U.S. (February 2025)</a></li>
-                <li><a href="https://nces.ed.gov/fastfacts/display.asp?id=619" target="_blank" rel="noopener">NCES Fast Facts: how many public schools have closed</a></li>
-            </ul>
         </details>
     </section>
 
