@@ -10,7 +10,7 @@ To ensure replicability as well as easy updating capabilities, this repository c
 
 Each chart in project.html reads one CSV file from this repository. The Vega-Lite code for each chart sits next to the chart in the page, with a SOURCE comment above its data line. The headline numbers on each chart are calculated from the data, so updating means changing a CSV file and pushing or uploading it directly to GitHub.
 
-*Claude is a helpful tool in reading, merging and cleaning data if the scripts are unclear, or require further explanation*
+*Claude is a helpful tool in reading, merging and cleaning data if the scripts are unclear, or require further explanation. Claude was also used to help compile this README file to ensure best practices for replicability*
 
 ## Data files and sources
 
