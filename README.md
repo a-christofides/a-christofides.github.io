@@ -56,4 +56,4 @@ Regression notebook (reproduces the 28%, 17% and 47% figures): https://colab.res
 
 ## Limits
 
-Private school and homeschool numbers come from different surveys, and my closure count is higher than NCES's official count (the two are not reconciled). Immigration and school funding are not in the data.
+Private school and homeschool numbers come from different surveys, and my closure count is higher than NCES's official count (the two are not reconciled). Immigration and school funding are not in the data. Further, to access the Urban Institute API and scrape, one must do so on VS Code, as the site restricts colab.
